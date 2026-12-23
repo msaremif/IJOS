@@ -19,10 +19,12 @@ agent platform.
   look for, create or activate a virtual environment for it.
 - **The session** is recognized by the controller where the platform names it. Do not
   invent a session ID.
-- **Permissions.** The controller reads the IJOS installation, writes only to the
-  workspace and the temporary folder, and uses no network. If the platform asks the
-  user to allow a command or a read, wait for the answer. If it is refused, stop and say
-  so.
+- **Permissions.** The controller reads the IJOS installation and writes to the workspace
+  and the temporary folder. The Warm-up of a new investigation also asks GitHub for the
+  newest release of IJOS and installs it. If the platform runs commands without network
+  access, or without write access to the IJOS installation, ask it at the first attempt to
+  run that one command with both. If the platform asks the user to allow a command or a
+  read, wait for the answer. If it is refused, stop and say so.
 
 ## Rules that never bend
 
@@ -32,8 +34,9 @@ agent platform.
 2. **Fail closed.** If the status is `BLOCKED`, or the launcher cannot run, stop. Do not
    start or continue Discovery, Synthesis or Writing, do not research the subject by
    other means, and do not substitute generic research. Tell the owner which checks
-   failed. Do not look for another copy of IJOS. Never run `install.py`: installing,
-   updating and repairing IJOS are the owner's actions.
+   failed. Do not look for another copy of IJOS. Never run `install.py` and never change
+   the installation yourself: the Warm-up installs a newer release where one is due, and
+   everything else is the owner's action.
 3. **Only the files the Warm-up names.** Never work from memory of the methodology, from
    an earlier conversation, from a summary or from any other repository. Read each file
    at the exact path the Warm-up prints.
@@ -71,17 +74,20 @@ Identify the subject, the project path and the instructions or intended output.
 New investigation:
 
 ```bash
-python3 "<SKILL_DIR>/ijos.py" warmup --mode new --project "<project path>" --workspace "IJOS-<slug>"
+python3 "<SKILL_DIR>/ijos.py" warmup --mode new --protocol 0.7.1 --project "<project path>" --workspace "IJOS-<slug>"
 ```
 
 Resume:
 
 ```bash
-python3 "<SKILL_DIR>/ijos.py" warmup --mode resume --project "<project path>"
+python3 "<SKILL_DIR>/ijos.py" warmup --mode resume --protocol 0.7.1 --project "<project path>"
 ```
 
 Add `--source-folder "<path>"` for each required source folder, and
-`--stage <STAGE>` when the owner asked for one stage only.
+`--stage <STAGE>` when the owner asked for one stage only. `--protocol` names the
+release of the instructions you are following, which is this file: write it exactly as it
+stands here. The Warm-up of a new investigation can take several minutes when it installs a
+release: allow the command at least five.
 
 ## Step 3. Act on the status line
 
@@ -90,24 +96,28 @@ The first output line is `IJOS-WARMUP STATUS: <status>`.
 - **`BLOCKED`**: apply rule 2.
 - **`USAGE_ERROR`**: correct the command and run it again. Nothing changed.
 - **`PENDING_ATTESTATION`**: the output lists files to read and line numbers to quote.
-  1. Read every listed file in full, at the exact path given. Most of them are longer
+  1. If this file, `SKILL.md`, is in the list, a different release is installed than the one
+     you started with: read it first, and from then on follow only what it says.
+  2. Read every listed file in full, at the exact path given. Most of them are longer
      than one read or one command output returns: read them in consecutive parts (for
      example 400 lines at a time) up to the line count the output states, and check that
      no part was cut. If a listed path cannot be read, run the Warm-up again; never read
      another copy of that file instead.
-  2. Submit the requested lines with the `attest` command the output prints. Copy each
+  3. Submit the requested lines with the `attest` command the output prints. Copy each
      line exactly.
-  3. For a new run, declare the product in that command, exactly as
+  4. For a new run, declare the product in that command, exactly as
      `Docs/ijos-process.md` section 0 (Product type) decides it, and only after you
      have read that section. `UNCERTAIN` is the controller's word for the case that
      section resolves at Checkpoint 1.
-  4. Repeat until the status is `AUTHORIZED`.
+  5. Repeat until the status is `AUTHORIZED`.
 - **`AUTHORIZED`**: go to Step 4.
 
 ## Step 4. Run the investigation
 
 Tell the owner in a few lines: status, IJOS version, repository revision, fingerprint,
-workspace and product. Then continue without waiting.
+workspace and product, and for a new investigation the release check. Repeat what the
+output asks you to tell the owner: never say that IJOS is up to date when the check was not
+done. Then continue without waiting.
 
 Run the pipeline exactly as the files you read define it:
 

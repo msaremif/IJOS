@@ -1,6 +1,6 @@
 # IJOS Canonical Process
 
-**Version:** 0.7.0
+**Version:** 0.7.1
 **Status:** PROPOSED, NOT VALIDATED. The 0.4.x pipeline was operationally validated
 in two end-to-end investigations; the later additions await the owner-reviewed
 validation set out in `AGENTS.md`, Current state.

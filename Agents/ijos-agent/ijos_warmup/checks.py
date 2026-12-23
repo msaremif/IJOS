@@ -44,7 +44,13 @@ CANON_ORDER: Final[tuple[str, ...]] = (
 )
 PROJECT_ORDER: Final[tuple[str, ...]] = ("P1", "P2", "P3", "P4", "P5", "P6")
 SELFCHECK_ORDER: Final[tuple[str, ...]] = (*REPOSITORY_ORDER, *CANON_ORDER)
-WARMUP_ORDER: Final[tuple[str, ...]] = (*SELFCHECK_ORDER, *PROJECT_ORDER, "B1")
+WARMUP_ORDER: Final[tuple[str, ...]] = (
+    *REPOSITORY_ORDER,
+    "R7",
+    *CANON_ORDER,
+    *PROJECT_ORDER,
+    "B1",
+)
 
 # Working-tree checks that become advisory when a run reads from a snapshot.
 SNAPSHOT_ADVISORY: Final[frozenset[str]] = frozenset(
@@ -60,6 +66,7 @@ TITLES: Final[dict[str, str]] = {
     "R4": "Registration: local/registration.json names this root",
     "R5": "Required repository paths exist and are readable",
     "R6": "Linked repository of earlier versions can be read",
+    "R7": "New investigation: the newest release is installed, unchanged",
     "V1": "IJOS version declarations parse and agree",
     "V2": "Declared version is inside the agent's supported range",
     "V3": "Governing and methodology files are tracked and identical to HEAD",
@@ -92,6 +99,7 @@ REMEDIATION: Final[dict[str, str]] = {
     "R4": "Owner action: run install.py in the installation folder. A session never registers an installation.",
     "R5": "Owner action: restore the missing repository paths.",
     "R6": "Owner action: link the repository again with install.py history PATH.",
+    "R7": "Owner action: a new investigation starts only from an unchanged release of IJOS. Restore changed files, or install a release with install.py update --to X.Y.Z, as the detail says.",
     "V1": "Owner action: make the IJOS version declarations agree.",
     "V2": "Owner action: this agent does not support the declared IJOS version; update the agent.",
     "V3": "Owner action: commit or restore the listed files; a run that reads the working tree needs them identical to HEAD.",

@@ -5,7 +5,7 @@ documentation. An agent invokes the methodology in this repository and never def
 
 | Agent | Version | Platforms | Invocation | Documents |
 | --- | --- | --- | --- | --- |
-| `ijos-agent` | 2.0.0 | Claude Code, OpenAI Codex, Google Antigravity | `/ijos` or `$ijos` | `ijos-agent/README.md`, `ijos-agent/SPECIFICATION.md` |
+| `ijos-agent` | 2.1.0 | Claude Code, OpenAI Codex, Google Antigravity | `/ijos` or `$ijos` | `ijos-agent/README.md`, `ijos-agent/SPECIFICATION.md` |
 
 ## Rules
 

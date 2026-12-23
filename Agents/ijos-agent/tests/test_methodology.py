@@ -173,6 +173,7 @@ class VersionTests(SyntheticCase):
         box.replace(
             support.RUN_STATE_TEMPLATE, '"ijos_version": "0.5.0"', f'"ijos_version": "{version}"'
         )
+        box.set_protocol(version)
         box.commit(f"test: declare IJOS {version}")
 
     def test_disagreeing_version_sources_are_blocked(self) -> None:
@@ -233,6 +234,9 @@ class VersionTests(SyntheticCase):
 
     def test_version_below_the_supported_range_is_blocked(self) -> None:
         self._set_version("0.4.9")
+        # Without the newer release, which the Warm-up would install instead.
+        for folder in (self.box.repo, self.box.releases):
+            self.box.git("tag", "-d", f"v{support.CURRENT_VERSION}", cwd=folder)
 
         self.assert_blocked(self.box.warmup(self.box.project()), failed=["V2"])
 
@@ -303,6 +307,7 @@ class VersionTests(SyntheticCase):
         box = self.box
         box.git("rm", "-q", "--cached", support.SYNTHESIS)
         box.git("commit", "-q", "-m", "test: stop tracking a Skill")
+        box.publish()
 
         result = box.warmup(box.project())
 
@@ -315,6 +320,7 @@ class DependencyTests(SyntheticCase):
     def test_missing_template_is_blocked(self) -> None:
         box = self.box
         box.remove("Templates/synthesis-ledger.md")
+        box.commit()
 
         result = box.warmup(box.project(), "--json")
 
@@ -329,6 +335,7 @@ class DependencyTests(SyntheticCase):
     def test_missing_knowledge_file_is_blocked(self) -> None:
         box = self.box
         box.remove("Knowledge/editorial-learning-log.md")
+        box.commit()
 
         self.assert_blocked(box.warmup(box.project()), failed=["D1"])
 
@@ -344,6 +351,7 @@ class DependencyTests(SyntheticCase):
         box = self.box
         self.assertIn("`Templates/README.md`", box.read(support.DISCOVERY))
         box.remove("Templates/README.md")
+        box.commit()
 
         warmup = box.warmup(box.project())
 

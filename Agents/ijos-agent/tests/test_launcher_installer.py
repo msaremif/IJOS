@@ -155,7 +155,7 @@ class LauncherTests(SyntheticCase):
         self.assertNotIn(str(box.repo / "Methodology"), result.out, "no other copy is read")
 
     def test_launcher_and_installer_stay_parsable_by_an_old_python(self) -> None:
-        for relative in ("skill/ijos.py", "install.py"):
+        for relative in ("skill/ijos.py", "install.py", "ijos_warmup/startup.py"):
             with self.subTest(source=relative):
                 source = (support.AGENT_DIR / relative).read_text(encoding="utf-8")
 

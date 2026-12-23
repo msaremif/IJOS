@@ -173,7 +173,7 @@ class ManifestAgreesWithCanonTests(unittest.TestCase):
                 found[source["path"]] = version_triple(json.loads(text)[source["key"]])
         supported = self.manifest["supported_ijos_versions"]
 
-        self.assertEqual(len(found), 4)
+        self.assertEqual(len(found), 5)
         self.assertEqual(len(set(found.values())), 1, found)
         declared = next(iter(found.values()))
         self.assertLessEqual(version_triple(supported["minimum"]), declared)
@@ -186,7 +186,13 @@ class ManifestAgreesWithCanonTests(unittest.TestCase):
         self.assertEqual(result.stdout.split(), [self.manifest["repository"]["root_commit"]])
 
     def test_the_shared_manifest_names_no_version_outside_this_history(self) -> None:
-        self.assertEqual(self.manifest["legacy_versions"], {})
+        for version, entry in self.manifest["legacy_versions"].items():
+            with self.subTest(version=version):
+                self.assertEqual(
+                    git("merge-base", "--is-ancestor", entry["commit"], "HEAD").returncode, 0
+                )
+                tagged = git("rev-parse", "--verify", f"refs/tags/v{version}^{{commit}}").stdout
+                self.assertEqual(tagged.strip(), entry["commit"])
         self.assertEqual(self.manifest["retired_products"], {})
         self.assertEqual(self.manifest["supported_ijos_versions"]["minimum"], "0.7.0")
         body = " ".join(section(self.process, "## 4c. Run state and resumption").split())
@@ -259,6 +265,8 @@ class ManifestAgreesWithCanonTests(unittest.TestCase):
 
         real = neutral(self.manifest)
         real["repository"]["root_commit"] = placeholder
+        self.assertTrue(real["repository"]["release_source"].startswith("https://github.com/"))
+        real["repository"]["release_source"] = support.RELEASE_SOURCE
         synthetic = neutral(support.synthetic_manifest(placeholder, placeholder))
         # The synthetic repository holds an earlier version, to test how one is bound.
         for key in ("supported_ijos_versions", "legacy_versions", "retired_products"):

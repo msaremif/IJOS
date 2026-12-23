@@ -394,6 +394,7 @@ class StaleAuthorizationTests(SyntheticCase):
         revise(box, support.SYNTHESIS)
         box.git("add", "-A")
         box.git("commit", "-q", "--amend", "-m", "feat: rewritten history")
+        box.git("tag", "-d", f"v{support.CURRENT_VERSION}")
         box.git("reflog", "expire", "--expire=now", "--all")
         box.git("gc", "-q", "--prune=now")
         self.assertEqual(box.git("cat-file", "-t", bound, check=False), "")
@@ -932,6 +933,7 @@ class PreviousVersionRunTests(SyntheticCase):
         box.write(support.CORPUS_PROFILE, support.corpus_profile_text(support.CURRENT_CANON))
         for path, (old, new) in NEXT_DECLARATIONS.items():
             box.replace(path, old, new)
+        box.set_protocol(NEXT_VERSION)
         revise(box, support.PROCESS)
         manifest = support.synthetic_manifest(box.legacy_commit, box.legacy_commit)
         manifest["legacy_versions"][support.CURRENT_VERSION]["commit"] = previous
@@ -1096,10 +1098,13 @@ class PreviousVersionRunTests(SyntheticCase):
             with self.subTest(product=product):
                 gate = box.gate(workspace, "RESEARCH")
 
-                # The governing file changed with the version and is always read from the
-                # working tree, so it is read again; the bound methodology is not.
+                # The governing file and the session's protocol changed with the version and
+                # are always read as installed, so they are read again; the bound methodology
+                # is not.
                 self.assert_status(gate, PENDING)
-                self.assertEqual(box.pending_files(workspace), [support.GOVERNING])
+                self.assertEqual(
+                    box.pending_files(workspace), [support.PROTOCOL, support.GOVERNING]
+                )
                 gate = box.attest(workspace)
                 self.assert_status(gate, AUTHORIZED)
                 binding = box.state(workspace)["binding"]
@@ -1134,7 +1139,7 @@ class PreviousVersionRunTests(SyntheticCase):
             gate = box.gate(first, "RESEARCH", "--product", "DOSSIER")
 
             self.assert_status(gate, PENDING)
-            self.assertEqual(box.pending_files(first), [support.GOVERNING])
+            self.assertEqual(box.pending_files(first), [support.PROTOCOL, support.GOVERNING])
             self.assert_status(box.attest(first), AUTHORIZED)
             state = box.state(first)
             self.assertEqual(state["output"]["product_type"], "DOSSIER")

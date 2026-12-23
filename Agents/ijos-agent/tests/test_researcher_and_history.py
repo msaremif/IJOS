@@ -214,6 +214,7 @@ class HistoryLinkTests(SyntheticCase):
             (support.RUN_STATE_TEMPLATE, '"ijos_version": "0.5.0"', '"ijos_version": "0.6.0"'),
         ):
             box.replace(relative, old, new)
+        box.set_protocol("0.6.0")
         box.append(support.DISCOVERY, "A rule of the distributed release.")
         manifest = box.manifest()
         manifest["repository"]["root_commit"] = root

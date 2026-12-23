@@ -292,6 +292,7 @@ class CheckAndRemovalTests(InstallerCase):
     def test_version_names_the_release_the_revision_and_the_agent(self) -> None:
         box = self.box
 
+        box.git("tag", "-d", RELEASE)
         between = self.do("version")
         box.git("tag", RELEASE)
         released = self.do("version")
@@ -302,7 +303,7 @@ class CheckAndRemovalTests(InstallerCase):
         self.assertIn("Release: none", between.out)
         for text in ("IJOS 0.5.0", f"Release: {RELEASE}", f"Revision: {box.head}"):
             self.assertIn(text, released.out)
-        self.assertIn("Agent: ijos-agent 2.0.0", released.out)
+        self.assertIn("Agent: ijos-agent 2.1.0", released.out)
         self.assertIn(str(box.repo), released.out)
         self.assertEqual(launched.out, released.out)
         self.assertIn("with local changes", changed.out)
@@ -346,7 +347,6 @@ class UpdateTests(InstallerCase):
     def setUp(self) -> None:
         super().setUp()
         box = self.box
-        box.git("tag", RELEASE)
         self.clone = box.root / "installation"
         box.git("clone", "-q", "--branch", RELEASE, str(box.repo), str(self.clone), cwd=box.root)
         self.assert_done(self.do(root=self.clone))
@@ -366,12 +366,11 @@ class UpdateTests(InstallerCase):
             (support.RUN_STATE_TEMPLATE, '"ijos_version": "{}"'),
         ):
             box.replace(relative, form.format(previous), form.format(version))
+        box.set_protocol(version)
         box.append(support.DISCOVERY, f"A rule of release {version}.")
         if failing:
             box.fail_conformance()
-        commit = box.commit(f"feat: release {version}")
-        box.git("tag", tag)
-        return commit
+        return box.commit(f"feat: release {version}")
 
     def test_update_without_a_target_only_lists_the_releases(self) -> None:
         self.publish(NEXT_RELEASE)
@@ -407,9 +406,13 @@ class UpdateTests(InstallerCase):
         self.assertEqual(tree(box.home / ".config"), configuration)
         gate = ("gate", "--workspace", str(workspace), "--stage", "RESEARCH")
         continued = box.run(*gate, launcher=launcher)
-        # The governing file always applies as it is now, so only it is read again.
+        # The governing file and the protocol always apply as they are installed, so only they
+        # are read again.
         self.assert_status(continued, PENDING)
-        self.assertEqual({file for file, *_rest in box.challenged_lines(workspace)}, {"AGENTS.md"})
+        self.assertEqual(
+            {file for file, *_rest in box.challenged_lines(workspace)},
+            {support.GOVERNING, support.PROTOCOL},
+        )
         answered = box.run(
             *("attest", "--workspace", str(workspace)),
             launcher=launcher,
@@ -428,7 +431,7 @@ class UpdateTests(InstallerCase):
 
         result = self.do("update", "--to", "0.5.3", root=self.clone)
 
-        self.assert_refused(result, "D4", "The previous version was restored")
+        self.assert_refused(result, "D4", "The installation is unchanged")
         self.assertEqual(self.revision(), self.installed)
         self.assert_done(self.do("check", root=self.clone))
 

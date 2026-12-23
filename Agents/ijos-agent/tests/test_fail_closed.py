@@ -22,11 +22,19 @@ from tests.support import (
     SyntheticCase,
 )
 
+# The driver takes the lock of the installation itself: the launcher would otherwise start
+# again as a new process, without the injected fault.
 FAULT_DRIVER = """
+import fcntl
+import os
 import runpy
 import sys
+from pathlib import Path
 
 target, launcher = sys.argv[1], sys.argv[2]
+held = os.open(Path(launcher).resolve().parents[3], os.O_RDONLY)
+fcntl.flock(held, fcntl.LOCK_EX)
+sys._xoptions["ijos-held"] = f"exclusive:{held}"
 module_name, _, attribute = target.rpartition(".")
 module = __import__(module_name, fromlist=[attribute])
 
@@ -402,6 +410,7 @@ class NoGenericResearchFallbackTests(SyntheticCase):
         box = self.box
         box.fail_conformance()
         box.remove("Templates/synthesis-ledger.md")
+        box.commit()
 
         result = box.warmup(box.project())
 

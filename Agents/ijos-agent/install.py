@@ -16,8 +16,9 @@ Commands:
 - `check`      report the installation and every entry point; changes nothing;
 - `version`    the installed IJOS version, release, exact revision and agent version;
 - `update`     without `--to`: fetch the list of releases and show it. With `--to`:
-               move this installation to that release, verify it, and return to the
-               previous version if the verification fails;
+               verify that release, move this installation to it, and return to the
+               previous version if its installer fails. A new investigation does this by
+               itself for the newest release; this command also installs another one;
 - `config`     create the researcher configuration outside the installation;
 - `history`    link a repository that holds IJOS versions older than 0.7.0;
 - `uninstall`  remove the entry points and the records of this installation.
@@ -65,6 +66,8 @@ COMMANDS: Final[tuple[str, ...]] = (
     "history",
     "uninstall",
 )
+# Commands that only read the installation; every other command holds its lock alone.
+READING_COMMANDS: Final[tuple[str, ...]] = ("check", "version")
 PLATFORM_KEYS: Final[tuple[str, ...]] = ("claude", "codex", "antigravity")
 CHECK_TIMEOUT: Final[float] = 300.0
 
@@ -323,13 +326,15 @@ def uninstall(keys: Sequence[str]) -> int:
 # --------------------------------------------------------------------------- #
 
 
-def _run_new(arguments: Sequence[str]) -> bool:
-    """Run the installer that is now on disk: the one of the release just checked out."""
+def _run_new(arguments: Sequence[str], lock: int) -> bool:
+    """Run the installer that is now on disk, under the lock this command holds."""
+    from ijos_warmup import startup
     from ijos_warmup.gitio import ProcessError, run_process
 
-    command = [sys.executable, "-B", str(AGENT_DIR / "install.py"), *arguments]
+    options = startup.held_option(startup.EXCLUSIVE, lock)
+    command = [sys.executable, *options, str(AGENT_DIR / "install.py"), *arguments]
     try:
-        done = run_process(command, cwd=AGENT_DIR, timeout=CHECK_TIMEOUT)
+        done = run_process(command, cwd=AGENT_DIR, timeout=CHECK_TIMEOUT, pass_fds=(lock,))
     except ProcessError as exc:
         print("the new release could not be checked: " + str(exc))
         return False
@@ -339,12 +344,14 @@ def _run_new(arguments: Sequence[str]) -> bool:
 
 def update(target: str | None) -> int:
     """Show the releases, or move this installation to one of them."""
-    from ijos_warmup import release
+    from ijos_warmup import release, startup
 
     manifest, located = _load()
     _verify_clone(manifest, located)
     git = located.git
+    lock = startup.exclusive_descriptor()
     assert git is not None
+    assert lock is not None
     try:
         current = release.installed_release(git)
         if target is None:
@@ -367,11 +374,15 @@ def update(target: str | None) -> int:
             print("already installed: " + tag)
             return check()
         previous = release.position(git)
-        release.move_to(git, commit)
+        print("checking " + tag + " before anything changes ...", flush=True)
+        release.try_out(git, tag, commit)
+        release.activate(git, AGENT_DIR, tag, commit, lock)
     except release.UpdateError as exc:
         raise _Refused(str(exc) + ". The installation is unchanged") from exc
+    except release.BrokenInstallationError as exc:
+        raise _Refused(str(exc)) from exc
     linked = _linked()
-    if _run_new(["install", "--platform", *linked] if linked else ["check"]):
+    if _run_new(["install", "--platform", *linked] if linked else ["check"], lock):
         print("updated to " + tag + ". A run in progress stays on the version it is bound to.")
         return EXIT_OK
     try:
@@ -497,6 +508,14 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as exc:
         return EXIT_OK if exc.code in (0, None) else EXIT_USAGE
     _prepare()
+    from ijos_warmup import startup
+
+    command = [str(AGENT_DIR / ROOT_INSTALLER), *given]
+    alone = arguments.command not in READING_COMMANDS
+    problem = startup.enter(command, AGENT_DIR, python=sys.executable, exclusive=alone)
+    if problem is not None:
+        print(arguments.command + " refused: " + problem)
+        return EXIT_FAILED
     try:
         return _dispatch(arguments)
     except _Refused as exc:

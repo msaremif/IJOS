@@ -17,6 +17,7 @@ from .binding import SOURCE_SNAPSHOT, is_version_line
 from .manifest import Manifest
 from .methodology import effective_paths, fingerprint_of, snapshot_path
 from .project import absolute
+from .release import PROTOCOL
 from .repository import Repository, same_path
 from .researcher import STYLE_GUIDE, check_configuration
 
@@ -244,6 +245,7 @@ def pending_outcome(
         items=items,
         line_counts=line_counts(items),
         products=env.manifest.products if state["output"]["product_type"] is None else None,
+        protocol=PROTOCOL,
     )
     notes = list(message)
     binding = state.get("binding")
@@ -273,6 +275,8 @@ def authorized_outcome(
         configuration, researcher = check_configuration(root)
         problem = "" if configuration.status == checks.PASS else configuration.detail
         editorial = report.editorial_lines(root / STYLE_GUIDE, researcher, problem)
+    release_check = (record_of(state) or {}).get("release_check") or {}
+    first = len(authorization["authorized_stages"]) == 1
     tail = report.authorized_lines(
         launcher=env.repository.launcher,
         workspace=Path(str(state["workspace"])),
@@ -284,6 +288,7 @@ def authorized_outcome(
         record_version=not is_version_line(version),
         snapshot=snapshot_note(env, state),
         editorial=editorial,
+        notice=str(release_check.get("notice") or "") if first else "",
     )
     text = compose(AUTHORIZED, message, report_body(env, state), tail)
     payload = make_payload(

@@ -66,10 +66,12 @@ def run_process(
     cwd: Path,
     timeout: float,
     env: Mapping[str, str] | None = None,
+    pass_fds: Sequence[int] = (),
 ) -> ProcessResult:
     """Run one child process without a shell and return its exit code and output.
 
-    Raises `ProcessError` when the process cannot start or does not finish in time.
+    The child gets the descriptors in `pass_fds` and no other. Raises `ProcessError` when the
+    process cannot start or does not finish in time.
     """
     name = Path(args[0]).name if args else "process"
     try:
@@ -81,6 +83,7 @@ def run_process(
             capture_output=True,
             timeout=timeout,
             check=False,
+            pass_fds=tuple(pass_fds),
         )
     except subprocess.TimeoutExpired as exc:
         raise ProcessError(f"{name} did not finish within {timeout:.0f} seconds") from exc
@@ -121,9 +124,15 @@ class Git:
     root: Path
     earlier: Git | None = None
 
-    def run(self, *args: str) -> ProcessResult:
+    def run(
+        self, *args: str, timeout: float = GIT_TIMEOUT, pass_fds: Sequence[int] = ()
+    ) -> ProcessResult:
         return run_process(
-            [self.executable, *args], cwd=self.root, timeout=GIT_TIMEOUT, env=git_environment()
+            [self.executable, *args],
+            cwd=self.root,
+            timeout=timeout,
+            env=git_environment(),
+            pass_fds=pass_fds,
         )
 
     def toplevel(self) -> Path | None:

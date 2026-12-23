@@ -65,7 +65,7 @@ from .reads import (
     required_reads,
     unattested,
 )
-from .release import UpdateError, installed_release, local_changes
+from .release import PROTOCOL, UpdateError, installed_release, local_changes
 from .repository import RepositoryFacts, is_inside, locate, verify_identity
 
 __all__ = [
@@ -168,6 +168,7 @@ def _warmup(
     source_folders: Sequence[str],
     stage: str | None,
     session: str | None,
+    protocol: str | None,
 ) -> Outcome:
     if mode not in MODES:
         raise UsageError(f"--mode must be one of {', '.join(MODES)}")
@@ -180,6 +181,7 @@ def _warmup(
         source_folders=tuple(folder for folder in source_folders if folder.strip()),
         stage=_check_stage(env.manifest, stage),
         session=_check_session(session),
+        protocol=_clean(protocol),
     )
     return run_cycle(env, request)
 
@@ -619,10 +621,11 @@ def _status(env: Environment, *, workspace: str) -> Outcome:
                 "The working tree differs from the binding: the next gate invalidates the "
                 "working-tree authorization and continues from a snapshot."
             )
-        if plan.ok and unattested(env, state, [manifest.governing.path]) and recorded == AUTHORIZED:
-            notes.append(
-                f"{manifest.governing.path} changed since it was attested: "
-                "the next gate requires it to be read again."
+        current = [manifest.governing.path, PROTOCOL]
+        if plan.ok and recorded == AUTHORIZED:
+            notes.extend(
+                f"{file} changed since it was attested: the next gate requires it to be read again."
+                for file in unattested(env, state, current)
             )
 
     body = report_body(env, state)
@@ -742,6 +745,7 @@ def run_warmup(
     source_folders: Sequence[str | os.PathLike[str]] = (),
     stage: str | None = None,
     session: str | None = None,
+    protocol: str | None = None,
 ) -> Outcome:
     """`warmup`: run every check, write the evidence, issue the read challenge."""
     return _run(
@@ -754,6 +758,7 @@ def run_warmup(
             source_folders=[os.fspath(folder) for folder in source_folders],
             stage=stage,
             session=session,
+            protocol=protocol,
         ),
     )
 

@@ -24,7 +24,7 @@ and unchanged, and that the model has opened it.
 | Claims appear without a traceable source | Every claim is tied to evidence with its origin and verification state |
 | Assumptions and facts are mixed | Fact, claim and assessment are written differently and checked before the text is final |
 | The model decides what matters | You decide at three checkpoints: the research plan, the direction of the text, the draft |
-| Each run works by other rules | A run is bound to one exact version of the methodology, also when IJOS is updated meanwhile |
+| Each run works by other rules | A new run starts with the newest approved release and stays bound to that exact version, also when IJOS is updated meanwhile |
 | Personal data leaks into drafts and queries | Restricted data has its own rules in every stage |
 | Drafts repeat corrected mistakes | Editorial rules are applied to the whole draft, and your corrections can be kept for later runs |
 
@@ -42,7 +42,7 @@ fact comes from your documents, and the agent keeps its normal tools for the wor
 
 ## Supported platforms
 
-| Platform | Invocation | Status in 0.7.0 |
+| Platform | Invocation | Status in 0.7.1 |
 | --- | --- | --- |
 | Claude Code | `/ijos` | Tested on macOS with version 2.1.267 |
 | OpenAI Codex CLI | `$ijos` | Tested on macOS with version 0.154.0 |
@@ -72,7 +72,7 @@ python3 --version
 ## Quick Start
 
 ```bash
-git clone --branch v0.7.0 https://github.com/msaremif/IJOS.git ~/IJOS
+git clone --branch v0.7.1 https://github.com/msaremif/IJOS.git ~/IJOS
 ```
 
 ```bash
@@ -150,7 +150,8 @@ research folder, you can leave the folder out.
 1. Make a folder for the investigation, outside the IJOS folder. Put your documents, if you
    have any, in a subfolder named `Research Material`.
 2. Start your agent in that folder and invoke IJOS with the subject and what you want.
-3. IJOS runs its **Warm-up**: it verifies the installation, creates a workspace named
+3. IJOS runs its **Warm-up**: it installs a newer release of IJOS if there is one
+   ([Updating](#updating)), verifies the installation, creates a workspace named
    `IJOS-<topic>` in your folder and reads the methodology. If a check fails, it stops and
    says why. It does not fall back to ordinary web research.
 4. It continues by itself and asks for your decision at three checkpoints:
@@ -160,7 +161,10 @@ research folder, you can leave the folder out.
 5. The run ends with the final document in the workspace.
 
 Your agent may ask for permission to run the IJOS program, or to read files in the IJOS
-folder. Both are needed.
+folder. Both are needed. For the Warm-up of a new investigation it may also ask for network
+access and for permission to write to the IJOS folder: without them IJOS cannot look for a
+newer release, and says so. Codex runs commands without network access unless you allow
+it: approve the Warm-up when it asks.
 
 ## A minimal example
 
@@ -210,8 +214,28 @@ They are for writing preferences only: never put case facts, names or personal d
 
 ## Updating
 
-IJOS never updates itself and never contacts the network to check. To see what is
-installed and which releases exist:
+**Automatically, when you start a new investigation.** The Warm-up asks GitHub for the newest
+approved release of IJOS: a version tag, such as `v0.7.1`, on the main branch of the official
+repository. If it is newer than yours, IJOS downloads it, checks it in a temporary folder,
+installs it, and starts your investigation with it. You need no command.
+
+- **Continuing an investigation never changes its version.** It keeps the one it started
+  with, until you decide to switch it.
+- **Without a network connection**, or when GitHub refuses your sign-in, the investigation
+  starts with the installed release, which was verified before. The session tells you that no
+  check was made.
+- **If a newer release cannot be downloaded or fails its check**, nothing is installed, the
+  installed release is used, and the session tells you why. An interrupted update is undone
+  by the next IJOS command.
+- **If files in the IJOS folder were changed**, a new investigation does not start. IJOS never
+  overwrites, merges or uploads your changes: restore the files, or install a release as
+  below.
+- While the repository is private, `git` needs a GitHub account with access to it, as for the
+  installation.
+
+Release 0.7.0 cannot do this yet: update it once by hand, as follows.
+
+**By hand.** To see what is installed and which releases exist:
 
 ```bash
 python3 ~/IJOS/install.py version
@@ -224,19 +248,21 @@ python3 ~/IJOS/install.py update
 To move to a release, name it:
 
 ```bash
-python3 ~/IJOS/install.py update --to 0.7.0
+python3 ~/IJOS/install.py update --to 0.7.1
 ```
 
-The update verifies the new release and returns to the previous version if a check fails.
-An investigation in progress keeps the version it started with, until you decide to switch
-it. Your workspaces and your configuration are not changed.
+The update verifies the release first and changes nothing if a check fails. You can also
+name an older release; the next new investigation installs the newest one again. Your
+workspaces and your configuration are not changed by any update.
 
 ## Data handling and privacy
 
 - Your research stays in your folder. IJOS writes to the workspace of the investigation, to
   the system's temporary folder and, if you created it, to your private configuration. It
   never writes your research into the IJOS folder and never uploads it to GitHub.
-- The IJOS program makes no network request, except when you run `install.py update`.
+- The IJOS program contacts only GitHub, through `git`, and only to look for releases and
+  download them: when a new investigation starts, and when you run `install.py update`. It
+  sends nothing about your research: no subject, folder, file, record or configuration.
 - **Your agent platform is a cloud service.** What the agent reads is processed by its
   provider under your account's terms. Decide which documents may be opened there before you
   start.
@@ -260,7 +286,12 @@ it. Your workspaces and your configuration are not changed.
 | `is a link to ...` another installation | To replace that installation, run `install.py --force` |
 | `this is a shallow clone` | Run `git fetch --unshallow --tags` in the IJOS folder |
 | `R4`: the installation was copied or moved | Run `install.py --force` in the new folder |
-| `V3` or `were changed`: files of the installation differ | See them with `git status` in the IJOS folder and restore them with `git restore` |
+| `V3`, `R7` or `were changed`: files of the installation differ | See them with `git status` in the IJOS folder and restore them with `git restore` |
+| `R7`: the installation does not stand on a release, or its release is not on GitHub | Run `install.py update --to` with a release number |
+| `Release check: NOT DONE` | The reason follows. Check the network, and that `git` can sign in to GitHub: `git -C ~/IJOS ls-remote origin` must list the releases |
+| `Release check: ... exists and was NOT INSTALLED` | The reason follows. The investigation runs with your release. Try `install.py update --to` with the number of the newer one |
+| `an update of IJOS was interrupted and cannot be undone` | Restore the files the message names with `git restore` in the IJOS folder, then run the command again |
+| `another IJOS command is still working` | Wait a minute and run the same command again |
 | `P2`: the project path lies inside the IJOS repository | Use a research folder outside the IJOS folder |
 | `P4`: not writable | Start the agent in the research folder, or allow it to write there |
 | `B1`: the run needs an earlier version | Runs from before 0.7.0 need the repository that holds their version: `Agents/ijos-agent/SPECIFICATION.md` section 5.2 |
@@ -268,12 +299,12 @@ it. Your workspaces and your configuration are not changed.
 
 ## Current release and validation status
 
-**Release 0.7.0** (generation V7), December 23, 2026. Development release, not a stable one.
+**Release 0.7.1** (generation V7), December 23, 2026. Development release, not a stable one.
 
 | | |
 | --- | --- |
-| Implemented | The four products, the Warm-up and stage gates, version binding, installer and updates, the entry points of three platforms |
-| Tested with synthetic data | Installation, update and removal; the checks of every product; one complete corpus report with invented documents in Claude Code and one in Codex. Not tested: Antigravity, Linux |
+| Implemented | The four products, the Warm-up and stage gates, version binding, installer, automatic and manual updates, the entry points of three platforms |
+| Tested with synthetic data | Installation, automatic and manual update, and removal; the checks of every product; a new investigation that installs a newer test release by itself, in Claude Code and in Codex; continuing an investigation of an earlier release, in Claude Code. With 0.7.0, one complete corpus report with invented documents in Claude Code and one in Codex. Not tested: Antigravity, Linux |
 | Validated in real investigations | The core pipeline in its 0.4 form, in two complete investigations. The rules added since are **proposed, not validated** |
 
 What must happen before the later rules count as validated is in `AGENTS.md`, Current state.

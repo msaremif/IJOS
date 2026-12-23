@@ -96,6 +96,7 @@ def new_authorization() -> dict[str, Any]:
         "authorized_at": None,
         "reason": None,
         "failed_attestations": 0,
+        "protocol": None,
     }
 
 

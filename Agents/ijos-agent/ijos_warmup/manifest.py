@@ -40,6 +40,7 @@ class RepositorySpec:
     id: str
     environment: str
     root_commit: str
+    release_source: str
     required_paths: tuple[str, ...]
 
 
@@ -461,6 +462,7 @@ def parse_manifest(data: Any) -> Manifest:
             id=_text(repository, "id", "manifest.repository"),
             environment=_text(repository, "environment", "manifest.repository"),
             root_commit=_commit(repository, "root_commit", "manifest.repository"),
+            release_source=_text(repository, "release_source", "manifest.repository"),
             required_paths=_paths(repository, "required_paths", "manifest.repository"),
         ),
         supported=SupportedVersions(

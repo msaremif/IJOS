@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
-  "agent": {"name": "ijos-agent", "version": "2.0.0"},
+  "agent": {"name": "ijos-agent", "version": "2.1.0"},
   "repository": {
     "id": "ijos",
     "environment": "cross-platform",
     "root_commit": "8d5e0c2611d665a5d24207b91a5483ed4cfb5aa4",
+    "release_source": "https://github.com/msaremif/IJOS.git",
     "required_paths": [
       "AGENTS.md", "CHANGELOG.md", "Docs/ijos-process.md", "Methodology",
       "Templates", "Knowledge", "Tests/ijos-conformance/check.py"
@@ -15,7 +16,8 @@
     {"path": "AGENTS.md", "kind": "regex", "pattern": "Repository version v?(\\d+\\.\\d+(?:\\.\\d+)?)"},
     {"path": "Docs/ijos-process.md", "kind": "regex", "pattern": "^\\*\\*Version:\\*\\* v?(\\d+\\.\\d+(?:\\.\\d+)?)"},
     {"path": "CHANGELOG.md", "kind": "regex", "pattern": "^## \\[v?(\\d+\\.\\d+(?:\\.\\d+)?)\\]"},
-    {"path": "Templates/run-state.json", "kind": "json", "key": "ijos_version"}
+    {"path": "Templates/run-state.json", "kind": "json", "key": "ijos_version"},
+    {"path": "Agents/ijos-agent/skill/SKILL.md", "kind": "regex", "pattern": "--protocol v?(\\d+\\.\\d+(?:\\.\\d+)?)"}
   ],
   "governing": {
     "path": "AGENTS.md",
@@ -64,7 +66,9 @@
   "products": ["ARTICLE", "DOSSIER", "LITE", "CORPUS", "UNCERTAIN"],
   "retired_products": {},
   "depth_presets": ["COMPACT", "COMPREHENSIVE"],
-  "legacy_versions": {},
+  "legacy_versions": {
+    "0.7.0": {"commit": "476b86756dbd346c77b5ce9db4f195d78a8f4d0f", "source": "Release v0.7.0"}
+  },
   "source_folder_names": ["Research Material", "Research Materials"],
   "workspace": {
     "name_pattern": "^IJOS-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",

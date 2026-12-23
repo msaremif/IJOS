@@ -60,6 +60,7 @@ def build_parser() -> argparse.ArgumentParser:
     warmup.add_argument("--source-folder", action="append", default=[], metavar="PATH")
     warmup.add_argument("--stage", metavar="STAGE")
     warmup.add_argument("--session", metavar="ID")
+    warmup.add_argument("--protocol", metavar="X.Y.Z")
     warmup.add_argument(JSON_FLAG, action="store_true", dest="as_json")
 
     attest = commands.add_parser("attest", help="submit the quoted lines; answers on stdin")
@@ -149,6 +150,7 @@ def _dispatch(arguments: argparse.Namespace, agent_dir: Path) -> Outcome:
             source_folders=arguments.source_folder,
             stage=arguments.stage,
             session=arguments.session,
+            protocol=arguments.protocol,
         )
     if command == "attest":
         return engine.run_attest(

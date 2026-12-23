@@ -25,6 +25,11 @@ STOP_DIRECTIVE: Final[tuple[str, ...]] = (
 NEXT_ACTION: Final[str] = "NEXT ACTION"
 HEREDOC_TAG: Final[str] = "IJOS_ATTEST"
 PRODUCT_LINE: Final[str] = "Declare the product as Docs/ijos-process.md section 0 defines it."
+REPLACED_PROTOCOL: Final[str] = (
+    "The protocol this session was started with belongs to another release of IJOS. Read "
+    "{file} below in full. It replaces the earlier one: from now on follow only that file, "
+    "from its Step 3 on."
+)
 SNAPSHOT_SENTENCE: Final[str] = (
     "Tell the owner at the next checkpoint that a newer local methodology exists; "
     "switching needs an owner decision (rebind)."
@@ -123,6 +128,20 @@ def _source_folders_text(folders: Sequence[Mapping[str, Any]]) -> list[str]:
     return lines
 
 
+def _release_lines(found: Mapping[str, Any] | None) -> list[str]:
+    """The release check of a new investigation; nothing for any other command."""
+    if found is None:
+        return []
+    results = {
+        "NEWEST": "this is the newest release",
+        "UPDATED": f"updated from {found['updated_from']}; now the newest release",
+        "NOT_CHECKED": "NOT DONE; a newer release may exist",
+        "NOT_UPDATED": f"{found['newest'] or 'a newer release'} exists and was NOT INSTALLED",
+        "REFUSED": "refused; see the failed checks",
+    }
+    return [f"Release check: {results[found['result']]} (source {found['source']})"]
+
+
 def _skill_lines(record: Mapping[str, Any]) -> list[str]:
     lines: list[str] = []
     for skill in record.get("skills", {}).values():
@@ -194,6 +213,7 @@ def report_lines(record: Mapping[str, Any], view: View | None = None) -> list[st
             f"governing and methodology files: {_clean_text(record)}"
         ),
         f"IJOS version: {_version_text(record, live)}",
+        *_release_lines(record.get("release_check")),
         f"Agent: {agent['name']} {agent['version']}",
         (
             "Methodology: this run is not bound to a version (B1)"
@@ -300,13 +320,17 @@ def pending_lines(
     items: Sequence[Mapping[str, Any]],
     line_counts: Mapping[str, int | None],
     products: Sequence[str] | None,
+    protocol: str,
 ) -> list[str]:
     """The NEXT ACTION block of a pending attestation.
 
     `products` is the product vocabulary when the product is still to be declared, and
-    `None` once it is known.
+    `None` once it is known. `protocol` is the path of the session's own protocol,
+    which is listed when the session follows that of another release.
     """
     lines = [NEXT_ACTION]
+    if any(item["file"] == protocol for item in items):
+        lines.append(REPLACED_PROTOCOL.format(file=protocol))
     product_needed = products is not None
     command = attest_command(launcher, workspace, products=products)
     if not items:
@@ -350,8 +374,9 @@ def authorized_lines(
     record_version: bool,
     snapshot: SnapshotNote | None,
     editorial: Sequence[str] = (),
+    notice: str = "",
 ) -> list[str]:
-    """The NEXT ACTION block of an authorized stage."""
+    """The NEXT ACTION block of an authorized stage. `notice` is for the owner."""
     lines = [
         NEXT_ACTION,
         f"Proceed with stage {stage} under IJOS {version} (commit {_short(commit, SHORT_COMMIT)}).",
@@ -365,6 +390,8 @@ def authorized_lines(
             f"Leave run-state.json without ijos_version: the run continues under {version} "
             "(Docs/ijos-process.md section 4c)."
         )
+    if notice:
+        lines.append(f"Tell the owner now: {notice}")
     lines.extend(editorial)
     if next_stage is not None:
         gate = (

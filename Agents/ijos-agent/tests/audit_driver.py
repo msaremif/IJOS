@@ -10,10 +10,12 @@ tests read the log to check SPECIFICATION section 9.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import runpy
 import sys
+from pathlib import Path
 from typing import Any, Final
 
 FILE_EVENTS: Final[frozenset[str]] = frozenset({"open", "os.listdir", "os.scandir"})
@@ -86,6 +88,11 @@ def main() -> None:
         elif event.startswith(NETWORK_PREFIXES):
             emit({"event": event, "network": True})
 
+    # A command starts itself again to hold the lock of the installation, which would end the
+    # audit. This process takes the lock first, so the launcher continues in it.
+    held = os.open(Path(launcher).resolve().parents[3], os.O_RDONLY)
+    fcntl.flock(held, fcntl.LOCK_EX)
+    sys._xoptions["ijos-held"] = f"exclusive:{held}"
     sys.addaudithook(hook)
     sys.argv = [launcher, *arguments]
     try:

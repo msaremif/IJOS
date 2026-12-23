@@ -67,6 +67,7 @@ CONFORMANCE: Final[str] = "Tests/ijos-conformance/check.py"
 CONFORMANCE_FAIL_MARKER: Final[str] = "Tests/ijos-conformance/FAIL"
 CONFORMANCE_SUMMARY: Final[str] = "3/3 checks passed"
 MANIFEST: Final[str] = "Agents/ijos-agent/manifest.json"
+PROTOCOL: Final[str] = "Agents/ijos-agent/skill/SKILL.md"
 REGISTRATION: Final[str] = "Agents/ijos-agent/local/registration.json"
 
 STATE_FILE: Final[str] = "ijos-warmup.json"
@@ -80,6 +81,8 @@ WORKSPACE_NAME: Final[str] = "IJOS-Topic-One"
 PROJECT_NAME: Final[str] = "Subject A"
 SESSION: Final[str] = "session-one"
 
+# The release source, relative to an installation, so that every copy has its own.
+RELEASE_SOURCE: Final[str] = "../releases.git"
 CURRENT_VERSION: Final[str] = "0.5.0"
 LEGACY_VERSION: Final[str] = "0.4.1"
 LEGACY_LINE: Final[str] = "0.4.x"
@@ -478,11 +481,12 @@ def synthetic_manifest(root_commit: str, legacy_commit: str) -> dict[str, Any]:
     """
     return {
         "schema_version": 1,
-        "agent": {"name": "ijos-agent", "version": "2.0.0"},
+        "agent": {"name": "ijos-agent", "version": "2.1.0"},
         "repository": {
             "id": "ijos",
             "environment": "cross-platform",
             "root_commit": root_commit,
+            "release_source": RELEASE_SOURCE,
             "required_paths": [
                 "AGENTS.md",
                 "CHANGELOG.md",
@@ -511,6 +515,11 @@ def synthetic_manifest(root_commit: str, legacy_commit: str) -> dict[str, Any]:
                 "pattern": "^## \\[v?(\\d+\\.\\d+(?:\\.\\d+)?)\\]",
             },
             {"path": "Templates/run-state.json", "kind": "json", "key": "ijos_version"},
+            {
+                "path": "Agents/ijos-agent/skill/SKILL.md",
+                "kind": "regex",
+                "pattern": "--protocol v?(\\d+\\.\\d+(?:\\.\\d+)?)",
+            },
         ],
         "governing": {
             "path": "AGENTS.md",
@@ -687,6 +696,7 @@ class Sandbox:
     Layout under `root`:
 
     - `canonical repository/`  the synthetic repository (two commits, registered);
+    - `releases.git/`          its release source, which holds every commit as a release;
     - `home/`                  an empty directory used as `HOME`;
     - `tmp/`                   the system temporary directory of every command;
     - `elsewhere/`             the working directory of every command;
@@ -703,6 +713,7 @@ class Sandbox:
         self.git_executable: str = executable
         self.root: Path = Path(tempfile.mkdtemp(prefix="ijos-agent-tests-")).resolve()
         self.repo: Path = self.root / "canonical repository"
+        self.releases: Path = self.root / "releases.git"
         self.home: Path = self.root / "home"
         self.tmp: Path = self.root / "tmp"
         self.elsewhere: Path = self.root / "elsewhere"
@@ -717,6 +728,7 @@ class Sandbox:
             if from_template:
                 template = _template()
                 shutil.copytree(template.repo, self.repo, symlinks=True)
+                shutil.copytree(template.releases, self.releases, symlinks=True)
                 self.legacy_commit = template.legacy_commit
                 self.head = template.head
             else:
@@ -733,7 +745,7 @@ class Sandbox:
     def _build(self) -> None:
         self._write_files(canon_files(LEGACY_VERSION, LEGACY_CANON, current=False))
         self.git("init", "-q", "-b", "main")
-        self.legacy_commit = self.commit("chore: synthetic IJOS 0.4.1 canon")
+        self.legacy_commit = self.commit("chore: synthetic IJOS 0.4.1 canon", publish=False)
 
         self._write_files(canon_files(CURRENT_VERSION, CURRENT_CANON, current=True))
         ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
@@ -741,7 +753,10 @@ class Sandbox:
         shutil.copytree(AGENT_DIR / "skill", self.agent / "skill", ignore=ignore)
         shutil.copy2(AGENT_DIR / "install.py", self.installer)
         shutil.copy2(REAL_REPOSITORY / "install.py", self.repo / "install.py")
+        self.set_protocol(CURRENT_VERSION)
         self.write_manifest(synthetic_manifest(self.legacy_commit, self.legacy_commit))
+        self.git("init", "-q", "--bare", "-b", "main", str(self.releases), cwd=self.root)
+        self.git("remote", "add", "origin", RELEASE_SOURCE)
         self.head = self.commit("feat: synthetic IJOS 0.5.0 canon and the IJOS Agent")
 
     def _write_files(self, files: Mapping[str, str]) -> None:
@@ -906,12 +921,36 @@ class Sandbox:
     def remove(self, relative: str) -> None:
         self.path(relative).unlink()
 
-    def commit(self, message: str = "test: synthetic change") -> str:
-        """Commit every change of the working tree and return the new `HEAD`."""
+    def commit(self, message: str = "test: synthetic change", *, publish: bool = True) -> str:
+        """Commit every change of the working tree and return the new `HEAD`.
+
+        A new investigation starts only from a published release, so the commit becomes the
+        published release of the version it declares, unless `publish` is off.
+        """
         self.git("add", "-A")
         self.git("commit", "-q", "--allow-empty", "-m", message)
         self.head = self.git("rev-parse", "HEAD")
+        if publish:
+            self.publish()
         return self.head
+
+    def publish(self) -> None:
+        """Make `HEAD` the published release of the version it declares."""
+        declared = self.declared_version() if self.path(RUN_STATE_TEMPLATE).is_file() else ""
+        version = declared if re.fullmatch(r"\d+\.\d+\.\d+", declared) else CURRENT_VERSION
+        self.git("tag", "-f", f"v{version}")
+        refs = ("+HEAD:refs/heads/main", "+refs/tags/*:refs/tags/*")
+        self.git("fetch", "-q", str(self.repo), *refs, cwd=self.releases)
+
+    def protocol(self) -> str:
+        """The release that the installed `SKILL.md` names: what a new session follows."""
+        found = re.search(r"--protocol (\S+)", self.read(PROTOCOL))
+        assert found is not None
+        return found.group(1)
+
+    def set_protocol(self, version: str) -> None:
+        text = re.sub(r"--protocol \S+", f"--protocol {version}", self.read(PROTOCOL))
+        self.write(PROTOCOL, text)
 
     def show(self, commit: str, relative: str) -> bytes:
         """Content of a file at a commit, as git stores it."""
@@ -1081,6 +1120,8 @@ class Sandbox:
         session: str | None = None,
     ) -> Result:
         arguments = ["warmup", "--mode", mode, "--project", str(project)]
+        if self.path(PROTOCOL).is_file():
+            arguments.extend(["--protocol", self.protocol()])
         if workspace is not None:
             arguments.extend(["--workspace", workspace])
         if session is not None:

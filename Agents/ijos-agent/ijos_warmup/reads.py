@@ -24,10 +24,12 @@ from .methodology import (
     export_snapshot,
     facts_from_bytes,
     fingerprint_of,
+    read_version_source,
     snapshot_path,
 )
 from .outcome import AUTHORIZED, Environment, record_of
 from .project import RunState
+from .release import PROTOCOL
 
 PURPOSE_WARMUP: Final[str] = "warmup"
 PURPOSE_GATE: Final[str] = "gate"
@@ -40,8 +42,17 @@ FILE_CHANGED: Final[str] = "a file changed during the Warm-up; run warmup again"
 
 
 def required_reads(manifest: Manifest, stage: str, product: str | None) -> list[str]:
-    """The files a session must have read for a stage and a product."""
-    reads = [manifest.governing.path, manifest.process.path, manifest.skill_for_stage(stage).path]
+    """The files a session must have read for a stage and a product.
+
+    The first is the session's own protocol. A session that already follows the installed
+    one has nothing to read there (`installed_protocol`).
+    """
+    reads = [
+        PROTOCOL,
+        manifest.governing.path,
+        manifest.process.path,
+        manifest.skill_for_stage(stage).path,
+    ]
     reads.extend(
         spec.path for spec in manifest.profiles if profile_read_required(product, spec.product)
     )
@@ -115,16 +126,35 @@ def declare(
     sync_record(env, state)
 
 
+def installed_protocol(env: Environment, named: str | None) -> str | None:
+    """The hash of the installed protocol (`SKILL.md`) when the session follows it.
+
+    A platform loads the protocol before the Warm-up runs, so an update can leave a session
+    with that of an earlier release. A protocol names its release in the command it gives.
+    """
+    for source in env.manifest.version_sources:
+        if source.path == PROTOCOL:
+            installed, _reason = read_version_source(env.repository.root, source)
+            if installed is not None and str(installed) == named:
+                return attestation.sha256_hex((env.repository.root / PROTOCOL).read_bytes())
+    return None
+
+
+def always_current(manifest: Manifest, file: str) -> bool:
+    """True for a file that every run reads as installed, whatever version it is bound to."""
+    return file in (manifest.governing.path, PROTOCOL)
+
+
 def read_path(env: Environment, binding: Mapping[str, Any], file: str) -> Path:
     """Where the session reads a file: the working tree, or the bound snapshot."""
-    if file == env.manifest.governing.path or binding["source"] == SOURCE_WORKTREE:
+    if always_current(env.manifest, file) or binding["source"] == SOURCE_WORKTREE:
         return env.repository.root / file
     return snapshot_path(str(binding["commit"]), file)
 
 
 def current_hash(env: Environment, binding: Mapping[str, Any], file: str) -> str | None:
-    """The hash a file must have been attested with: bound, or current for `AGENTS.md`."""
-    if file != env.manifest.governing.path:
+    """The hash a file must have been attested with: the bound or the installed content."""
+    if not always_current(env.manifest, file):
         meta = binding["files"].get(file)
         return str(meta["sha256"]) if meta is not None else None
     try:
@@ -139,8 +169,9 @@ def issue(
     """A fresh challenge for each file; raises `FileChangedError` on changed content."""
     items: list[dict[str, Any]] = []
     for file in files:
-        expected = None if file == env.manifest.governing.path else current_hash(env, binding, file)
-        if file != env.manifest.governing.path and expected is None:
+        current = always_current(env.manifest, file)
+        expected = None if current else current_hash(env, binding, file)
+        if not current and expected is None:
             raise attestation.FileChangedError(f"{file} is not part of the bound methodology")
         items.append(attestation.build_item(file, read_path(env, binding, file), expected))
     return items
@@ -150,9 +181,12 @@ def unattested(env: Environment, state: Mapping[str, Any], files: Sequence[str])
     """The files not attested in this cycle with the content they have now."""
     binding = state["binding"]
     attested = state["attested"]
+    followed = state["authorization"].get("protocol")
     missing: list[str] = []
     for file in files:
         expected = current_hash(env, binding, file)
+        if file == PROTOCOL and followed is not None and followed == expected:
+            continue
         entry = attested.get(file)
         if expected is None or not isinstance(entry, dict) or entry.get("sha256") != expected:
             missing.append(file)

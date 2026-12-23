@@ -1,7 +1,7 @@
 {
   "run_id": "",
   "workspace": "IJOS-<topic>/",
-  "ijos_version": "0.7.0",
+  "ijos_version": "0.7.1",
   "stage": "DISCOVERY",
   "active_checkpoint": null,
   "owner_decisions_active": [],

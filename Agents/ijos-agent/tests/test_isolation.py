@@ -515,8 +515,17 @@ class StaticIndependenceTests(unittest.TestCase):
                     if name.startswith("subprocess."):
                         self.assertEqual(name, "subprocess.run")
                         self.assertIn("timeout", {keyword.arg for keyword in node.keywords})
-        # The launcher under an old Python continues with the one that installed IJOS.
-        self.assertEqual(replaced, ["ijos.py: os.execv(python, command)"])
+        # A command starts itself again: under the lock of the installation, after it undid an
+        # interrupted update, and as the release that a Warm-up installed.
+        self.assertEqual(
+            sorted(replaced),
+            [
+                "startup.py: os.execv(python, [python, *held_option(kind, descriptor), *command])",
+                "startup.py: os.execv(python, [python, *held_option(kind, descriptor), *command])",
+                "startup.py: os.execv(sys.executable, "
+                "[sys.executable, *options, launcher, *sys.argv[1:]])",
+            ],
+        )
 
     def test_controller_never_walks_or_globs_the_file_system(self) -> None:
         for path in controller_sources():
@@ -562,7 +571,7 @@ class StaticIndependenceTests(unittest.TestCase):
         self.assertEqual(manifest["repository"]["environment"], "cross-platform")
         self.assertEqual(
             sorted(manifest["repository"]),
-            sorted(["id", "environment", "root_commit", "required_paths"]),
+            sorted(["id", "environment", "root_commit", "release_source", "required_paths"]),
         )
         for path in code_and_config():
             text = path.read_text(encoding="utf-8")

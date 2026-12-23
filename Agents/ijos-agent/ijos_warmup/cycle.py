@@ -67,13 +67,19 @@ from .reads import (
     FILE_CHANGED,
     PURPOSE_REBIND,
     PURPOSE_WARMUP,
+    current_hash,
     declare,
+    installed_protocol,
     issue,
     recorded_output,
     required_reads,
+    unattested,
 )
+from .release import PROTOCOL
 from .repository import RepositoryFacts, verify_repository
 from .researcher import check_configuration
+from .synchronization import CHECK_ID as RELEASE_CHECK
+from .synchronization import synchronize
 
 MODE_SELFCHECK: Final[str] = "selfcheck"
 
@@ -89,6 +95,7 @@ class CycleRequest:
     stage: str | None = None
     session: str | None = None
     owner_decision: str | None = None
+    protocol: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,6 +179,38 @@ def canon_checks(
     return CanonReport(found, dependencies, conformance, researcher)
 
 
+def check_release(
+    env: Environment,
+    request: CycleRequest,
+    found: Mapping[str, Check],
+    state: Mapping[str, Any] | None,
+    state_problem: str | None,
+    run_state: RunState,
+) -> tuple[Check, dict[str, Any] | None]:
+    """R7: a new investigation gets the newest approved release; a bound one keeps its own.
+
+    An investigation is new until it is bound or has a `run-state.json`. This is the only
+    place where a command contacts the network, and it does not return when it installed a
+    release: the Warm-up then starts again as a program of that release.
+    """
+    git = env.repository.git
+    if state_problem is not None or found["P3"].status != checks.PASS:
+        return checks.skipped(RELEASE_CHECK, "not evaluated: no workspace (P1 to P3, B1)"), None
+    bound = state is not None and state.get("binding") is not None
+    if request.owner_decision is not None or run_state.present or bound:
+        return checks.skipped(
+            RELEASE_CHECK, "not applicable: an existing investigation keeps its version"
+        ), None
+    if git is None or any(found[item].status != checks.PASS for item in checks.IDENTITY_ORDER):
+        return checks.skipped(
+            RELEASE_CHECK, "not evaluated: the repository identity failed (R1 to R4)"
+        ), None
+    manifest = env.manifest
+    reported = (manifest.governing.path, *manifest.methodology_paths)
+    check, facts = synchronize(git, env.agent_dir, manifest, reported)
+    return check, facts.to_json()
+
+
 def declared_versions(env: Environment) -> tuple[VersionReport, Check]:
     """V1 and V2 for the working tree."""
     manifest = env.manifest
@@ -202,6 +241,7 @@ def build_record(
     stage: str | None,
     product: str | None,
     depth: str | None,
+    release_check: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One execution record (SPECIFICATION section 4.6): identifiers, hashes and checks only."""
     manifest = env.manifest
@@ -273,6 +313,7 @@ def build_record(
             "registered": facts.registered,
             "release": facts.release,
         },
+        "release_check": dict(release_check) if release_check is not None else None,
         "ijos_version": {
             "declared": str(declared) if declared is not None else None,
             "sources": dict(versions.sources),
@@ -395,6 +436,9 @@ def run_cycle(env: Environment, request: CycleRequest) -> Outcome:
         "P6", lambda: check_run_state(request.mode, layout, run_state, manifest)
     )
     product, depth = recorded_output(state, run_state)
+    found[RELEASE_CHECK], release_check = check_release(
+        env, request, found, state, state_problem, run_state
+    )
 
     binding_check, plan = _plan(
         env, request, found, facts, canon, versions, state, state_problem, run_state, product
@@ -459,6 +503,7 @@ def run_cycle(env: Environment, request: CycleRequest) -> Outcome:
         stage=stage,
         product=product,
         depth=depth,
+        release_check=release_check,
     )
     failed = [check.to_json() for check in ordered if check.blocks]
 
@@ -554,8 +599,29 @@ def _cycle_verified(
     binding = plan.binding
     assert binding is not None
     purpose = PURPOSE_REBIND if request.owner_decision is not None else PURPOSE_WARMUP
+    previous = state.get("binding") if state is not None else None
+    if state is None:
+        state = state_io.new_state(layout.project, workspace)
+    protocol = installed_protocol(env, request.protocol)
+    if request.owner_decision is not None and not unattested(
+        env, {**state, "binding": binding}, [PROTOCOL]
+    ):
+        # `rebind` runs in the session of the cycle before it, which follows this protocol.
+        protocol = current_hash(env, binding, PROTOCOL)
+    state["binding"] = binding
+    state["attested"] = {}
+    state["authorization"] = {
+        **state_io.new_authorization(),
+        "status": PENDING,
+        "warmup_id": record["warmup_id"],
+        "session": request.session,
+        "stage": stage,
+        "protocol": protocol,
+    }
     try:
-        items = issue(env, binding, required_reads(manifest, stage, product))
+        items = issue(
+            env, binding, unattested(env, state, required_reads(manifest, stage, product))
+        )
     except attestation.FileChangedError:
         return blocked(
             FILE_CHANGED,
@@ -565,20 +631,8 @@ def _cycle_verified(
             record=record,
         )
     workspace.mkdir(exist_ok=True)
-    if state is None:
-        state = state_io.new_state(layout.project, workspace)
-    previous = state.get("binding")
     state["project"] = str(layout.project)
     state["workspace"] = str(workspace)
-    state["binding"] = binding
-    state["authorization"] = {
-        **state_io.new_authorization(),
-        "status": PENDING,
-        "warmup_id": record["warmup_id"],
-        "session": request.session,
-        "stage": stage,
-    }
-    state["attested"] = {}
     state["warmups"].append(record)
 
     if plan.drifted:

@@ -157,7 +157,7 @@ installation is not edited.
 
 ## Current state
 
-Repository version 0.7.0 (generation V7). It distributes the methodology of 0.6.0
+Repository version 0.7.1 (generation V7). It distributes the methodology of 0.6.0
 unchanged in substance, for any researcher and on several agent platforms.
 
 - **Products.** Exactly four: ARTICLE (Deep Research, the default), DOSSIER (Dossier),

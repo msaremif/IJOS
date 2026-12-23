@@ -1,7 +1,7 @@
 # IJOS Agent
 
 **The entry point of IJOS on every platform, with its mandatory Warm-up.** Agent version
-2.0.0, for IJOS 0.7.x, on Claude Code, OpenAI Codex CLI and Google Antigravity CLI.
+2.1.0, for IJOS 0.7.x, on Claude Code, OpenAI Codex CLI and Google Antigravity CLI.
 
 This file explains how the agent works, for researchers who want to know more than the main
 `README.md` says and for developers. Installation, invocation, updating and removal are in
@@ -55,7 +55,8 @@ Resume a run, in the same session or in a new one:
 
 1. The session names the workspace `IJOS-<slug>` inside the project and runs the
    Warm-up. The controller receives paths and vocabulary only, never the subject or
-   the instruction.
+   the instruction. For a new investigation the Warm-up first installs a newer approved
+   release, if there is one.
 2. The session reads the files the Warm-up names and quotes the lines it asks for.
 3. On `AUTHORIZED` it reports the status, the IJOS version, the repository revision,
    the methodology fingerprint, the workspace and the product, and continues without
@@ -92,7 +93,7 @@ Every invocation, every new session and every resume runs the Warm-up again.
 
 | Group | What is verified |
 | --- | --- |
-| Repository (`R`) | The launcher sits in a git working tree with the expected identity and root commit, registered on this computer; the required paths exist; a linked repository of earlier versions can be used |
+| Repository (`R`) | The launcher sits in a git working tree with the expected identity and root commit, registered on this computer; the required paths exist; a linked repository of earlier versions can be used; for a new investigation, the newest release is installed and unchanged |
 | Version (`V`) | The IJOS version declarations agree and are in the range the agent supports; the governing and methodology files are tracked and identical to `HEAD` |
 | Governing files (`G`) | `AGENTS.md` is present and points to `Docs/ijos-process.md`; that file declares exactly three checkpoints; the stage vocabulary matches the manifest |
 | Skills (`S`) | The Skills table agrees with the manifest; each of the three Skills exists, is not truncated and carries its identity header; `Methodology/` holds no unknown file |
@@ -101,6 +102,13 @@ Every invocation, every new session and every resume runs the Warm-up again.
 | Binding (`B`) | The run is bound to an IJOS version without a silent change |
 
 The full list, and which checks are mandatory, is `SPECIFICATION.md` section 4.1.
+
+**The release check.** Only the Warm-up of a new investigation makes it. It asks GitHub for
+the newest approved release, a tag `vX.Y.Z` on `main`. A newer one is downloaded, verified in
+a temporary folder and installed, and the Warm-up starts again as that release. If GitHub
+cannot be reached or the release fails its verification, the installed release is used and
+the session tells you so. Installed files that were changed block a new investigation
+(`SPECIFICATION.md` section 7.2).
 
 **Read attestation.** A verified Warm-up names the files the session must follow
 (`AGENTS.md`, `Docs/ijos-process.md`, the Skill of the entry stage, and the profile of
@@ -147,6 +155,7 @@ the cause and invoke IJOS again. No option skips a check.
 | --- | --- | --- |
 | `R3` | A downloaded archive, a shallow clone or another history | Use a complete `git clone`; for a shallow one run `git fetch --unshallow --tags` |
 | `R4` | No registration, or the installation was moved or copied | Run `python3 install.py` in the installation that is meant to be used; after a move or a copy add `--force` |
+| `R7` | Files of the installation were changed, or it does not stand on a release | `git status` in the installation shows the files; restore them, or install a release with `python3 install.py update --to X.Y.Z` |
 | `V3` | `AGENTS.md` or a methodology file differs from `HEAD` | Restore the file |
 | `D4` | The conformance suite fails | Run `python3 Tests/ijos-conformance/check.py` and repair what it reports |
 | `D5` | The researcher configuration is missing where `IJOS_CONFIG_DIR` says, lies inside the installation, or holds another file | Correct the path or the file |
@@ -170,7 +179,8 @@ To add material, tell the session what to add: it is recorded as your decision.
 A run is bound to an IJOS version, a commit and the hashes of the methodology files
 at that commit. The agent never changes a binding by itself.
 
-- A new run is bound to the installed version at `HEAD`.
+- A new run is bound to the installed version at `HEAD`, after the release check.
+- A resumed run never triggers an update.
 - A resumed run keeps its binding. If IJOS was updated since, the run continues under its
   bound version: the bound files are exported to a snapshot directory and read from there,
   and the session reports the newer version at the next existing checkpoint.
@@ -206,6 +216,10 @@ Agents/ijos-agent/
 │   ├── ijos.py         The launcher.
 │   └── agents/         Display name for Codex.
 ├── ijos_warmup/        The Warm-up controller. Standard library only.
+│   ├── synchronization.py  The release check of a new investigation.
+│   ├── release.py      Finds, verifies and installs releases.
+│   ├── startup.py      The lock, and the undoing of an interrupted update.
+│   └── ...
 ├── tests/              Synthetic repositories and projects only.
 └── local/              Machine-local records. Git-ignored.
 ```
@@ -245,12 +259,18 @@ required behavior to its tests.
 
 ### A new release
 
-1. Change the version in `AGENTS.md`, `Docs/ijos-process.md`, `CHANGELOG.md` and
-   `Templates/run-state.json`. Add the outgoing version and its last commit to
+1. Change the version in `AGENTS.md`, `Docs/ijos-process.md`, `CHANGELOG.md`,
+   `Templates/run-state.json` and both `warmup` commands of `skill/SKILL.md`. Add the outgoing version and its last commit to
    `legacy_versions` in `manifest.json` and adjust `supported_ijos_versions`.
 2. Run the tests, and the conformance suite with the private list of names
    (`Docs/provenance.md`).
-3. Commit, and tag the commit `vX.Y.Z`. Never move a published tag.
+3. Commit on `main`, and tag the commit `vX.Y.Z`. Never move a published tag.
+4. Push `main` first and the tag second. **Publishing the tag approves the release**: from
+   then on every new investigation installs it. A tag that is not meant for that needs another
+   form, such as `v0.8.0-rc.1`.
+
+What a release must keep so that an older one can install it is in `SPECIFICATION.md` section
+7.2, Between releases.
 
 ### A new platform
 
@@ -266,6 +286,8 @@ the methodology.
 - The evidence file detects accidental or naive edits. It is not a security boundary.
 - The registration stops the accidental use of a copy or a clone, not a deliberate
   registration of another one.
+- The release check trusts the GitHub repository and who may publish there; releases are not
+  signed.
 - The agent does not check where a statement of a corpus report comes from. The source
   audit of the methodology does (`Methodology/corpus-profile-v1.md` CR-4).
 - The platform may ask for permission to run the launcher and to read files outside the

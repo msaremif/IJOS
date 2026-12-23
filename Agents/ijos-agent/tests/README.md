@@ -25,7 +25,7 @@ uvx ruff check . && uvx ruff format --check . && uvx pyright
 ```
 
 Requirements: Python 3.12 or later, and `git`. The full suite takes about five minutes in
-one process: almost every test drives the launcher as a session would, one process per
+one process, more on a slow disk: almost every test drives the launcher as a session would, one process per
 command. The test classes do not depend on each other and can run at the same time.
 
 ## What is synthetic
@@ -48,6 +48,12 @@ Python's own cache of `tests/__init__.py`, which git ignores; `python3 -B` avoid
   through a release that adds products: a commit that holds only the dossier profile, then
   a commit that declares 0.5.1, adds the LITE and CORPUS products with their profiles and
   names the earlier commit in `legacy_versions`.
+- The release source of every synthetic repository is a bare repository beside it
+  (`releases.git`), where `Sandbox.commit` publishes the current state as the release of the
+  version it declares. No test contacts GitHub.
+- `test_synchronization.py` works on an installation cloned from that source, through its
+  entry point. `git` is a wrapper there: it logs each call, and can act out one failure of
+  the network, the sign-in, a download or a checkout.
 - `test_installer.py` runs the installer with an empty home and a `PATH` that holds only
   the platform commands the test puts there, as files that do nothing. No platform is
   started.
@@ -103,12 +109,19 @@ and no `AUTHORIZED` anywhere in the output.
 | 25 | CORPUS invocation | `test_invocation.py`, `test_gates.py`, `test_methodology.py` | `CorpusInvocationTests` (`test_corpus_requires_its_profile_to_be_read_before_authorization`, `test_depth_with_corpus_is_a_usage_error`, `test_resumed_corpus_run_reads_its_profile_from_the_start`, `test_other_products_never_read_the_corpus_profile`), `test_gate_resolves_an_uncertain_product_into_a_corpus_run`, `test_gate_with_a_depth_for_a_corpus_run_is_a_usage_error`, `test_missing_corpus_profile_blocks_corpus_and_uncertain_only` |
 | 26 | No product changes the tools of the session, CORPUS included | `test_invocation.py` | `SessionToolsTests` (`test_the_skill_registers_no_hook_and_names_no_tool_restriction`, `test_the_controller_has_no_command_that_decides_on_tool_calls`, `test_a_corpus_run_is_authorized_in_the_same_words_as_any_other`) |
 | 27 | A retired product type is recognized and never translated | `test_invocation.py`, `test_researcher_and_history.py` | `RetiredProductTests`, `test_a_retired_product_is_recognized_through_the_link` |
-
 | 28 | Installation on every platform; conflicts, prerequisites, paths with spaces and non-Latin letters; removal | `test_installer.py` | `InstallTests`, `CheckAndRemovalTests` |
 | 29 | Release-pinned update that undoes itself; a run in progress keeps its version | `test_installer.py` | `UpdateTests` |
 | 30 | Researcher configuration: optional, private, never quoted, never overwritten | `test_researcher_and_history.py` | `ResearcherConfigurationTests` |
 | 31 | The session is taken from the platform | `test_researcher_and_history.py` | `SessionTests` |
 | 32 | Runs recorded before this history began | `test_researcher_and_history.py` | `HistoryLinkTests` |
+| 33 | A new investigation asks for the newest approved release: none newer; a newer one; versions as numbers; a tag outside `main`, a pre-release and an untagged commit are never selected | `test_synchronization.py` | `NewestReleaseTests` |
+| 34 | A release is installed only after it was verified: its own checks, version, source, history | `test_synchronization.py` | `VerificationTests` |
+| 35 | GitHub cannot be reached, refuses the sign-in or the access, or does not answer; a failed download; a failed and an interrupted installation: the last verified release stays, and the output says so | `test_synchronization.py` | `FailureTests`, `SlowSourceTests` |
+| 36 | A changed installation or a local commit blocks a new investigation; nothing is overwritten | `test_synchronization.py` | `LocalChangeTests` |
+| 37 | A new run is bound to the installed release; an existing run keeps its version and asks nobody | `test_synchronization.py` | `BindingTests`, `RecordTests` |
+| 38 | No run uses parts of two releases: the session's protocol, the lock, Warm-ups at the same time | `test_synchronization.py` | `OneReleaseTests` |
+| 39 | Independence from the researcher configuration and other installations; no research data sent; nothing pushed | `test_synchronization.py` | `IndependenceTests` |
+| 40 | The manual commands beside the automatic update | `test_synchronization.py` | `ManualCommandTests` |
 
 ## Notes for maintainers
 
@@ -124,6 +137,8 @@ and no `AUTHORIZED` anywhere in the output.
 
 ## Not covered by automated tests
 
+- GitHub itself: its real sign-in, and a download from it. After a release is published,
+  start a new investigation from an installation of the release before it.
 - The platforms themselves: whether an invocation loads `SKILL.md`, and whether a session
   follows the protocol. Check by hand on each platform after an install: `/ijos check`, or
   `$ijos check` in Codex, from another folder must print `IJOS-WARMUP STATUS: VERIFIED`.

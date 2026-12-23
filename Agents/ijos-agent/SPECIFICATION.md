@@ -1,6 +1,6 @@
 # IJOS Agent and Mandatory Warm-up: Specification
 
-**Agent:** `ijos-agent` **Version:** 2.0.0
+**Agent:** `ijos-agent` **Version:** 2.1.0
 **Status:** Implemented. Covered by synthetic tests. What was tested on which platform is
 in the repository's `README.md`, Current release and validation status.
 **Applies to:** Claude Code, OpenAI Codex CLI and Google Antigravity CLI (section 3).
@@ -24,8 +24,9 @@ Code and Antigravity (Codex uses `$ijos`):
 
 The agent then runs the **actual** IJOS methodology from this repository. Before
 Discovery (or before continuing a resumed run) it must pass a standardized, mostly
-deterministic **Warm-up**. If the Warm-up does not authorize the run, the investigation
-does not proceed: there is no fallback to generic research, to memory of the
+deterministic **Warm-up**. For a new investigation the Warm-up first brings the installation
+to the newest approved release (section 7.2). If the Warm-up does not authorize the run, the
+investigation does not proceed: there is no fallback to generic research, to memory of the
 methodology, or to any other copy of IJOS.
 
 ## 2. Architecture
@@ -122,7 +123,8 @@ failed; otherwise it is `BLOCKED`.
 | R4 | Registration: `local/registration.json` names this root | yes |
 | R5 | Required repository paths exist and are readable | yes |
 | R6 | The linked repository of earlier versions, if there is one, can be used (section 5.2) | advisory |
-| V1 | IJOS version declarations parse and agree (`AGENTS.md`, `Docs/ijos-process.md` header, first `CHANGELOG.md` release heading, `Templates/run-state.json` `ijos_version`) | yes |
+| R7 | New investigation: the newest release is installed, unchanged (section 7.2). `WARN` when GitHub could not be asked or a newer release could not be verified; `SKIP` for a run that already has a version | yes |
+| V1 | IJOS version declarations parse and agree (`AGENTS.md`, `Docs/ijos-process.md` header, first `CHANGELOG.md` release heading, `Templates/run-state.json` `ijos_version`, and the release that the commands of `skill/SKILL.md` name) | yes |
 | V2 | The declared version is inside the agent's supported range | yes |
 | V3 | Governing and methodology files are tracked and identical to `HEAD` | yes, when the run reads the working tree |
 | G1 | `AGENTS.md` present, with its role statement and its pointer to `Docs/ijos-process.md` | yes |
@@ -144,7 +146,7 @@ failed; otherwise it is `BLOCKED`.
 | P6 | Resume only: `run-state.json` parses; recorded `ijos_version` and `stage` read | yes |
 | B1 | Binding established without a silent version change (section 5) | yes |
 
-`selfcheck` runs R, V, G, S and D only.
+`selfcheck` runs R1 to R6, V, G, S and D only.
 
 A check that cannot be evaluated because another mandatory check already failed is
 `SKIP`, so the failed list names causes and not consequences. An unexpected error
@@ -156,6 +158,11 @@ commit. For such a run V3 and D4 are skipped; V1, V2, S0 to S4 and D1 to D3 are
 evaluated on the working tree and reported as advisory; G2 is evaluated on the bound
 process document; G1, G3 and the R, P and B checks stay mandatory. The bound process
 document, Skills and required profile must carry their identity headers, or B1 fails.
+
+R7 runs only when R1 to R4 and P1 to P3 passed, because only then is a run known to be new.
+It comes before every check of the methodology, so those checks judge the release that will
+run the investigation. A Warm-up that is blocked afterwards, for example on P5, keeps the
+release it installed.
 
 ### 4.2 Project, workspace and source folders
 
@@ -225,6 +232,12 @@ it must follow.
 - **Required reads** at Warm-up: `AGENTS.md`, the process document, the Skill of the
   entry stage, and the profile of the product (`DOSSIER`, `LITE`, `CORPUS`), or
   every profile when the product is `UNCERTAIN`.
+- **The session's own protocol.** A platform loads `skill/SKILL.md` before the Warm-up runs,
+  so a session can follow the protocol of an earlier release. The commands in `SKILL.md`
+  therefore name their release (`--protocol X.Y.Z`). When that is not the installed release,
+  or none is named, the installed `skill/SKILL.md` is the first required read and the output
+  says that it replaces the one the session started with. A gate requires it again when it
+  changed since. It is compared by hash and is not part of the bound methodology.
 - For each required file the controller picks line numbers at random (two for files up
   to 400 lines, three otherwise, spread across the file) among lines of 30 to 300
   characters, preferring ASCII lines that occur once in the file and carry words. It
@@ -257,7 +270,8 @@ lines passes: the controller cannot tell a full read from a targeted one.
 
 Each execution record holds: Warm-up ID, timestamp (UTC), mode, session ID where known,
 agent name and version, repository root, `HEAD`, root commit, declared IJOS version and
-its sources, the release the installation stands on, methodology source, bound commit,
+its sources, the release the installation stands on, the release check of a new
+investigation (section 7.2), methodology source, bound commit,
 fingerprint, per-file hashes, verified Skill identities, dependencies, conformance result,
 the place of the researcher configuration with the hash of each file and never its text, project and workspace paths, source
 folders (path, required, present, entry count), output type, every check with its
@@ -279,7 +293,7 @@ methodology at that commit. The agent never changes a binding by itself.
 
 | Situation | Outcome |
 | --- | --- |
-| New run | Bound to the declared version at `HEAD`; requires V3 and D4 |
+| New run | Bound to the declared version at `HEAD`, after the release check (section 7.2); requires R7, V3 and D4 |
 | Resume, state file present, methodology unchanged | Same binding; reads come from the working tree |
 | Resume or gate, methodology changed since binding | The working-tree authorization is invalidated. The bound commit is verified (it exists and its files hash to the recorded values), the bound files are exported to a snapshot directory, and the run continues under its binding with reads from the snapshot. The newer local methodology is reported for an owner decision at the next existing checkpoint |
 | Resume, no state file, `run-state.json` records the current version | First binding, to `HEAD`; requires V3 and D4 |
@@ -308,8 +322,10 @@ methodology at that commit. The agent never changes a binding by itself.
 - A snapshot is exported on demand to
   `<system temp>/ijos-agent-snapshots/<commit>/<path>` and verified against the recorded
   hashes every time. `AGENTS.md` is always read from the working tree.
-- `legacy_versions` maps an earlier version to its last commit in this repository. It is
-  empty in 0.7.0, the first version of this history.
+- `legacy_versions` maps an earlier version to its release commit in this repository. The
+  first one is 0.7.0, the first version of this history.
+- Resuming never installs a release and never asks for one. A run is new, and gets the
+  newest release, only while it has neither a binding nor a `run-state.json`.
 - A product needs its profile in the bound methodology. A run bound to a version that
   does not hold that profile is refused (B1) with the products the binding supports,
   and switching versions needs an owner decision (`rebind`).
@@ -354,14 +370,16 @@ and before it produces the Machine Final (`MACHINE_COMPLETE`). Stage names are t
 2. re-verifies identity (R1 to R4), the binding (section 5) and `run-state.json`
    consistency;
 3. requires attestation of the stage's Skill, the profile of the product (every profile
-   for `UNCERTAIN`), and `AGENTS.md` if it changed, unless the same content was attested
-   in this cycle;
+   for `UNCERTAIN`), and `AGENTS.md` and `skill/SKILL.md` if they changed, unless the same
+   content was attested in this cycle;
 4. records the stage authorization.
 
 Gates are automatic. They are not checkpoints, never wait for the owner and never
 change the three checkpoints of `Docs/ijos-process.md` section 3.
 
 ## 7. Installation and releases
+
+### 7.1 Manual commands
 
 `install.py` is run by the owner and never by a session. Python 3.12 or later and `git`;
 standard library only; no administrator rights; no package is installed.
@@ -382,12 +400,92 @@ Exit codes: `0` done; `2` refused or a check failed; `64` usage error.
   entry point is never touched, with or without `--force`. A link that leads elsewhere is
   replaced only with `--force`, and its target is left alone.
 - **A release is a tag `vX.Y.Z`** of this history. `update --to` refuses a tag that does not
-  descend from the root commit and an installation with local changes. After the move the new
-  release checks itself, with its own code; if that fails, the previous position is
-  restored.
-- **Nothing updates by itself.** The controller never uses the network, and an installation
-  never follows a branch.
-- An update changes the working tree and not the binding of a run (section 5.1).
+  descend from the root commit, a tag whose files declare another version, and an
+  installation with local changes. The release checks itself first, with its own code, in a
+  temporary folder; only then does the installation change, and it checks itself once more
+  there. If that fails, the previous position is restored.
+- `update --to` can also install an older release. That lasts until the next new
+  investigation, whose Warm-up installs the newest one again.
+- An update changes the working tree and not the binding of a run (section 5.1). An
+  installation never follows a branch.
+
+### 7.2 Automatic release synchronization
+
+The Warm-up of every **new** investigation runs the release check (R7) before the run is
+bound. There is no command and no setting for it. Resumes, gates and every other command of
+the controller contact nobody.
+
+1. **The installation must be an unchanged release.** Tracked files that differ from `HEAD`,
+   a `HEAD` without a release tag, or a release tag that GitHub does not hold at the same
+   commit block the new investigation. Nothing is overwritten, merged or uploaded: the owner
+   restores the files or installs a release. Where only governing or methodology files
+   changed, V3 reports it and R7 is `SKIP`.
+2. **The source.** Releases come only from `repository.release_source` in `manifest.json`.
+   The remote `origin` of the installation must be that repository (the https and ssh
+   spellings of its address are equal). It is never changed, and no other remote is used.
+3. **The question.** `git ls-remote origin refs/heads/main refs/tags/v*`, with a limit of 30
+   seconds.
+4. **An approved release** is a tag that is exactly `vX.Y.Z`, without a suffix, on a commit
+   of the remote's `main` branch. Versions are compared as numbers: 0.7.10 is newer than
+   0.7.9. A branch, an untagged commit, a pre-release tag such as `v0.8.0-rc.1` and a tag
+   outside `main` are never selected.
+5. **Download.** The remote's `main` and the one tag, into git's object store. The files of
+   the installation do not change. A local tag of the same name with another commit is
+   refused, never moved.
+6. **Verification.** The commit has the root commit of this history; the files declare the
+   version of the tag; the entry points stand where the platforms' links lead; the manifest
+   names the same release source. Then the release is installed in a temporary folder with an
+   empty home and runs its own checks there, the conformance suite included.
+7. **Activation.** A journal (`local/update.json`) is written, the working tree moves to the
+   commit without moving a branch, `HEAD` and the files are compared with the release, and
+   the journal is removed.
+8. **Restart.** The Warm-up replaces its own process with the launcher of the installed
+   release, with the same arguments. Every line of the program, the checks, the methodology
+   and the run's binding then come from that release. It repeats the check, finds itself the
+   newest, and binds the run.
+9. **The session.** It must read the installed `SKILL.md` before it is authorized (section
+   4.5).
+
+When the newest release cannot be verified, the next lower one that is still newer than the
+installed one is tried.
+
+| Situation | Result in the record | R7 | The new investigation |
+| --- | --- | --- | --- |
+| The installed release is the newest | `NEWEST` | `PASS` | Starts |
+| A newer release was installed | `UPDATED` | `PASS` | Starts as that release |
+| No network, no answer in time, expired sign-in, access denied, or `origin` is another repository | `NOT_CHECKED` | `WARN` | Starts with the installed release |
+| A download failed, a newer release failed its verification, or the files could not be changed | `NOT_UPDATED` | `WARN` | Starts with the last verified release |
+| The installation is not an unchanged release, or an update could not be undone | `REFUSED` | `FAIL` (`SKIP` where V3 names the cause) | Blocked |
+
+**Why it continues without a check.** The installed release was verified when it was
+installed and is verified again by every check of this Warm-up. A missing network connection
+does not make it unsafe, only possibly old. The output never calls it the newest: it says
+that no check was made and why, and the session must tell the owner so when the run is
+authorized.
+
+**One command at a time.** Every command of the launcher and of `install.py` holds a lock on
+the installation folder: a Warm-up alone, reading commands together. A command loads its
+program only after it has the lock, so its files cannot change while it runs. It waits up to
+100 seconds and then ends with `USAGE_ERROR`, having checked and changed nothing. The lock
+belongs to the process and ends with it. Two Warm-ups at the same time therefore install a
+release once.
+
+**An interrupted update.** A command that finds the journal undoes the update first: git
+moves `HEAD` last, so the files go back to `HEAD`. This is done only when every differing
+file is one that the update left. Any other content is kept, and the installation is refused
+until the owner has restored it.
+
+**Between releases.** A release that replaces another one relies on four things, which every
+later release must keep: the paths `skill/SKILL.md`, `skill/ijos.py` and `install.py`; the
+command `install.py install --platform claude`, which ends with 0 only when the checks pass;
+the interpreter options `-X ijos-held=<kind>:<descriptor>` and `-X ijos-updated-from=<tag>`;
+and the options of `warmup`, with the status line as the first line of the output. A new
+option of `warmup` is therefore optional.
+
+**What is sent.** git's own protocol for these requests: the address of the repository, the
+names of its references and commits, and the GitHub sign-in that git already uses for it. No
+subject, path, workspace, file, record or configuration is part of it, and no code of the
+agent sends a commit.
 
 ## 8. Controller contract
 
@@ -395,7 +493,7 @@ Invocation: `python3 <skill dir>/ijos.py <command> [options]`. Python 3.12 or la
 
 | Command | Options | Effect |
 | --- | --- | --- |
-| `warmup` | `--project PATH` `--mode new\|resume` `[--workspace NAME_OR_PATH]` `[--source-folder PATH]...` `[--stage STAGE]` `[--session ID]` `[--json]` | Runs every check, writes the evidence, issues the read challenge |
+| `warmup` | `--project PATH` `--mode new\|resume` `[--protocol X.Y.Z]` `[--workspace NAME_OR_PATH]` `[--source-folder PATH]...` `[--stage STAGE]` `[--session ID]` `[--json]` | For a new run, installs a newer release first (section 7.2). Runs every check, writes the evidence, issues the read challenge |
 | `attest` | `--workspace PATH` `[--product ARTICLE\|DOSSIER\|LITE\|CORPUS\|UNCERTAIN]` `[--depth COMPACT\|COMPREHENSIVE]` `[--answers-file PATH]` `[--json]`; answers on standard input | Verifies answers; authorizes, or issues the remaining challenge |
 | `gate` | `--workspace PATH` `--stage STAGE` `[--product ...]` `[--depth ...]` `[--session ID]` `[--json]` | Stage gate (section 6) |
 | `status` | `--workspace PATH` `[--json]` | Read-only state and live validity |
@@ -438,9 +536,11 @@ substitute. With `--json` the command prints one JSON object instead.
   the session ID are recorded as given (section 4.6).
 - Evidence lives in the project workspace, never in this repository. A project inside this
   repository is refused.
-- The controller makes no network request and starts no process other than `git` and
-  the conformance suite. The launcher may replace itself with the recorded Python (section
-  3).
+- The controller contacts GitHub, through `git`, only in the Warm-up of a new
+  investigation, and sends no research data (section 7.2). It has no command that sends a
+  commit. It starts no process other than `git`, the conformance suite and, in a temporary
+  folder, the installer of a release it verifies. A command replaces itself with the recorded
+  Python (section 3), under the lock, and as an installed release (section 7.2).
 - It reads only this repository, the project path it is given, the source folders it
   is given (existence and entry count), the researcher configuration, a repository the owner
   linked, and its own directories in the system temporary directory. It never searches for a
@@ -454,8 +554,8 @@ substitute. With `--json` the command prints one JSON object instead.
 A research mode, product or preset of the agent's own (the agent carries the product
 vocabulary of the methodology and defines none); combined or new Skills; specialized
 agents; hooks; a subagent or `--agent` profile; any change to methodology, templates or
-the three checkpoints; production or release tooling; synchronization with any other
-environment.
+the three checkpoints; tooling that makes or publishes a release; merging or keeping local
+changes of an installation; synchronization of anything but the approved releases.
 
 ## 11. Known limits
 
@@ -485,6 +585,16 @@ environment.
   methodological and editorial check, made in the source audit of the run.
 - For a run bound to an earlier version, the governing file of that version is not
   exported: `git show <commit>:AGENTS.md` gives it (`Docs/ijos-process.md` section 4c).
+- The release check trusts GitHub and the account that may publish there: a release is not
+  signed. The root commit, the version, the source and the release's own checks detect a wrong
+  or broken release, not one that a person with write access made to deceive.
+- Release 0.7.0 has no release check. It needs one manual update to 0.7.1.
+- A session that runs without network access or without write access to the installation gets
+  `NOT_CHECKED` or `NOT_UPDATED`. `SKILL.md` tells it to ask the platform for both.
+- Untracked files in the installation folder are not looked at. One that lies where a newer
+  release has a file stops the update, and is kept.
+- Installing a release adds its own checks to the Warm-up, usually well under a minute. A
+  session must allow the command several minutes.
 - At each IJOS version bump the outgoing version and its last commit must be added to
   `legacy_versions` in `manifest.json`; until then a run of that version that has no
   Warm-up state file is blocked.

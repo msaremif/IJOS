@@ -47,6 +47,7 @@ AUTHORIZATION_KEYS = {
     "authorized_at",
     "reason",
     "failed_attestations",
+    "protocol",
 }
 PAYLOAD_KEYS = {
     "status",
@@ -68,6 +69,7 @@ RECORD_KEYS = {
     "session",
     "agent",
     "repository",
+    "release_check",
     "ijos_version",
     "methodology",
     "skills",
@@ -81,7 +83,7 @@ RECORD_KEYS = {
     "failed",
 }
 CHECK_IDS = [
-    *("R1", "R2", "R3", "R4", "R5", "R6"),
+    *("R1", "R2", "R3", "R4", "R5", "R6", "R7"),
     *("V1", "V2", "V3"),
     *("G1", "G2", "G3"),
     *("S0", "S1", "S2", "S3", "S4"),
@@ -613,13 +615,18 @@ class SkillDiscoveryTests(SyntheticCase):
         self.assertEqual(payload["status"], support.VERIFIED)
         record = payload["record"]
         ids = [check["id"] for check in record["checks"]]
-        self.assertEqual(ids, [check for check in CHECK_IDS if check[0] in "RVGSD"])
+        # R7 asks for newer releases, which only a new investigation does.
+        self.assertEqual(
+            ids, [check for check in CHECK_IDS if check[0] in "RVGSD" and check != "R7"]
+        )
         self.assertTrue(all(check["status"] == "PASS" for check in record["checks"]))
         self.assertIsNone(payload["workspace"])
         self.assertIsNone(payload["state_path"])
         self.assertEqual(
             sorted(entry.name for entry in box.root.iterdir()),
-            sorted([box.repo.name, box.home.name, box.tmp.name, box.elsewhere.name]),
+            sorted(
+                path.name for path in (box.repo, box.releases, box.home, box.tmp, box.elsewhere)
+            ),
         )
 
 
@@ -1113,7 +1120,7 @@ class WarmupReportTests(SyntheticCase):
         self.assertRegex(record["timestamp"], support.TIMESTAMP_PATTERN)
         self.assertEqual(record["mode"], "new")
         self.assertEqual(record["session"], support.SESSION)
-        self.assertEqual(record["agent"], {"name": "ijos-agent", "version": "2.0.0"})
+        self.assertEqual(record["agent"], {"name": "ijos-agent", "version": "2.1.0"})
         self.assertEqual(
             record["repository"],
             {
@@ -1123,7 +1130,7 @@ class WarmupReportTests(SyntheticCase):
                 "head": box.head,
                 "root_commit": box.legacy_commit,
                 "registered": True,
-                "release": None,
+                "release": f"v{support.CURRENT_VERSION}",
             },
         )
         version = record["ijos_version"]
@@ -1136,6 +1143,7 @@ class WarmupReportTests(SyntheticCase):
                 support.PROCESS: support.CURRENT_VERSION,
                 support.CHANGELOG: support.CURRENT_VERSION,
                 support.RUN_STATE_TEMPLATE: support.CURRENT_VERSION,
+                support.PROTOCOL: support.CURRENT_VERSION,
             },
         )
         methodology = record["methodology"]
@@ -1239,8 +1247,8 @@ class WarmupReportTests(SyntheticCase):
         self.assertIn(record["methodology"]["fingerprint"][:16], text)
         self.assertNotIn(record["methodology"]["fingerprint"], text, "only 16 hex are printed")
         self.assertIn(str(box.repo), text)
-        self.assertIn("Identity: ijos; registered: yes; release none", text)
-        self.assertIn("ijos-agent 2.0.0", text)
+        self.assertIn(f"Identity: ijos; registered: yes; release v{support.CURRENT_VERSION}", text)
+        self.assertIn("ijos-agent 2.1.0", text)
         self.assertIn(support.CONFORMANCE_SUMMARY, text)
         self.assertIn(str(project), text)
         self.assertIn(str(workspace), text)
