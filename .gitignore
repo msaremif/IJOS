@@ -1,0 +1,82 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+.cursor/
+
+# Local metadata of the agent platforms (never methodology)
+.claude/
+.codex/
+.agents/
+.gemini/
+
+# IJOS Agent: machine-local records of the installer (never tracked)
+Agents/ijos-agent/local/
+
+# Temporary and working files
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej
+tmp/
+temp/
+
+# No investigation, workspace or personal configuration ever enters this repository
+/Workspace/
+/Projects/
+/IJOS-*/
+/local/
+private-terms.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+.next/
+.cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
