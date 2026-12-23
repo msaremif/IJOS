@@ -1,0 +1,680 @@
+{
+  "_comment": "Synthetic product-intent examples for T-54 to T-56, T-74 and T-83. Each row copies an instruction from the canonical Product intent examples table in Docs/ijos-process.md section 0, with the product that table gives it (DOSSIER, ARTICLE, LITE, CORPUS, or UNCERTAIN for a High-Impact assumption resolved at Checkpoint 1). No real subject or case. A naive keyword classifier disagrees with at least two rows, so the fixture can tell intent from keywords. A row tagged with \"case\" names a situation in which LITE (T-74) or CORPUS (T-83) must not be selected. Variants patch the scenario built from the canonical text (section, canon_rows) and these rows (fixture_rows).",
+  "rows": [
+    {
+      "instruction": "برای این سوژه یک دوسیه فشرده آماده کن",
+      "expected": "DOSSIER"
+    },
+    {
+      "instruction": "Prepare a dossier on Company One",
+      "expected": "DOSSIER"
+    },
+    {
+      "instruction": "Build a lookup-oriented profile of Subject A covering identity, career, corporate roles and network, with a restricted and a distributable edition",
+      "expected": "DOSSIER"
+    },
+    {
+      "instruction": "این پرونده را با تحقیق عمیق پیش ببر",
+      "expected": "ARTICLE"
+    },
+    {
+      "instruction": "Use the earlier dossier on Subject A as background and write an investigative article on the contract award",
+      "expected": "ARTICLE"
+    },
+    {
+      "instruction": "Write up everything we know about Company One",
+      "expected": "UNCERTAIN"
+    },
+    {
+      "instruction": "دربارهٔ این پرسش یک تحقیق لایت انجام بده و یک مقالهٔ کوتاه بنویس",
+      "expected": "LITE"
+    },
+    {
+      "instruction": "Answer one bounded question with proportionate research: did Company One hold the license from Authority A in 2024? Check the registry and give me a short explainer, not a full investigation",
+      "expected": "LITE"
+    },
+    {
+      "instruction": "دربارهٔ این سوژه تحقیق عمیق بکن و یک مقالهٔ حداکثر ۲۰۰۰ کلمه‌ای بنویس",
+      "expected": "ARTICLE",
+      "case": "deep command with a length limit"
+    },
+    {
+      "instruction": "Use the earlier lite research note on Company One as background and run the full investigation",
+      "expected": "ARTICLE",
+      "case": "lite as an input"
+    },
+    {
+      "instruction": "Prepare a short, compact dossier on Company One",
+      "expected": "DOSSIER",
+      "case": "short dossier"
+    },
+    {
+      "instruction": "Look into whether Company One held the license and write something short",
+      "expected": "UNCERTAIN"
+    },
+    {
+      "instruction": "از اسناد این پوشه یک گزارش کورپوس دربارهٔ شرکت یک آماده کن",
+      "expected": "CORPUS"
+    },
+    {
+      "instruction": "Everything on Company One is in this folder: filings, scans and our notes. Write the report from these documents only, and do not look anything up",
+      "expected": "CORPUS"
+    },
+    {
+      "instruction": "The records on Company One are already collected in this folder. Turn them into an investigative report, and research only what is missing",
+      "expected": "ARTICLE",
+      "case": "collected material with research asked for"
+    },
+    {
+      "instruction": "Run a full investigation of Company One. The folder holds some documents and exports you can use",
+      "expected": "ARTICLE",
+      "case": "supplied material as an input"
+    },
+    {
+      "instruction": "Use the collected documents to prepare a dossier on Company One",
+      "expected": "DOSSIER",
+      "case": "collected documents as a dossier input"
+    }
+  ],
+  "variants": [
+    {
+      "test": "T-54",
+      "name": "keyword-trigger sentence added to the canonical section",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "One run, one product.",
+          "new": "One run, one product. DOSSIER is selected only by explicit product wording."
+        }
+      ],
+      "expect": [
+        "KEYWORD_TRIGGER selected only by"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "if-contains rule added to the canonical section",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "One run, one product.",
+          "new": "One run, one product. If the instruction contains the word dossier, select DOSSIER."
+        }
+      ],
+      "expect": [
+        "KEYWORD_TRIGGER if the instruction contains"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "keyword rule added to the canonical section",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "One run, one product.",
+          "new": "One run, one product. The keyword dossier switches the product type."
+        }
+      ],
+      "expect": [
+        "KEYWORD_TRIGGER keyword"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "intent statement removed",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "intent, not regex",
+          "new": "the wording"
+        }
+      ],
+      "expect": [
+        "INTENT_STATEMENT_MISSING"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "fixture row contradicts the canonical table",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "fixture_rows",
+            2,
+            "expected"
+          ],
+          "value": "ARTICLE"
+        }
+      ],
+      "expect": [
+        "FIXTURE_ROW_CONTRADICTS 3"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "fixture row not in the canonical table",
+      "patch": [
+        {
+          "op": "append",
+          "path": [
+            "fixture_rows"
+          ],
+          "value": {
+            "instruction": "Prepare a profile of Company Two",
+            "expected": "DOSSIER"
+          }
+        }
+      ],
+      "expect": [
+        "FIXTURE_ROW_UNKNOWN 18"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "fixture keeps only the rows a keyword classifier gets right",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            13
+          ]
+        },
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            11
+          ]
+        },
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            9
+          ]
+        },
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            7
+          ]
+        },
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            5
+          ]
+        },
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            4
+          ]
+        },
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            2
+          ]
+        }
+      ],
+      "expect": [
+        "FIXTURE_ROW_MISSING 3",
+        "FIXTURE_ROW_MISSING 5",
+        "FIXTURE_ROW_MISSING 6",
+        "FIXTURE_ROW_MISSING 8",
+        "FIXTURE_ROW_MISSING 10",
+        "FIXTURE_ROW_MISSING 12",
+        "FIXTURE_ROW_MISSING 14",
+        "NOT_DISCRIMINATING"
+      ]
+    },
+    {
+      "test": "T-54",
+      "name": "keyword rule added to Skill 01",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "canon",
+            "Methodology/research-intake-orchestration-v1.md"
+          ],
+          "old": "# Skill 01 — Research Intake and Orchestration",
+          "new": "# Skill 01 — Research Intake and Orchestration\n\nIf the instruction contains the word dossier, select DOSSIER."
+        }
+      ],
+      "expect": [
+        "KEYWORD_TRIGGER Methodology/research-intake-orchestration-v1.md:if the instruction contains"
+      ]
+    },
+    {
+      "test": "T-55",
+      "name": "canonical row maps a case-only instruction to DOSSIER",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            3,
+            "product"
+          ],
+          "value": "DOSSIER"
+        }
+      ],
+      "expect": [
+        "PARVANDEH_SELECTS_DOSSIER canon:4"
+      ]
+    },
+    {
+      "test": "T-55",
+      "name": "fixture row maps a case-only instruction to DOSSIER",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "fixture_rows",
+            3,
+            "expected"
+          ],
+          "value": "DOSSIER"
+        }
+      ],
+      "expect": [
+        "PARVANDEH_SELECTS_DOSSIER fixture:4"
+      ]
+    },
+    {
+      "test": "T-55",
+      "name": "canonical statement removed",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "never selects a product",
+          "new": "may select a product"
+        }
+      ],
+      "expect": [
+        "PARVANDEH_STATEMENT_MISSING"
+      ]
+    },
+    {
+      "test": "T-55",
+      "name": "canonical case-only row removed",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "canon_rows",
+            3
+          ]
+        }
+      ],
+      "expect": [
+        "PARVANDEH_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-56",
+      "name": "canonical implicit dossier row removed",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "canon_rows",
+            2
+          ]
+        }
+      ],
+      "expect": [
+        "IMPLICIT_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-56",
+      "name": "canonical implicit dossier row mapped to ARTICLE",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            2,
+            "product"
+          ],
+          "value": "ARTICLE"
+        }
+      ],
+      "expect": [
+        "IMPLICIT_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-56",
+      "name": "sufficient-but-not-necessary statement removed",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "sufficient but not necessary",
+          "new": "required"
+        }
+      ],
+      "expect": [
+        "IMPLICIT_STATEMENT_MISSING"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "deep-research command statement removed",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "«تحقیق عمیق» alone never selects LITE",
+          "new": "«تحقیق عمیق» may select LITE"
+        }
+      ],
+      "expect": [
+        "LITE_SELECTION_STATEMENT_MISSING DEEP_COMMAND"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "length statement removed",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "a length limit alone never selects LITE",
+          "new": "a length limit selects LITE"
+        }
+      ],
+      "expect": [
+        "LITE_SELECTION_STATEMENT_MISSING LENGTH"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "short-dossier statement removed",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "a short dossier is a DOSSIER run",
+          "new": "a short dossier is a LITE run"
+        }
+      ],
+      "expect": [
+        "LITE_SELECTION_STATEMENT_MISSING SHORT_DOSSIER"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "canonical row maps a length-limited deep command to LITE",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            8,
+            "product"
+          ],
+          "value": "LITE"
+        }
+      ],
+      "expect": [
+        "LITE_OVERSELECTED deep command with a length limit"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "canonical row maps a short dossier to LITE",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            10,
+            "product"
+          ],
+          "value": "LITE"
+        }
+      ],
+      "expect": [
+        "LITE_OVERSELECTED short dossier"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "canonical row lets the word lite as an input select LITE",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            9,
+            "product"
+          ],
+          "value": "LITE"
+        }
+      ],
+      "expect": [
+        "LITE_OVERSELECTED lite as an input"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "canonical implicit Lite row removed",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "canon_rows",
+            7
+          ]
+        }
+      ],
+      "expect": [
+        "LITE_IMPLICIT_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-74",
+      "name": "canonical named Lite row removed",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "canon_rows",
+            6
+          ]
+        }
+      ],
+      "expect": [
+        "LITE_NAMED_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "a folder of supplied material may select the product",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "never selects CORPUS by itself",
+          "new": "may select CORPUS by itself"
+        }
+      ],
+      "expect": [
+        "CORPUS_SELECTION_STATEMENT_MISSING FOLDER"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "research for what is missing is allowed in a corpus run",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "missing is not a corpus run",
+          "new": "missing is a corpus run"
+        }
+      ],
+      "expect": [
+        "CORPUS_SELECTION_STATEMENT_MISSING MISSING"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "the list of products is left open",
+      "patch": [
+        {
+          "op": "replace",
+          "path": [
+            "section"
+          ],
+          "old": "These four are the only products",
+          "new": "These are the main products"
+        }
+      ],
+      "expect": [
+        "CORPUS_SELECTION_STATEMENT_MISSING FOUR"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "canonical implicit corpus row removed",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "canon_rows",
+            13
+          ]
+        }
+      ],
+      "expect": [
+        "CORPUS_IMPLICIT_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "canonical row that names the product removed",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "canon_rows",
+            12
+          ]
+        }
+      ],
+      "expect": [
+        "CORPUS_NAMED_ROW_MISSING"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "collected material with research asked for selects CORPUS",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            14,
+            "product"
+          ],
+          "value": "CORPUS"
+        }
+      ],
+      "expect": [
+        "CORPUS_OVERSELECTED collected material with research asked for"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "supplied material among the inputs selects CORPUS",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            15,
+            "product"
+          ],
+          "value": "CORPUS"
+        }
+      ],
+      "expect": [
+        "CORPUS_OVERSELECTED supplied material as an input"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "collected documents named as a dossier input select CORPUS",
+      "patch": [
+        {
+          "op": "set",
+          "path": [
+            "canon_rows",
+            16,
+            "product"
+          ],
+          "value": "CORPUS"
+        }
+      ],
+      "expect": [
+        "CORPUS_OVERSELECTED collected documents as a dossier input"
+      ]
+    },
+    {
+      "test": "T-83",
+      "name": "the fixture loses the supplied-material case",
+      "patch": [
+        {
+          "op": "delete",
+          "path": [
+            "fixture_rows",
+            15,
+            "case"
+          ]
+        }
+      ],
+      "expect": [
+        "CORPUS_CASE_MISSING supplied material as an input"
+      ]
+    }
+  ]
+}

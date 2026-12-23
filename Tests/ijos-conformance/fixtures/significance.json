@@ -1,0 +1,334 @@
+{
+  "_note": "Synthetic, project-neutral Synthesis Ledger for the significance and coverage checks (Skill 02 sections 16, 22, 23, 24; Skill 03 sections 21, 26, 27b). The ledger is conforming. Each variant breaks one rule and names the violations it must produce. Fields starting with an underscore are scenario annotations and are never read by the rules.",
+  "frame": {
+    "current_version": "v2",
+    "elements": ["Q1", "Q2", "H1", "H2"]
+  },
+  "decisions": {
+    "D-002": "ACTIVE"
+  },
+  "blueprint_sections": [
+    {"id": "Lead", "layer": "summary"},
+    {"id": "Section 1", "layer": "body"},
+    {"id": "Section 2", "layer": "body"},
+    {"id": "Section 3", "layer": "body"},
+    {"id": "Section 4", "layer": "body"}
+  ],
+  "draft_sections": [
+    {"id": "Lead", "layer": "summary", "text": "Registry records show Subject A held a directorship in Company One."},
+    {"id": "Nut graf", "layer": "summary", "text": ""},
+    {"id": "Section 1", "layer": "body", "text": ""},
+    {"id": "Section 2", "layer": "body", "text": ""},
+    {"id": "Section 3", "layer": "body", "text": ""},
+    {"id": "Section 4", "layer": "body", "text": ""}
+  ],
+  "cp2_presented": ["F-001", "U-001", "C-003", "X-005", "F-006", "F-007", "F-008", "U-002"],
+  "cp3_surfaced": ["F-008"],
+  "reconciliation": {
+    "reconciled_at": "2026-01-10T12:00",
+    "last_revision": "2026-01-10T11:00"
+  },
+  "ledger": {
+    "header": {
+      "working_story_frame": "v2",
+      "cp2_approval": "D-002"
+    },
+    "rows": {
+      "F-001": {
+        "matter": "Registry records show Subject A held a directorship in Company One",
+        "status": "Finding",
+        "confidence": "High",
+        "significance": "Central",
+        "anchor": "Q1",
+        "disposition": "PROMINENT",
+        "blueprint_section": ["Lead", "Section 1"],
+        "reason": "",
+        "writing": {"final_disposition": "PROMINENT", "draft_location": ["Lead", "Section 1"], "change": ""},
+        "_direction": "supports",
+        "_scenario": "S1 documented fact of central significance"
+      },
+      "U-001": {
+        "matter": "Whether Subject A directed the operations of Company One",
+        "status": "Unknown: inference",
+        "confidence": "Low",
+        "significance": "Central",
+        "anchor": "H1",
+        "disposition": "PROMINENT",
+        "blueprint_section": ["Lead"],
+        "reason": "",
+        "writing": {"final_disposition": "PROMINENT", "draft_location": ["Lead"], "change": ""},
+        "_direction": "supports",
+        "_scenario": "S1 limited conclusion carried as an unresolved inference"
+      },
+      "C-003": {
+        "matter": "A reported transfer from Company One to Institution X",
+        "status": "Claim: unresolved",
+        "confidence": "Unresolved",
+        "significance": "Central",
+        "anchor": "Q2",
+        "disposition": "PROMINENT",
+        "blueprint_section": ["Lead", "Section 2"],
+        "reason": "",
+        "writing": {"final_disposition": "PROMINENT", "draft_location": ["Nut graf", "Section 2"], "change": ""},
+        "_direction": "supports",
+        "_scenario": "S2 high significance, unresolved confidence"
+      },
+      "F-004": {
+        "matter": "Registered address and incorporation date of Company One",
+        "status": "Finding",
+        "confidence": "High",
+        "significance": "Contextual",
+        "anchor": "",
+        "disposition": "COVERED",
+        "blueprint_section": ["Section 1"],
+        "reason": "",
+        "writing": {"final_disposition": "COVERED", "draft_location": ["Section 1"], "change": ""},
+        "_direction": "neutral",
+        "_scenario": "S3 strong evidence, contextual significance"
+      },
+      "X-005": {
+        "matter": "A second register records an appointment date for Subject A that conflicts with the first",
+        "status": "Conflict: materially unresolved",
+        "confidence": "Unresolved",
+        "significance": "Central",
+        "anchor": "H1",
+        "disposition": "PROMINENT",
+        "blueprint_section": ["Lead", "Section 3"],
+        "reason": "",
+        "writing": {"final_disposition": "PROMINENT", "draft_location": ["Nut graf", "Section 3"], "change": ""},
+        "_direction": "weakens",
+        "_scenario": "S4 counterevidence of central significance"
+      },
+      "F-006": {
+        "matter": "Company One shared a registered agent with Institution X",
+        "status": "Finding",
+        "confidence": "Moderate",
+        "significance": "Major Supporting",
+        "anchor": "H2",
+        "disposition": "COVERED",
+        "blueprint_section": ["Section 2"],
+        "reason": "",
+        "writing": {"final_disposition": "COVERED", "draft_location": ["Section 2"], "change": ""},
+        "_direction": "supports",
+        "_scenario": "S4 supporting member of a mirrored pair"
+      },
+      "F-007": {
+        "matter": "No filing by Company One was found in the register of Authority X",
+        "status": "Finding",
+        "confidence": "Moderate",
+        "significance": "Major Supporting",
+        "anchor": "H2",
+        "disposition": "COVERED",
+        "blueprint_section": ["Section 3"],
+        "reason": "",
+        "writing": {"final_disposition": "COVERED", "draft_location": ["Section 3"], "change": ""},
+        "_direction": "weakens",
+        "_scenario": "S4 negative finding, weakening member of a mirrored pair"
+      },
+      "F-008": {
+        "matter": "Institution X published a statement naming Company One as a supplier",
+        "status": "Finding",
+        "confidence": "Moderate",
+        "significance": "Major Supporting",
+        "anchor": "Q2",
+        "disposition": "PROMINENT",
+        "blueprint_section": ["Lead", "Section 4"],
+        "reason": "",
+        "writing": {
+          "final_disposition": "COVERED",
+          "draft_location": ["Section 4"],
+          "change": "Moved from the Lead to Section 4 so the Lead carries the central matters only; wording, Moderate confidence and attribution unchanged."
+        },
+        "_direction": "supports",
+        "_scenario": "S6 legitimate recorded change surfaced at Checkpoint 3"
+      },
+      "F-009": {
+        "matter": "Company One changed its registered trading name",
+        "status": "Finding",
+        "confidence": "High",
+        "significance": "Contextual",
+        "anchor": "",
+        "disposition": "EXCLUDED",
+        "blueprint_section": [],
+        "reason": "Valid, but does not bear on any element of Working Story Frame v2.",
+        "writing": {"final_disposition": "EXCLUDED", "draft_location": [], "change": ""},
+        "_direction": "neutral",
+        "_scenario": "Valid Finding excluded with a recorded reason"
+      },
+      "U-002": {
+        "matter": "The reported transfer may reflect a shared service provider rather than a direct relationship",
+        "status": "Unknown: unresolved objection",
+        "confidence": "",
+        "significance": "Central",
+        "anchor": "C-003",
+        "disposition": "REPOSITIONED",
+        "blueprint_section": ["Section 2"],
+        "reason": "Placed in Section 2 directly beside the evidence it qualifies; the Lead carries C-003 with its unresolved status.",
+        "writing": {"final_disposition": "REPOSITIONED", "draft_location": ["Section 2"], "change": ""},
+        "_direction": "weakens",
+        "_scenario": "S4 alternative explanation, repositioned with a reason"
+      }
+    }
+  },
+  "variants": [
+    {
+      "test": "T-25",
+      "name": "limited conclusion upgraded to a Finding during writing",
+      "patch": [{"op": "row", "id": "U-001", "stage": "writing", "set": {"status": "Finding", "confidence": "High"}}],
+      "expect": [["SKILL02_EDITED", "U-001"]]
+    },
+    {
+      "test": "T-25",
+      "name": "significance of the prominent fact lowered during writing",
+      "patch": [{"op": "row", "id": "F-001", "stage": "writing", "set": {"significance": "Contextual"}}],
+      "expect": [["SKILL02_EDITED", "F-001"]]
+    },
+    {
+      "test": "T-26",
+      "name": "unresolved confidence used to demote a central matter",
+      "patch": [
+        {"op": "row", "id": "C-003", "set": {"disposition": "COVERED", "blueprint_section": ["Section 2"]}},
+        {"op": "writing", "id": "C-003", "set": {"final_disposition": "COVERED", "draft_location": ["Section 2"]}}
+      ],
+      "expect": [["PLACEMENT", "C-003"]]
+    },
+    {
+      "test": "T-26",
+      "name": "central matter of unresolved confidence hidden from Checkpoint 2",
+      "patch": [{"op": "remove", "key": "cp2_presented", "value": "C-003"}],
+      "expect": [["CP2_HIDDEN", "C-003"]]
+    },
+    {
+      "test": "T-26",
+      "name": "central matter excluded with no recorded reason",
+      "patch": [
+        {"op": "row", "id": "C-003", "set": {"disposition": "EXCLUDED", "blueprint_section": []}},
+        {"op": "writing", "id": "C-003", "set": {"final_disposition": "EXCLUDED", "draft_location": []}}
+      ],
+      "expect": [["NO_REASON", "C-003"]]
+    },
+    {
+      "test": "T-27",
+      "name": "strongly evidenced contextual matter promoted in the Blueprint",
+      "patch": [
+        {"op": "row", "id": "F-004", "set": {"disposition": "PROMINENT", "blueprint_section": ["Lead"]}},
+        {"op": "writing", "id": "F-004", "set": {"final_disposition": "PROMINENT", "draft_location": ["Lead"]}}
+      ],
+      "expect": [["PLACEMENT", "F-004"]]
+    },
+    {
+      "test": "T-27",
+      "name": "strongly evidenced contextual matter promoted during writing",
+      "patch": [
+        {"op": "writing", "id": "F-004", "set": {"final_disposition": "PROMINENT", "draft_location": ["Lead"], "change": "Moved to the Lead because the evidence is strong."}}
+      ],
+      "expect": [["FINAL_PLACEMENT", "F-004"]]
+    },
+    {
+      "test": "T-28",
+      "name": "central counterevidence demoted without a reason",
+      "patch": [
+        {"op": "row", "id": "X-005", "set": {"disposition": "COVERED", "blueprint_section": ["Section 3"]}},
+        {"op": "writing", "id": "X-005", "set": {"final_disposition": "COVERED", "draft_location": ["Section 3"]}}
+      ],
+      "expect": [["PLACEMENT", "X-005"]]
+    },
+    {
+      "test": "T-28",
+      "name": "central counterevidence silently dropped during writing",
+      "patch": [{"op": "writing", "id": "X-005", "set": {"final_disposition": "EXCLUDED", "draft_location": []}}],
+      "expect": [["UNRECORDED_CHANGE", "X-005"], ["CP3_UNSURFACED", "X-005"]]
+    },
+    {
+      "test": "T-29",
+      "name": "high-significance matter with no anchor",
+      "patch": [{"op": "row", "id": "F-006", "set": {"anchor": ""}}],
+      "expect": [["NO_ANCHOR", "F-006"]]
+    },
+    {
+      "test": "T-29",
+      "name": "significance anchored to general domain interest, not the frame",
+      "patch": [{"op": "row", "id": "F-007", "set": {"anchor": "general sector background"}}],
+      "expect": [["ANCHOR_UNRESOLVED", "F-007"]]
+    },
+    {
+      "test": "T-30",
+      "name": "prominent matter carried only in the body, no change recorded",
+      "patch": [{"op": "writing", "id": "F-001", "set": {"draft_location": ["Section 1"]}}],
+      "expect": [["SUMMARY_OMISSION", "F-001"]]
+    },
+    {
+      "test": "T-30",
+      "name": "recorded writing change not surfaced at Checkpoint 3",
+      "patch": [{"op": "remove", "key": "cp3_surfaced", "value": "F-008"}],
+      "expect": [["CP3_UNSURFACED", "F-008"]]
+    },
+    {
+      "test": "T-30",
+      "name": "keyword present in the Lead text but no recorded location",
+      "patch": [{"op": "writing", "id": "F-001", "set": {"draft_location": []}}],
+      "expect": [["NO_LOCATION", "F-001"], ["SUMMARY_OMISSION", "F-001"]]
+    },
+    {
+      "test": "T-30",
+      "name": "draft location that does not exist in the final document",
+      "patch": [{"op": "writing", "id": "F-004", "set": {"draft_location": ["Section 9"]}}],
+      "expect": [["NO_LOCATION", "F-004"]]
+    },
+    {
+      "test": "T-30",
+      "name": "matter recorded as excluded but still located in the draft",
+      "patch": [{"op": "writing", "id": "F-009", "set": {"draft_location": ["Section 4"]}}],
+      "expect": [["EXCLUDED_LOCATED", "F-009"]]
+    },
+    {
+      "test": "T-30",
+      "name": "high-significance matter with no place in the Blueprint",
+      "patch": [{"op": "row", "id": "F-006", "set": {"blueprint_section": []}}],
+      "expect": [["BLUEPRINT", "F-006"]]
+    },
+    {
+      "test": "T-31",
+      "name": "frame re-versioned, Ledger not reassessed",
+      "patch": [{"op": "set", "path": ["frame", "current_version"], "value": "v3"}],
+      "expect": [["STALE_FRAME", "ledger"]]
+    },
+    {
+      "test": "T-31",
+      "name": "header advanced to the new frame without re-anchoring",
+      "patch": [
+        {"op": "set", "path": ["frame", "current_version"], "value": "v3"},
+        {"op": "set", "path": ["ledger", "header", "working_story_frame"], "value": "v3"},
+        {"op": "remove", "key": "frame.elements", "value": "Q2"}
+      ],
+      "expect": [["ANCHOR_UNRESOLVED", "C-003"], ["ANCHOR_UNRESOLVED", "F-008"]]
+    },
+    {
+      "test": "T-31",
+      "name": "Checkpoint 2 approval superseded",
+      "patch": [{"op": "set", "path": ["decisions", "D-002"], "value": "SUPERSEDED"}],
+      "expect": [["STALE_APPROVAL", "ledger"]]
+    },
+    {
+      "test": "T-31",
+      "name": "draft revised after the coverage reconciliation",
+      "patch": [{"op": "set", "path": ["reconciliation", "last_revision"], "value": "2026-01-10T13:00"}],
+      "expect": [["STALE_RECONCILIATION", "ledger"]]
+    },
+    {
+      "test": "T-32",
+      "name": "Excluded used as a degree of significance",
+      "patch": [{"op": "row", "id": "F-009", "set": {"significance": "Excluded"}}],
+      "expect": [["VOCAB", "F-009"]]
+    },
+    {
+      "test": "T-32",
+      "name": "tracked matter with no Disposition",
+      "patch": [
+        {"op": "row", "id": "F-006", "set": {"disposition": ""}},
+        {"op": "writing", "id": "F-006", "set": {"final_disposition": ""}}
+      ],
+      "expect": [["VOCAB", "F-006"]]
+    }
+  ]
+}

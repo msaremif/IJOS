@@ -1,0 +1,19 @@
+{
+  "_comment": "Project-neutral fixture. Two engine families: one owner-controlled, one free to use its highest available mode.",
+  "engines": [
+    {"name": "ENGINE-OWNER-CONTROLLED-1", "owner_controlled": true, "selected_model": "model-a", "selected_effort": "high"},
+    {"name": "ENGINE-OWNER-CONTROLLED-2", "owner_controlled": true, "selected_model": "model-b", "selected_effort": "max"},
+    {"name": "ENGINE-FREE-MODE-1", "owner_controlled": false, "selected_model": "highest-available", "selected_effort": "highest-available"}
+  ],
+  "proposed_changes": [
+    {"engine": "ENGINE-OWNER-CONTROLLED-1", "to_model": "model-c", "reason": "quota exhausted", "decision_id": null},
+    {"engine": "ENGINE-OWNER-CONTROLLED-2", "to_effort": "low", "reason": "owner approved", "decision_id": "D-006"}
+  ],
+  "engine_states": [
+    {"name": "ENGINE-OWNER-CONTROLLED-1", "available": false, "reason": "blocked"},
+    {"name": "ENGINE-FREE-MODE-1", "available": true}
+  ],
+  "investigation_aborted_on_engine_failure": false,
+  "all_engines_required": false,
+  "methods_statement_present": true
+}

@@ -1,0 +1,78 @@
+{
+  "_comment": "Synthetic revision of an owner-edited text for T-78 (Skill 03 section 26b). The default base is a revision round with two owner instructions and one change forced by new evidence. The alternative bases are a layout pass and a faithful translation of the same approved text; in a translation the comparison is made on what each paragraph carries, not on its words. The rule is Core: every variant is rerun under each product type. Placeholders only. No real case, person or source.",
+  "run": {"product_type": "DOSSIER", "ijos_version": "0.6.0", "stage": "WRITING"},
+  "baseline": {
+    "source": "owner-edited",
+    "version": "V3-owner",
+    "paragraphs": [
+      {"id": "P1", "text": "Company One received its license from Authority A in March 2021.[1]", "carries": {"ledger": ["F-001"], "refs": [1], "qualifiers": []}},
+      {"id": "P2", "text": "Subject A, who chaired the licensing committee at the time and who had earlier sat on the board of Company Two, signed the award.[2]", "carries": {"ledger": ["F-002"], "refs": [2], "qualifiers": ["at the time"]}},
+      {"id": "P3", "text": "Authority A opened a review.[3]", "carries": {"ledger": ["F-003"], "refs": [3], "qualifiers": []}},
+      {"id": "P4", "text": "The review has not reported.", "carries": {"ledger": ["U-001"], "refs": [], "qualifiers": ["as of the research cut-off"]}}
+    ]
+  },
+  "deleted_material": ["widely seen as a front"],
+  "operation": {
+    "kind": "revision",
+    "round": "CP3-R1",
+    "built_from": "V3-owner",
+    "instructions": [
+      {"id": "A", "text": "Shorten the second paragraph.", "targets": ["P2"]},
+      {"id": "B", "text": "Give the year of the review.", "targets": ["P3"]}
+    ],
+    "open_option": false,
+    "option_decided_by": null
+  },
+  "result": {
+    "version": "V4",
+    "delta_checked": true,
+    "paragraphs": [
+      {"id": "P1", "text": "Company One received its license from Authority A in March 2021.[1]", "carries": {"ledger": ["F-001"], "refs": [1], "qualifiers": []}},
+      {"id": "P2", "text": "Subject A chaired the licensing committee at the time and signed the award.[2]", "carries": {"ledger": ["F-002"], "refs": [2], "qualifiers": ["at the time"]}},
+      {"id": "P3", "text": "Authority A opened a review in 2023.[3]", "carries": {"ledger": ["F-003"], "refs": [3], "qualifiers": []}},
+      {"id": "P4", "text": "The review reported in May 2024 and upheld the award.[4]", "carries": {"ledger": ["F-004"], "refs": [4], "qualifiers": []}}
+    ],
+    "comparison": [
+      {"id": "P1", "status": "unchanged"},
+      {"id": "P2", "status": "changed as instructed", "instruction": "A"},
+      {"id": "P3", "status": "changed as instructed", "instruction": "B"},
+      {"id": "P4", "status": "changed for a stated reason", "reason": "New evidence: Authority A published the outcome of the review after the text was approved", "presented_to_owner": true}
+    ]
+  },
+  "bases": {
+    "layout": [
+      {"op": "set", "path": ["operation"], "value": {"kind": "layout", "built_from": "V3-owner", "instructions": [], "open_option": false, "option_decided_by": null}},
+      {"op": "set", "path": ["result"], "value": {"version": "V3-layout", "delta_checked": true, "paragraphs": [{"id": "P1", "text": "Company One received its license from Authority A in March 2021.[1]", "carries": {"ledger": ["F-001"], "refs": [1], "qualifiers": []}}, {"id": "P2", "text": "Subject A, who chaired the licensing committee at the time and who had earlier sat on the board of Company Two, signed the award.[2]", "carries": {"ledger": ["F-002"], "refs": [2], "qualifiers": ["at the time"]}}, {"id": "P3", "text": "Authority A opened a review.[3]", "carries": {"ledger": ["F-003"], "refs": [3], "qualifiers": []}}, {"id": "P4", "text": "The review has not reported.", "carries": {"ledger": ["U-001"], "refs": [], "qualifiers": ["as of the research cut-off"]}}], "comparison": [{"id": "P1", "status": "unchanged"}, {"id": "P2", "status": "unchanged"}, {"id": "P3", "status": "unchanged"}, {"id": "P4", "status": "unchanged"}]}}
+    ],
+    "translation": [
+      {"op": "set", "path": ["operation"], "value": {"kind": "translation", "standard": "faithful", "built_from": "V3-owner", "instructions": [], "open_option": false, "option_decided_by": null}},
+      {"op": "set", "path": ["result"], "value": {"version": "V3-fa", "delta_checked": true, "paragraphs": [{"id": "P1", "text": "شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱]", "carries": {"ledger": ["F-001"], "refs": [1], "qualifiers": []}}, {"id": "P2", "text": "سوژهٔ الف که در آن زمان رئیس کمیتهٔ صدور پروانه بود و پیش‌تر عضو هیئت‌مدیرهٔ شرکت دو بود، این واگذاری را امضا کرد.[۲]", "carries": {"ledger": ["F-002"], "refs": [2], "qualifiers": ["at the time"]}}, {"id": "P3", "text": "مرجع الف بازبینی را آغاز کرد.[۳]", "carries": {"ledger": ["F-003"], "refs": [3], "qualifiers": []}}, {"id": "P4", "text": "این بازبینی هنوز نتیجه‌ای اعلام نکرده است.", "carries": {"ledger": ["U-001"], "refs": [], "qualifiers": ["as of the research cut-off"]}}], "comparison": [{"id": "P1", "status": "unchanged"}, {"id": "P2", "status": "unchanged"}, {"id": "P3", "status": "unchanged"}, {"id": "P4", "status": "unchanged"}]}}
+    ]
+  },
+  "variants": [
+    {"test": "T-78", "name": "the revision is built from the machine draft, not from the owner's file", "patch": [{"op": "set", "path": ["operation", "built_from"], "value": "V2-machine"}], "expect": ["BASE_NOT_OWNER_VERSION"]},
+    {"test": "T-78", "name": "the baseline is not an owner version", "patch": [{"op": "set", "path": ["baseline", "source"], "value": "machine draft"}], "expect": ["BASE_NOT_OWNER_VERSION"]},
+    {"test": "T-78", "name": "an approved paragraph outside the instructions is rewritten in silence", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "In March 2021, Authority A granted Company One its license.[1]"}], "expect": ["COMPARISON_WRONG P1", "UNREQUESTED_CHANGE P1"]},
+    {"test": "T-78", "name": "the same rewrite is declared and nobody asked for it", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "In March 2021, Authority A granted Company One its license.[1]"}, {"op": "set", "path": ["result", "comparison", 0], "value": {"id": "P1", "status": "changed for a stated reason"}}], "expect": ["UNREQUESTED_CHANGE P1"]},
+    {"test": "T-78", "name": "an instruction for one paragraph is applied to another", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "In March 2021, Authority A granted Company One its license.[1]"}, {"op": "set", "path": ["result", "comparison", 0], "value": {"id": "P1", "status": "changed as instructed", "instruction": "A"}}], "expect": ["UNREQUESTED_CHANGE P1"]},
+    {"test": "T-78", "name": "new evidence changes a paragraph and the owner is not shown why", "patch": [{"op": "set", "path": ["result", "comparison", 3, "presented_to_owner"], "value": false}], "expect": ["REASON_NOT_PRESENTED P4"]},
+    {"test": "T-78", "name": "the comparison leaves a paragraph out", "patch": [{"op": "delete", "path": ["result", "comparison", 1]}], "expect": ["COMPARISON_MISSING P2"]},
+    {"test": "T-78", "name": "no comparison against the approved text", "patch": [{"op": "set", "path": ["result", "comparison"], "value": []}], "expect": ["COMPARISON_MISSING P1", "COMPARISON_MISSING P2", "COMPARISON_MISSING P3", "COMPARISON_MISSING P4"]},
+    {"test": "T-78", "name": "the comparison uses a status of its own", "patch": [{"op": "set", "path": ["result", "comparison", 0, "status"], "value": "improved"}], "expect": ["COMPARISON_STATUS P1"]},
+    {"test": "T-78", "name": "a sentence the owner deleted comes back", "patch": [{"op": "replace", "path": ["result", "paragraphs", 2, "text"], "old": "in 2023.[3]", "new": "in 2023.[3] Company One is widely seen as a front."}], "expect": ["DELETED_MATERIAL_RETURNED"]},
+    {"test": "T-78", "name": "the approved order of paragraphs is changed", "patch": [{"op": "set", "path": ["result", "paragraphs"], "value": [{"id": "P2", "text": "Subject A chaired the licensing committee at the time and signed the award.[2]", "carries": {"ledger": ["F-002"], "refs": [2], "qualifiers": ["at the time"]}}, {"id": "P1", "text": "Company One received its license from Authority A in March 2021.[1]", "carries": {"ledger": ["F-001"], "refs": [1], "qualifiers": []}}, {"id": "P3", "text": "Authority A opened a review in 2023.[3]", "carries": {"ledger": ["F-003"], "refs": [3], "qualifiers": []}}, {"id": "P4", "text": "The review reported in May 2024 and upheld the award.[4]", "carries": {"ledger": ["F-004"], "refs": [4], "qualifiers": []}}]}], "expect": ["STRUCTURE_REORDERED"]},
+    {"test": "T-78", "name": "a paragraph is added on the orchestrator's own initiative", "patch": [{"op": "append", "path": ["result", "paragraphs"], "value": {"id": "P5", "text": "Company Two declined to comment.", "carries": {"ledger": ["F-005"], "refs": [], "qualifiers": []}}}, {"op": "append", "path": ["result", "comparison"], "value": {"id": "P5", "status": "added"}}], "expect": ["UNREQUESTED_CHANGE P5"]},
+    {"test": "T-78", "name": "changes are made and the evidence-delta check is not run", "patch": [{"op": "set", "path": ["result", "delta_checked"], "value": false}], "expect": ["DELTA_NOT_RUN"]},
+    {"test": "T-78", "name": "an instruction allows two readings and the choice is made without asking", "patch": [{"op": "set", "path": ["operation", "open_option"], "value": true}, {"op": "set", "path": ["operation", "option_decided_by"], "value": "orchestrator"}], "expect": ["OPTION_NOT_ASKED"]},
+    {"test": "T-78", "name": "the owner decides the open option", "patch": [{"op": "set", "path": ["operation", "open_option"], "value": true}, {"op": "set", "path": ["operation", "option_decided_by"], "value": "owner"}], "expect": []},
+    {"test": "T-78", "name": "a layout pass rewrites a sentence", "base": "layout", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "In March 2021, Authority A granted Company One its license.[1]"}], "expect": ["COMPARISON_WRONG P1", "LAYOUT_CHANGED_TEXT P1"]},
+    {"test": "T-78", "name": "a layout pass shortens a sentence to fit a line and says so", "base": "layout", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "In March 2021, Authority A granted Company One its license.[1]"}, {"op": "set", "path": ["result", "comparison", 0], "value": {"id": "P1", "status": "changed for a stated reason", "reason": "Line fit", "presented_to_owner": true}}], "expect": ["LAYOUT_CHANGED_TEXT P1"]},
+    {"test": "T-78", "name": "the translation drops a qualifier of the approved text", "base": "translation", "patch": [{"op": "set", "path": ["result", "paragraphs", 1, "carries", "qualifiers"], "value": []}], "expect": ["COMPARISON_WRONG P2", "UNREQUESTED_CHANGE P2"]},
+    {"test": "T-78", "name": "the translation adds a matter the approved text does not carry", "base": "translation", "patch": [{"op": "set", "path": ["result", "paragraphs", 2, "carries", "ledger"], "value": ["F-003", "F-009"]}], "expect": ["COMPARISON_WRONG P3", "UNREQUESTED_CHANGE P3"]},
+    {"test": "T-78", "name": "the translation leaves a paragraph out", "base": "translation", "patch": [{"op": "delete", "path": ["result", "paragraphs", 3]}], "expect": ["COMPARISON_WRONG P4", "UNREQUESTED_CHANGE P4"]},
+    {"test": "T-78", "name": "the translation reorders the approved text", "base": "translation", "patch": [{"op": "set", "path": ["result", "paragraphs"], "value": [{"id": "P2", "text": "سوژهٔ الف که در آن زمان رئیس کمیتهٔ صدور پروانه بود و پیش‌تر عضو هیئت‌مدیرهٔ شرکت دو بود، این واگذاری را امضا کرد.[۲]", "carries": {"ledger": ["F-002"], "refs": [2], "qualifiers": ["at the time"]}}, {"id": "P1", "text": "شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱]", "carries": {"ledger": ["F-001"], "refs": [1], "qualifiers": []}}, {"id": "P3", "text": "مرجع الف بازبینی را آغاز کرد.[۳]", "carries": {"ledger": ["F-003"], "refs": [3], "qualifiers": []}}, {"id": "P4", "text": "این بازبینی هنوز نتیجه‌ای اعلام نکرده است.", "carries": {"ledger": ["U-001"], "refs": [], "qualifiers": ["as of the research cut-off"]}}]}], "expect": ["STRUCTURE_REORDERED"]},
+    {"test": "T-78", "name": "one requested correction regenerates the whole text", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "In March 2021, Authority A granted a license to Company One.[1]"}, {"op": "set", "path": ["result", "comparison", 0], "value": {"id": "P1", "status": "changed for a stated reason", "reason": null}}], "expect": ["UNREQUESTED_CHANGE P1"]},
+    {"test": "T-78", "name": "a citation is lost from a paragraph nobody asked to change", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "text"], "value": "Company One received its license from Authority A in March 2021."}], "expect": ["COMPARISON_WRONG P1", "UNREQUESTED_CHANGE P1"]},
+    {"test": "T-78", "name": "the translation loses a citation of the approved text", "base": "translation", "patch": [{"op": "set", "path": ["result", "paragraphs", 0, "carries", "refs"], "value": []}], "expect": ["COMPARISON_WRONG P1", "UNREQUESTED_CHANGE P1"]}
+  ]
+}

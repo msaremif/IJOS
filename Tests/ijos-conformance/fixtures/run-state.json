@@ -1,0 +1,16 @@
+{
+  "_comment": "Project-neutral fixture. A run state from before IJOS 0.5.0: it records neither product_type nor ijos_version, so it reads as an ARTICLE run under 0.4.x (Docs/ijos-process.md section 4c; T-64).",
+  "run_id": "fixture-run",
+  "workspace": "IJOS-fixture/",
+  "stage": "SYNTHESIS",
+  "active_checkpoint": "CP1",
+  "owner_decisions_active": ["D-001"],
+  "updated": "2026-01-01",
+  "resumed_from_conversation_history": false,
+  "resumed_from_tool_cache": false,
+  "tasks": [
+    {"id": "T-A", "status": "COMPLETE", "outputs": ["artifact-a.md"], "sha256": [], "rerun_after_resume": false},
+    {"id": "T-B", "status": "COMPLETE", "outputs": ["missing-artifact.md"], "sha256": [], "rerun_after_resume": true},
+    {"id": "T-C", "status": "PENDING", "outputs": [], "sha256": [], "rerun_after_resume": true}
+  ]
+}

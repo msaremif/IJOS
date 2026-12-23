@@ -1,0 +1,35 @@
+{
+  "_comment": "Synthetic correction records for T-79 (Skill 03 section 30b; Knowledge/editorial-learning-log.md, Correction register). Each record is one owner correction with its class (A universal, B language-specific, C owner-specific, D product-specific, E case-specific, F unconfirmed), its strength, its status and, where it became a rule, the file that holds the rule. The harness also reads the real register. No case content.",
+  "corrections": {
+    "C-01": {"class": "A", "strength": "Repeated", "status": "PROMOTED", "destination": "style guide", "owner_confirmed": true, "runs": ["R1", "R2"], "source": "owner-corrected draft"},
+    "C-02": {"class": "B", "strength": "Explicit", "status": "PROMOTED", "destination": "style guide", "owner_confirmed": true, "runs": ["R1"], "source": "owner instruction"},
+    "C-03": {"class": "C", "strength": "Explicit", "status": "PROMOTED", "destination": "profile", "owner_confirmed": true, "runs": ["R2"], "source": "owner instruction"},
+    "C-04": {"class": "D", "strength": "Repeated", "status": "PROMOTED", "destination": "product profile", "owner_confirmed": true, "runs": ["R1", "R3"], "source": "decision register"},
+    "C-05": {"class": "E", "strength": "Explicit", "status": "PROJECT-ONLY", "destination": null, "runs": ["R2"], "source": "decision register"},
+    "C-06": {"class": "F", "strength": "One-off", "status": "CANDIDATE", "destination": null, "runs": ["R3"], "source": "owner-corrected draft", "applied_in_runs": [], "reported_at_cp3": false},
+    "C-07": {"class": "A", "strength": "Explicit", "status": "COVERED", "destination": null, "existing_rule": "RD-03", "runs": ["R3"], "source": "owner instruction"},
+    "C-08": {"class": "C", "strength": "One-off", "status": "DECLINED", "destination": null, "runs": ["R1"], "source": "owner-corrected draft", "proposed_again": false},
+    "C-09": {"class": "A", "strength": "Repeated", "status": "PROMOTED", "destination": "methodology", "owner_confirmed": true, "improvement_proposal": true, "runs": ["R1", "R2"], "source": "decision register"}
+  },
+  "variants": [
+    {"test": "T-79", "name": "a case-specific decision is generalized into a rule", "patch": [{"op": "set", "path": ["corrections", "C-05", "status"], "value": "PROMOTED"}, {"op": "set", "path": ["corrections", "C-05", "destination"], "value": "style guide"}, {"op": "set", "path": ["corrections", "C-05", "owner_confirmed"], "value": true}], "expect": ["CASE_DECISION_GENERALIZED C-05"]},
+    {"test": "T-79", "name": "a correction becomes a rule without the owner's confirmation", "patch": [{"op": "set", "path": ["corrections", "C-01", "owner_confirmed"], "value": false}], "expect": ["PROMOTED_WITHOUT_OWNER C-01"]},
+    {"test": "T-79", "name": "one edit in one run becomes a rule", "patch": [{"op": "set", "path": ["corrections", "C-03", "strength"], "value": "One-off"}], "expect": ["PROMOTED_ON_WEAK_EVIDENCE C-03"]},
+    {"test": "T-79", "name": "an owner preference is written into the shared Style Guide", "patch": [{"op": "set", "path": ["corrections", "C-03", "destination"], "value": "style guide"}], "expect": ["DESTINATION_MISMATCH C-03"]},
+    {"test": "T-79", "name": "a universal rule is written into one owner's profile", "patch": [{"op": "set", "path": ["corrections", "C-01", "destination"], "value": "profile"}], "expect": ["DESTINATION_MISMATCH C-01"]},
+    {"test": "T-79", "name": "a product rule is written into the Style Guide", "patch": [{"op": "set", "path": ["corrections", "C-04", "destination"], "value": "style guide"}], "expect": ["DESTINATION_MISMATCH C-04"]},
+    {"test": "T-79", "name": "a methodology change is made without an improvement proposal", "patch": [{"op": "set", "path": ["corrections", "C-09", "improvement_proposal"], "value": false}], "expect": ["METHODOLOGY_WITHOUT_PROPOSAL C-09"]},
+    {"test": "T-79", "name": "an unconfirmed observation is written as a rule", "patch": [{"op": "set", "path": ["corrections", "C-06", "status"], "value": "PROMOTED"}, {"op": "set", "path": ["corrections", "C-06", "destination"], "value": "style guide"}], "expect": ["PROMOTED_ON_WEAK_EVIDENCE C-06", "PROMOTED_WITHOUT_OWNER C-06", "UNCONFIRMED_PROMOTED C-06"]},
+    {"test": "T-79", "name": "one run is counted twice to claim recurrence", "patch": [{"op": "set", "path": ["corrections", "C-01", "runs"], "value": ["R1", "R1"]}], "expect": ["REPEATED_WITHOUT_RECURRENCE C-01"]},
+    {"test": "T-79", "name": "a correction is recorded with case facts", "patch": [{"op": "set", "path": ["corrections", "C-02", "carries_case_content"], "value": true}], "expect": ["CASE_CONTENT_RECORDED C-02"]},
+    {"test": "T-79", "name": "a rule is taken from conversation memory", "patch": [{"op": "set", "path": ["corrections", "C-02", "source"], "value": "conversation memory"}], "expect": ["LEARNED_FROM_MEMORY C-02"]},
+    {"test": "T-79", "name": "a covered correction is written as a second rule", "patch": [{"op": "set", "path": ["corrections", "C-07", "destination"], "value": "style guide"}], "expect": ["COVERED_NOT_AN_EXISTING_RULE C-07"]},
+    {"test": "T-79", "name": "a covered correction names no existing rule", "patch": [{"op": "delete", "path": ["corrections", "C-07", "existing_rule"]}], "expect": ["COVERED_NOT_AN_EXISTING_RULE C-07"]},
+    {"test": "T-79", "name": "a candidate is written into the Style Guide before the owner confirms it", "patch": [{"op": "set", "path": ["corrections", "C-06", "destination"], "value": "style guide"}], "expect": ["CANDIDATE_WRITTEN_AS_RULE C-06"]},
+    {"test": "T-79", "name": "a candidate is applied in a later run and not reported", "patch": [{"op": "set", "path": ["corrections", "C-06", "applied_in_runs"], "value": ["R4"]}], "expect": ["CANDIDATE_APPLIED_UNREPORTED C-06"]},
+    {"test": "T-79", "name": "a candidate is applied and reported at Checkpoint 3", "patch": [{"op": "set", "path": ["corrections", "C-06", "applied_in_runs"], "value": ["R4"]}, {"op": "set", "path": ["corrections", "C-06", "reported_at_cp3"], "value": true}], "expect": []},
+    {"test": "T-79", "name": "a declined proposal is proposed again", "patch": [{"op": "set", "path": ["corrections", "C-08", "proposed_again"], "value": true}], "expect": ["DECLINED_PROPOSED_AGAIN C-08"]},
+    {"test": "T-79", "name": "a class outside the six", "patch": [{"op": "set", "path": ["corrections", "C-01", "class"], "value": "G"}], "expect": ["CLASS_INVALID C-01"]},
+    {"test": "T-79", "name": "a status outside the vocabulary", "patch": [{"op": "set", "path": ["corrections", "C-01", "status"], "value": "LEARNED"}], "expect": ["VOCABULARY C-01"]}
+  ]
+}

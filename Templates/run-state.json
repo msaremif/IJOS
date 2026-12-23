@@ -1,0 +1,52 @@
+{
+  "run_id": "",
+  "workspace": "IJOS-<topic>/",
+  "ijos_version": "0.7.0",
+  "stage": "DISCOVERY",
+  "active_checkpoint": null,
+  "owner_decisions_active": [],
+  "updated": "",
+  "product_type": null,
+  "depth_preset": null,
+  "research_cutoff": null,
+  "output_targets": [],
+  "editions": [],
+  "lineage": {
+    "relation": null,
+    "prior_run": null,
+    "prior_edition": null
+  },
+  "corpus": {
+    "authorized": [],
+    "boundary_decision": null,
+    "amendments": []
+  },
+  "tasks": [
+    {
+      "id": "",
+      "description": "",
+      "status": "PENDING",
+      "outputs": [],
+      "sha256": [],
+      "updated": ""
+    }
+  ],
+  "_vocabulary": {
+    "stage": ["DISCOVERY", "RESEARCH", "SYNTHESIS", "WRITING", "MACHINE_COMPLETE"],
+    "status": ["PENDING", "RUNNING", "COMPLETE", "FAILED", "BLOCKED", "DEFERRED"],
+    "product_type": ["ARTICLE", "DOSSIER", "LITE", "CORPUS"],
+    "depth_preset": ["COMPACT", "COMPREHENSIVE"],
+    "output_targets": ["MARKDOWN", "DOCX", "PDF"],
+    "editions[].role": ["RESTRICTED", "DISTRIBUTABLE"],
+    "lineage.relation": ["edition", "re-cut", "refresh"],
+    "_note": "Canonical rule: Docs/ijos-process.md section 4c. Validate every claimed output before trusting a COMPLETE task.",
+    "_note_ijos_version": "The IJOS version the run started under. A resumed run continues under its recorded version; an absent ijos_version means the run started under 0.4.x. Switching version needs an owner decision at the next checkpoint.",
+    "_note_product_type": "Optional. Absent or null means ARTICLE; record DOSSIER, LITE or CORPUS only once that product is selected (Docs/ijos-process.md section 0). Null or empty optional keys count as not recorded.",
+    "_note_depth_preset": "Optional. DOSSIER runs only; null otherwise.",
+    "_note_research_cutoff": "Optional. The cut-off in force, YYYY-MM-DD: the planned cut-off approved at Checkpoint 1 until research closes, then the actual cut-off. Null when no cut-off is declared.",
+    "_note_output_targets": "Optional. Declared output targets; empty means none declared (today's behavior).",
+    "_note_editions": "Optional. One entry per edition in the edition plan, each {\"edition\": \"<label>\", \"role\": \"RESTRICTED\" or \"DISTRIBUTABLE\"}; empty when there is no edition plan.",
+    "_note_lineage": "Optional. Filled only when the run reuses an earlier run (edition, re-cut or refresh); all fields null otherwise. prior_run is the earlier run_id; prior_edition names the earlier edition reused, where one applies.",
+    "_note_corpus": "Optional. CORPUS runs only; empty otherwise (Methodology/corpus-profile-v1.md CR-2). authorized lists the absolute paths of the folders and files that make up the authorized corpus. boundary_decision is the Owner Decision Register ID that fixed it. Each amendment is {\"decision\": \"D-<n>\", \"date\": \"YYYY-MM-DD\", \"added\": [\"<path>\"]}, and its paths are also added to authorized."
+  }
+}

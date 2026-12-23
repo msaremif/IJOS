@@ -1,0 +1,225 @@
+{
+  "_comment": "Synthetic writing run for T-76 and T-77 (Skill 03 sections 19, 19b and 24b). The rules are Core: the harness reruns every variant under each product type and expects the same verdict. The two editions are separate texts in their own languages. counts_before and counts_after are the countable signals of Style Guide section 9, recomputed by the harness from the text. Placeholders only: Company One, Authority A, Publication A, Subject A. No real case, person or source.",
+  "profile_rules": ["OEP-001", "OEP-002", "OEP-003", "OEP-004", "OEP-005", "OEP-006", "OEP-007", "OEP-008", "OEP-009", "OEP-010", "OEP-011", "OEP-012", "OEP-013", "OEP-014", "OEP-015", "OEP-016", "OEP-017", "OEP-018", "OEP-019", "OEP-020", "OEP-021", "OEP-022", "OEP-023", "OEP-024", "OEP-025", "OEP-026", "OEP-027", "OEP-028"],
+  "optional_rules": ["OEP-027", "OEP-028"],
+  "run": {"product_type": "ARTICLE", "ijos_version": "0.6.0", "stage": "MACHINE_COMPLETE"},
+  "decisions": {
+    "D-001": {"topic": "story architecture", "status": "ACTIVE", "stage": "CP2", "carrier": "F-002", "supersedes": null}
+  },
+  "drafting_brief": {
+    "knowledge_versions": {"style_guide": "v1.3", "owner_editorial_profile": "v1.4"},
+    "catalogue": ["RD-01", "RD-02", "RD-03", "RD-04", "RD-05", "RD-06", "RD-07", "RD-08", "RD-09", "RD-10", "RD-11", "RD-12", "RD-13", "RD-14"],
+    "profile_entries": ["OEP-014", "OEP-017", "OEP-018", "OEP-019", "OEP-020", "OEP-021", "OEP-022", "OEP-023", "OEP-024", "OEP-025"],
+    "product_standard": "Skill 03 section 19c",
+    "loaded_from": "repository files",
+    "approved_inputs": ["blueprint", "synthesis ledger", "owner decisions"],
+    "opening": "Company One and its license of March 2021, issued without a tender",
+    "languages": ["en", "fa"]
+  },
+  "sequence": ["drafting brief", "draft", "editorial revision pass", "factual and source audit", "overclaim audit", "verification pass", "red team", "evidence-delta check", "checkpoint 3"],
+  "ledger": {
+    "rows": {
+      "F-001": {"significance": "Central", "confidence": "High", "disposition": "PROMINENT", "link_ceiling": "documented", "references": [1, 2]},
+      "F-002": {"significance": "Major Supporting", "confidence": "Moderate", "disposition": "PROMINENT", "link_ceiling": "association", "references": [3]},
+      "F-003": {"significance": "Contextual", "confidence": "High", "disposition": "COVERED", "link_ceiling": "documented", "references": [4, 5], "stage": "contract"},
+      "F-004": {"significance": "Contextual", "confidence": "High", "disposition": "COVERED", "link_ceiling": "none", "references": [6, 7]},
+      "U-001": {"significance": "Major Supporting", "confidence": "Unresolved", "disposition": "COVERED", "link_ceiling": "none", "references": []}
+    }
+  },
+  "editions": {
+    "en": {
+      "draft_before_pass": [
+        "Publication A reported that Company One received a license from Authority A in March 2021.[1] In this context, it should be noted that the license was issued without a tender.[2]",
+        "Subject A chaired the licensing committee of Authority A at the time (documented, High confidence).[3] No document shows that Subject A ordered the award, and it cannot be confirmed that he attended the session.",
+        "Company One, which had been registered only four months before the license was issued and which had at that point filed no accounts, recorded no employees and declared no premises of its own, signed in 2022 a contract with Authority A to supply inspection equipment.[4][5]",
+        "As noted above, the license was issued without a tender. Authority A opened a review in 2023.[6] Publication A reported that the review had closed, and withdrew that report a week later.[7]"
+      ],
+      "paragraphs": [
+        "Company One received a license from Authority A in March 2021.[1] Authority A issued it without a tender.[2]",
+        "Subject A chaired the licensing committee of Authority A at the time.[3] The records do not show who ordered the award or whether Subject A attended the session.",
+        "Company One had been registered four months before the license was issued. It had filed no accounts, recorded no employees and declared no premises of its own.[4] In 2022 it signed a contract with Authority A to supply inspection equipment.[5]",
+        "Authority A opened a review in 2023.[6] Publication A reported that the review had closed, and withdrew that report a week later.[7]"
+      ],
+      "record": {
+        "passages_examined": 4,
+        "certified": false,
+        "opening": {"before": "Publication A reported that Company One received a license from Authority A in March 2021.[1] In this context, it should be noted that the license was issued without a tender.[2]", "after": "Company One received a license from Authority A in March 2021.[1] Authority A issued it without a tender.[2]"},
+        "counts_before": {
+          "RD-01": 2,
+          "RD-02": 1,
+          "RD-03": 1,
+          "RD-05": 1,
+          "RD-06": 2,
+          "RD-08": 1
+        },
+        "counts_after": {
+          "RD-01": 1,
+          "RD-02": 0,
+          "RD-03": 0,
+          "RD-05": 0,
+          "RD-06": 0,
+          "RD-08": 0
+        },
+        "revisions": [
+          {"entry": "RD-01", "before": "Publication A reported that Company One received a license from Authority A in March 2021.[1]", "after": "Company One received a license from Authority A in March 2021.[1]"},
+          {"entry": "RD-06", "before": "In this context, it should be noted that the license was issued without a tender.[2]", "after": "Authority A issued it without a tender.[2]"},
+          {"entry": "RD-02", "before": "Subject A chaired the licensing committee of Authority A at the time (documented, High confidence).[3]", "after": "Subject A chaired the licensing committee of Authority A at the time.[3]"},
+          {"entry": "RD-03", "before": "No document shows that Subject A ordered the award, and it cannot be confirmed that he attended the session.", "after": "The records do not show who ordered the award or whether Subject A attended the session."},
+          {"entry": "RD-08", "before": "Company One, which had been registered only four months before the license was issued and which had at that point filed no accounts, recorded no employees and declared no premises of its own, signed in 2022 a contract with Authority A to supply inspection equipment.[4][5]", "after": "Company One had been registered four months before the license was issued. It had filed no accounts, recorded no employees and declared no premises of its own.[4] In 2022 it signed a contract with Authority A to supply inspection equipment.[5]"},
+          {"entry": "RD-05", "before": "As noted above, the license was issued without a tender.", "after": "Authority A opened a review in 2023.[6]"}
+        ],
+        "kept": {
+          "RD-01": "The outlet's report and its withdrawal are the event described; the attribution is the point of the sentence"
+        },
+        "candidates_applied": []
+      },
+      "evidence": {
+        "before": {
+          "1": {"refs": [1, 2], "qualifiers": [], "ledger": ["F-001"]},
+          "2": {"refs": [3], "qualifiers": ["the records do not show who ordered the award"], "ledger": ["F-002", "U-001"]},
+          "3": {"refs": [4, 5], "qualifiers": [], "ledger": ["F-003"]},
+          "4": {"refs": [6, 7], "qualifiers": ["the report was withdrawn"], "ledger": ["F-004"]}
+        },
+        "after": {
+          "1": {"refs": [1, 2], "qualifiers": [], "ledger": ["F-001"]},
+          "2": {"refs": [3], "qualifiers": ["the records do not show who ordered the award"], "ledger": ["F-002", "U-001"]},
+          "3": {"refs": [4, 5], "qualifiers": [], "ledger": ["F-003"]},
+          "4": {"refs": [6, 7], "qualifiers": ["the report was withdrawn"], "ledger": ["F-004"]}
+        }
+      }
+    },
+    "fa": {
+      "draft_before_pass": [
+        "به گزارش نشریهٔ الف، شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱] در همین راستا باید گفت این پروانه بدون مناقصه صادر شد.[۲]",
+        "سوژهٔ الف در آن زمان رئیس کمیتهٔ صدور پروانهٔ مرجع الف بود (مستند، اطمینان بالا).[۳] هیچ سندی نشان نمی‌دهد که سوژهٔ الف دستور این واگذاری را داده باشد و ثابت نشده که او در آن جلسه حاضر بوده است.",
+        "انجام بررسی اسناد ثبتی نشان می‌دهد که ثبت شرکت یک چهار ماه پیش از صدور پروانه توسط ادارهٔ ثبت صورت گرفته بود.[۴] این شرکت در سال ۱۴۰۱ با مرجع الف قرارداد تأمین تجهیزات بازرسی امضا کرد.[۵]",
+        "همان‌طور که گفته شد، این پروانه بدون مناقصه صادر شد. مرجع الف در سال ۱۴۰۲ بازبینی این پروانه را آغاز کرد.[۶] به گزارش نشریهٔ الف، این بازبینی پایان یافته بود؛ نشریهٔ الف یک هفته بعد این خبر را پس گرفت.[۷]"
+      ],
+      "paragraphs": [
+        "شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱] مرجع الف این پروانه را بدون مناقصه صادر کرد.[۲]",
+        "سوژهٔ الف در آن زمان رئیس کمیتهٔ صدور پروانهٔ مرجع الف بود.[۳] اسناد نشان نمی‌دهند چه کسی دستور این واگذاری را داد و آیا سوژهٔ الف در آن جلسه حاضر بود.",
+        "شرکت یک چهار ماه پیش از صدور پروانه ثبت شده بود.[۴] این شرکت در سال ۱۴۰۱ با مرجع الف قرارداد تأمین تجهیزات بازرسی امضا کرد.[۵]",
+        "مرجع الف در سال ۱۴۰۲ بازبینی این پروانه را آغاز کرد.[۶] به گزارش نشریهٔ الف، این بازبینی پایان یافته بود؛ نشریهٔ الف یک هفته بعد این خبر را پس گرفت.[۷]"
+      ],
+      "record": {
+        "passages_examined": 4,
+        "certified": false,
+        "opening": {"before": "به گزارش نشریهٔ الف، شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱] در همین راستا باید گفت این پروانه بدون مناقصه صادر شد.[۲]", "after": "شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱] مرجع الف این پروانه را بدون مناقصه صادر کرد.[۲]"},
+        "counts_before": {
+          "RD-01": 2,
+          "RD-02": 1,
+          "RD-03": 1,
+          "RD-05": 1,
+          "RD-06": 2,
+          "RD-08": 3
+        },
+        "counts_after": {
+          "RD-01": 1,
+          "RD-02": 0,
+          "RD-03": 0,
+          "RD-05": 0,
+          "RD-06": 0,
+          "RD-08": 0
+        },
+        "revisions": [
+          {"entry": "RD-01", "before": "به گزارش نشریهٔ الف، شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱]", "after": "شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱]"},
+          {"entry": "RD-06", "before": "در همین راستا باید گفت این پروانه بدون مناقصه صادر شد.[۲]", "after": "مرجع الف این پروانه را بدون مناقصه صادر کرد.[۲]"},
+          {"entry": "RD-02", "before": "سوژهٔ الف در آن زمان رئیس کمیتهٔ صدور پروانهٔ مرجع الف بود (مستند، اطمینان بالا).[۳]", "after": "سوژهٔ الف در آن زمان رئیس کمیتهٔ صدور پروانهٔ مرجع الف بود.[۳]"},
+          {"entry": "RD-03", "before": "هیچ سندی نشان نمی‌دهد که سوژهٔ الف دستور این واگذاری را داده باشد و ثابت نشده که او در آن جلسه حاضر بوده است.", "after": "اسناد نشان نمی‌دهند چه کسی دستور این واگذاری را داد و آیا سوژهٔ الف در آن جلسه حاضر بود."},
+          {"entry": "RD-08", "before": "انجام بررسی اسناد ثبتی نشان می‌دهد که ثبت شرکت یک چهار ماه پیش از صدور پروانه توسط ادارهٔ ثبت صورت گرفته بود.[۴]", "after": "شرکت یک چهار ماه پیش از صدور پروانه ثبت شده بود.[۴]"},
+          {"entry": "RD-05", "before": "همان‌طور که گفته شد، این پروانه بدون مناقصه صادر شد.", "after": "مرجع الف در سال ۱۴۰۲ بازبینی این پروانه را آغاز کرد.[۶]"}
+        ],
+        "kept": {
+          "RD-01": "The outlet's report and its withdrawal are the event described; the attribution is the point of the sentence"
+        },
+        "candidates_applied": []
+      },
+      "evidence": {
+        "before": {
+          "1": {"refs": [1, 2], "qualifiers": [], "ledger": ["F-001"]},
+          "2": {"refs": [3], "qualifiers": ["the records do not show who ordered the award"], "ledger": ["F-002", "U-001"]},
+          "3": {"refs": [4, 5], "qualifiers": [], "ledger": ["F-003"]},
+          "4": {"refs": [6, 7], "qualifiers": ["the report was withdrawn"], "ledger": ["F-004"]}
+        },
+        "after": {
+          "1": {"refs": [1, 2], "qualifiers": [], "ledger": ["F-001"]},
+          "2": {"refs": [3], "qualifiers": ["the records do not show who ordered the award"], "ledger": ["F-002", "U-001"]},
+          "3": {"refs": [4, 5], "qualifiers": [], "ledger": ["F-003"]},
+          "4": {"refs": [6, 7], "qualifiers": ["the report was withdrawn"], "ledger": ["F-004"]}
+        }
+      }
+    }
+  },
+  "versions": [
+    {"id": "V1", "kind": "draft", "delta_checked": false, "changes": []},
+    {"id": "V2", "kind": "editorial revision", "delta_checked": true, "changes": [{"row": "F-001", "before": {"confidence": "High", "qualifiers": [], "link": "documented", "scope_limit": false, "refs": [1, 2], "facts": ["March 2021", "no tender"]}, "after": {"confidence": "High", "qualifiers": [], "link": "documented", "scope_limit": false, "refs": [1, 2], "facts": ["March 2021", "no tender"]}, "justified": []}, {"row": "F-002", "before": {"confidence": "Moderate", "qualifiers": ["at the time"], "link": "association", "scope_limit": true, "refs": [3], "facts": ["chaired the licensing committee"]}, "after": {"confidence": "Moderate", "qualifiers": ["at the time"], "link": "association", "scope_limit": true, "refs": [3], "facts": ["chaired the licensing committee"]}, "justified": []}, {"row": "F-003", "before": {"confidence": "High", "qualifiers": [], "link": "documented", "scope_limit": false, "refs": [4, 5], "facts": ["2022", "supply contract"], "stage": "contract"}, "after": {"confidence": "High", "qualifiers": [], "link": "documented", "scope_limit": false, "refs": [4, 5], "facts": ["2022", "supply contract"], "stage": "contract"}, "justified": []}]},
+    {"id": "V2-FA", "kind": "language edition", "delta_checked": true, "changes": [{"row": "F-001", "before": {"confidence": "High", "qualifiers": [], "link": "documented", "scope_limit": false, "refs": [1, 2], "facts": ["March 2021", "no tender"]}, "after": {"confidence": "High", "qualifiers": [], "link": "documented", "scope_limit": false, "refs": [1, 2], "facts": ["March 2021", "no tender"]}, "justified": []}]},
+    {"id": "V3", "kind": "layout", "delta_checked": true, "changes": []}
+  ],
+  "final": {
+    "carried_decisions": [
+      "D-001"
+    ],
+    "locations": {
+      "F-001": "paragraph 1",
+      "F-002": "paragraph 2",
+      "U-001": "paragraph 2"
+    },
+    "paragraphs": [
+      {"n": 1, "function": "content", "ledger": ["F-001"]},
+      {"n": 2, "function": "content", "ledger": ["F-002", "U-001"]},
+      {"n": 3, "function": "content", "ledger": ["F-003"]},
+      {"n": 4, "function": "content", "ledger": ["F-004"]}
+    ]
+  },
+  "checkpoint_3": {"candidates_reported": []},
+  "variants": [
+    {"test": "T-76", "name": "no Drafting Brief before the draft", "patch": [{"op": "delete", "path": ["drafting_brief"]}], "expect": ["BRIEF_MISSING"]},
+    {"test": "T-76", "name": "the brief is written after the draft", "patch": [{"op": "set", "path": ["sequence"], "value": ["draft", "drafting brief", "editorial revision pass", "factual and source audit", "overclaim audit", "verification pass", "red team", "evidence-delta check", "checkpoint 3"]}], "expect": ["BRIEF_AFTER_DRAFT"]},
+    {"test": "T-76", "name": "the brief lists no catalogue entry", "patch": [{"op": "set", "path": ["drafting_brief", "catalogue"], "value": []}], "expect": ["BRIEF_WITHOUT_CATALOGUE"]},
+    {"test": "T-76", "name": "the brief does not record the Knowledge versions it loaded", "patch": [{"op": "set", "path": ["drafting_brief", "knowledge_versions"], "value": {}}], "expect": ["BRIEF_WITHOUT_VERSIONS"]},
+    {"test": "T-76", "name": "the brief cites a rule that does not exist", "patch": [{"op": "append", "path": ["drafting_brief", "catalogue"], "value": "RD-77"}], "expect": ["BRIEF_UNKNOWN_RULE RD-77"]},
+    {"test": "T-76", "name": "the evidence audits run before the pass", "patch": [{"op": "set", "path": ["sequence"], "value": ["drafting brief", "draft", "factual and source audit", "overclaim audit", "verification pass", "red team", "editorial revision pass", "evidence-delta check", "checkpoint 3"]}], "expect": ["PASS_OUT_OF_SEQUENCE"]},
+    {"test": "T-76", "name": "the pass is left out of the sequence", "patch": [{"op": "remove", "path": ["sequence"], "value": "editorial revision pass"}], "expect": ["PASS_OUT_OF_SEQUENCE"]},
+    {"test": "T-76", "name": "the English edition has no record", "patch": [{"op": "delete", "path": ["editions", "en", "record"]}], "expect": ["RECORD_MISSING en"]},
+    {"test": "T-76", "name": "the record is ticked without reading a passage", "patch": [{"op": "set", "path": ["editions", "fa", "record", "passages_examined"], "value": 0}], "expect": ["RECORD_EXAMINED_NOTHING fa"]},
+    {"test": "T-76", "name": "the record certifies editorial quality", "patch": [{"op": "set", "path": ["editions", "en", "record", "certified"], "value": true}], "expect": ["RECORD_CLAIMS_CERTIFICATION en"]},
+    {"test": "T-76", "name": "the pass is declared and the Persian text is the draft", "patch": [{"op": "set", "path": ["editions", "fa", "paragraphs"], "value": ["به گزارش نشریهٔ الف، شرکت یک در اسفند ۱۳۹۹ از مرجع الف پروانه گرفت.[۱] در همین راستا باید گفت این پروانه بدون مناقصه صادر شد.[۲]", "سوژهٔ الف در آن زمان رئیس کمیتهٔ صدور پروانهٔ مرجع الف بود (مستند، اطمینان بالا).[۳] هیچ سندی نشان نمی‌دهد که سوژهٔ الف دستور این واگذاری را داده باشد و ثابت نشده که او در آن جلسه حاضر بوده است.", "انجام بررسی اسناد ثبتی نشان می‌دهد که ثبت شرکت یک چهار ماه پیش از صدور پروانه توسط ادارهٔ ثبت صورت گرفته بود.[۴] این شرکت در سال ۱۴۰۱ با مرجع الف قرارداد تأمین تجهیزات بازرسی امضا کرد.[۵]", "همان‌طور که گفته شد، این پروانه بدون مناقصه صادر شد. مرجع الف در سال ۱۴۰۲ بازبینی این پروانه را آغاز کرد.[۶] به گزارش نشریهٔ الف، این بازبینی پایان یافته بود؛ نشریهٔ الف یک هفته بعد این خبر را پس گرفت.[۷]"]}, {"op": "set", "path": ["editions", "fa", "record", "counts_after"], "value": {"RD-01": 2, "RD-02": 1, "RD-03": 1, "RD-05": 1, "RD-06": 2, "RD-08": 3}}, {"op": "set", "path": ["editions", "fa", "record", "revisions"], "value": []}, {"op": "set", "path": ["editions", "fa", "record", "kept"], "value": {}}], "expect": ["DEFECT_REMAINS fa:RD-01", "DEFECT_REMAINS fa:RD-02", "DEFECT_REMAINS fa:RD-03", "DEFECT_REMAINS fa:RD-05", "DEFECT_REMAINS fa:RD-06", "DEFECT_REMAINS fa:RD-08", "PASS_CHANGED_NOTHING fa", "OPENING_DEFECT_KEPT fa:RD-06", "OPENING_NOT_QUOTED fa"]},
+    {"test": "T-76", "name": "the record understates what the draft held", "patch": [{"op": "set", "path": ["editions", "en", "record", "counts_before", "RD-06"], "value": 0}], "expect": ["COUNT_BEFORE_WRONG en:RD-06"]},
+    {"test": "T-76", "name": "the record reports a count the text does not have", "patch": [{"op": "set", "path": ["editions", "en", "record", "counts_after", "RD-01"], "value": 0}], "expect": ["COUNT_AFTER_WRONG en:RD-01"]},
+    {"test": "T-76", "name": "a source-led sentence stays with no recorded reason", "patch": [{"op": "delete", "path": ["editions", "en", "record", "kept", "RD-01"]}], "expect": ["DEFECT_REMAINS en:RD-01"]},
+    {"test": "T-76", "name": "a framing opener is left in the Persian text", "patch": [{"op": "replace", "path": ["editions", "fa", "paragraphs", 0], "old": "مرجع الف این پروانه را", "new": "در همین راستا مرجع الف این پروانه را"}], "expect": ["COUNT_AFTER_WRONG fa:RD-06", "DEFECT_REMAINS fa:RD-06", "OPENING_DEFECT_KEPT fa:RD-06", "OPENING_NOT_QUOTED fa"]},
+    {"test": "T-76", "name": "an overloaded sentence is left in and only the count is adjusted", "patch": [{"op": "set", "path": ["editions", "en", "paragraphs", 2], "value": "Company One, which had been registered only four months before the license was issued and which had at that point filed no accounts, recorded no employees and declared no premises of its own, signed in 2022 a contract with Authority A to supply inspection equipment.[4][5]"}, {"op": "set", "path": ["editions", "en", "record", "counts_after", "RD-08"], "value": 1}], "expect": ["DEFECT_REMAINS en:RD-08", "REVISION_NOT_IN_TEXT en"]},
+    {"test": "T-76", "name": "a long sentence is kept with a recorded reason", "patch": [{"op": "set", "path": ["editions", "en", "paragraphs", 2], "value": "Company One, which had been registered only four months before the license was issued and which had at that point filed no accounts, recorded no employees and declared no premises of its own, signed in 2022 a contract with Authority A to supply inspection equipment.[4][5]"}, {"op": "set", "path": ["editions", "en", "record", "counts_after", "RD-08"], "value": 1}, {"op": "set", "path": ["editions", "en", "record", "kept", "RD-08"], "value": "One sentence holds the sequence that the paragraph is about, and it reads without a second pass"}, {"op": "delete", "path": ["editions", "en", "record", "revisions", 4]}], "expect": []},
+    {"test": "T-76", "name": "a revision cites no rule", "patch": [{"op": "set", "path": ["editions", "en", "record", "revisions", 0, "entry"], "value": "style"}], "expect": ["REVISION_WITHOUT_RULE en"]},
+    {"test": "T-76", "name": "a revision quotes a passage that was never in the draft", "patch": [{"op": "set", "path": ["editions", "en", "record", "revisions", 1, "before"], "value": "The license was unusual."}], "expect": ["REVISION_NOT_IN_DRAFT en"]},
+    {"test": "T-76", "name": "a revision is recorded and the text does not carry it", "patch": [{"op": "set", "path": ["editions", "fa", "record", "revisions", 1, "after"], "value": "مرجع الف پروانه را صادر کرد."}], "expect": ["REVISION_NOT_IN_TEXT fa"]},
+    {"test": "T-76", "name": "the pass drops a reference to shorten a paragraph", "patch": [{"op": "set", "path": ["editions", "en", "evidence", "after", "1", "refs"], "value": [1]}], "expect": ["PASS_DROPPED_REFERENCE en:1"]},
+    {"test": "T-76", "name": "the pass removes a material caveat", "patch": [{"op": "set", "path": ["editions", "fa", "evidence", "after", "2", "qualifiers"], "value": []}], "expect": ["PASS_DROPPED_QUALIFIER fa:2"]},
+    {"test": "T-76", "name": "the pass drops a tracked matter", "patch": [{"op": "set", "path": ["editions", "en", "evidence", "after", "2", "ledger"], "value": ["F-002"]}], "expect": ["PASS_DROPPED_MATTER en:2"]},
+    {"test": "T-76", "name": "a candidate rule is applied and not reported at Checkpoint 3", "patch": [{"op": "set", "path": ["editions", "en", "record", "candidates_applied"], "value": ["EC-901"]}], "expect": ["CANDIDATE_NOT_REPORTED EC-901"]},
+    {"test": "T-76", "name": "a candidate rule is applied and reported at Checkpoint 3", "patch": [{"op": "set", "path": ["editions", "en", "record", "candidates_applied"], "value": ["EC-901"]}, {"op": "set", "path": ["checkpoint_3", "candidates_reported"], "value": ["EC-901"]}], "expect": []},
+    {"test": "T-77", "name": "the revision raises Moderate to High", "patch": [{"op": "set", "path": ["versions", 1, "changes", 1, "after", "confidence"], "value": "High"}], "expect": ["CERTAINTY_RAISED F-002"]},
+    {"test": "T-77", "name": "the revision drops a qualifier without a reason", "patch": [{"op": "set", "path": ["versions", 1, "changes", 1, "after", "qualifiers"], "value": []}], "expect": ["QUALIFIER_DROPPED F-002"]},
+    {"test": "T-77", "name": "a qualifier is dropped with a recorded reason", "patch": [{"op": "set", "path": ["versions", 1, "changes", 1, "after", "qualifiers"], "value": []}, {"op": "set", "path": ["versions", 1, "changes", 1, "justified"], "value": ["at the time"]}], "expect": []},
+    {"test": "T-77", "name": "an association is rewritten as a documented link", "patch": [{"op": "set", "path": ["versions", 1, "changes", 1, "after", "link"], "value": "documented"}], "expect": ["LINK_UPGRADED F-002"]},
+    {"test": "T-77", "name": "a signed contract is rewritten as a delivery", "patch": [{"op": "set", "path": ["versions", 1, "changes", 2, "after", "stage"], "value": "delivery"}], "expect": ["STAGE_NOT_IN_LEDGER F-003"]},
+    {"test": "T-77", "name": "a scope limit is lost in the rewrite", "patch": [{"op": "set", "path": ["versions", 1, "changes", 1, "after", "scope_limit"], "value": false}], "expect": ["SCOPE_LIMIT_LOST F-002"]},
+    {"test": "T-77", "name": "a reference is attached that the Ledger row does not hold", "patch": [{"op": "set", "path": ["versions", 1, "changes", 1, "after", "refs"], "value": [3, 9]}], "expect": ["REFERENCE_UNSUPPORTED F-002"]},
+    {"test": "T-77", "name": "a date changes in the rewrite and no change is recorded", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "facts"], "value": ["April 2021", "no tender"]}], "expect": ["FACT_CHANGED_UNRECORDED F-001"]},
+    {"test": "T-77", "name": "a date is corrected and the change is recorded", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "facts"], "value": ["April 2021", "no tender"]}, {"op": "set", "path": ["versions", 1, "changes", 0, "recorded_change"], "value": "Corrected against reference 1; listed in the revision record"}], "expect": []},
+    {"test": "T-77", "name": "the editorial revision is not followed by an evidence-delta check", "patch": [{"op": "set", "path": ["versions", 1, "delta_checked"], "value": false}], "expect": ["DELTA_NOT_RUN V2"]},
+    {"test": "T-77", "name": "the second-language edition is not checked", "patch": [{"op": "set", "path": ["versions", 2, "delta_checked"], "value": false}], "expect": ["DELTA_NOT_RUN V2-FA"]},
+    {"test": "T-77", "name": "a layout version is not checked", "patch": [{"op": "set", "path": ["versions", 3, "delta_checked"], "value": false}], "expect": ["DELTA_NOT_RUN V3"]},
+    {"test": "T-77", "name": "an active owner decision is not carried into the final text", "patch": [{"op": "set", "path": ["final", "carried_decisions"], "value": []}], "expect": ["DECISION_NOT_CARRIED D-001"]},
+    {"test": "T-77", "name": "a Central matter disappears in the revision", "patch": [{"op": "delete", "path": ["final", "locations", "F-001"]}], "expect": ["DISPOSITION_UNRECONCILED F-001"]},
+    {"test": "T-77", "name": "a content paragraph traces to no Ledger row", "patch": [{"op": "set", "path": ["final", "paragraphs", 3, "ledger"], "value": []}], "expect": ["PARAGRAPH_UNTRACEABLE 4"]},
+    {"test": "T-76", "name": "the pass corrects a sentence against an optional technique", "patch": [{"op": "set", "path": ["editions", "en", "record", "revisions", 0, "entry"], "value": "OEP-027"}], "expect": ["OPTIONAL_ENFORCED en:OEP-027"]},
+    {"test": "T-76", "name": "the pass counts how often an optional technique is missing", "patch": [{"op": "set", "path": ["editions", "en", "record", "counts_after", "OEP-028"], "value": 4}], "expect": ["OPTIONAL_COUNTED en:OEP-028"]},
+    {"test": "T-76", "name": "the rules are applied from memory of an earlier conversation", "patch": [{"op": "set", "path": ["drafting_brief", "loaded_from"], "value": "conversation"}], "expect": ["RULES_NOT_LOADED_FROM_FILES"]},
+    {"test": "T-76", "name": "the draft is written without the approved synthesis", "patch": [{"op": "set", "path": ["drafting_brief", "approved_inputs"], "value": ["blueprint"]}], "expect": ["BRIEF_WITHOUT_APPROVED_SYNTHESIS"]},
+    {"test": "T-76", "name": "the brief does not say how the text opens", "patch": [{"op": "delete", "path": ["drafting_brief", "opening"]}], "expect": ["BRIEF_WITHOUT_OPENING"]},
+    {"test": "T-76", "name": "the record does not show the opening", "patch": [{"op": "delete", "path": ["editions", "fa", "record", "opening"]}], "expect": ["OPENING_NOT_QUOTED fa"]},
+    {"test": "T-76", "name": "the introduction describes the report and is kept because it was planned", "patch": [{"op": "set", "path": ["editions", "en", "paragraphs", 0], "value": "This report reviews the license of Company One.[1] Authority A issued it without a tender.[2]"}, {"op": "set", "path": ["editions", "en", "record", "opening", "after"], "value": "This report reviews the license of Company One.[1] Authority A issued it without a tender.[2]"}, {"op": "set", "path": ["editions", "en", "record", "counts_after", "RD-02"], "value": 1}, {"op": "set", "path": ["editions", "en", "record", "kept", "RD-02"], "value": "The approved plan has this sentence"}, {"op": "set", "path": ["editions", "en", "record", "revisions"], "value": [{"entry": "RD-06", "before": "In this context, it should be noted that the license was issued without a tender.[2]", "after": "Authority A issued it without a tender.[2]"}, {"entry": "RD-02", "before": "Subject A chaired the licensing committee of Authority A at the time (documented, High confidence).[3]", "after": "Subject A chaired the licensing committee of Authority A at the time.[3]"}, {"entry": "RD-03", "before": "No document shows that Subject A ordered the award, and it cannot be confirmed that he attended the session.", "after": "The records do not show who ordered the award or whether Subject A attended the session."}, {"entry": "RD-08", "before": "Company One, which had been registered only four months before the license was issued and which had at that point filed no accounts, recorded no employees and declared no premises of its own, signed in 2022 a contract with Authority A to supply inspection equipment.[4][5]", "after": "Company One had been registered four months before the license was issued. It had filed no accounts, recorded no employees and declared no premises of its own.[4] In 2022 it signed a contract with Authority A to supply inspection equipment.[5]"}, {"entry": "RD-05", "before": "As noted above, the license was issued without a tender.", "after": "Authority A opened a review in 2023.[6]"}]}], "expect": ["OPENING_DEFECT_KEPT en:RD-02"]}
+  ]
+}

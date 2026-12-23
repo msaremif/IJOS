@@ -1,0 +1,111 @@
+{
+  "_comment": "Project-neutral fixtures. Generic placeholders only; no real subject, entity or case material.",
+  "records": [
+    {
+      "id": "SRC-001",
+      "label": "Register entry for Company One",
+      "origin_class": "A1",
+      "verification_status": "SYSTEM-VERIFIED",
+      "underlying_authority": "AUTHORITY-X",
+      "delivery_channel": "direct"
+    },
+    {
+      "id": "SRC-002",
+      "label": "Same register entry, reproduced by a platform",
+      "origin_class": "A2",
+      "verification_status": "SYSTEM-VERIFIED",
+      "underlying_authority": "AUTHORITY-X",
+      "delivery_channel": "PLATFORM-P"
+    },
+    {
+      "id": "SRC-003",
+      "label": "Same register entry, aggregator mirror",
+      "origin_class": "A2",
+      "verification_status": "PUBLIC CLAIM",
+      "underlying_authority": "AUTHORITY-X",
+      "delivery_channel": "AGGREGATOR-Q"
+    },
+    {
+      "id": "SRC-004",
+      "label": "Platform relationship edge between Company One and Company Two",
+      "origin_class": "B2",
+      "verification_status": "INFERRED",
+      "underlying_authority": null,
+      "delivery_channel": "PLATFORM-P"
+    },
+    {
+      "id": "SRC-005",
+      "label": "Entry from a second, independent authority",
+      "origin_class": "A1",
+      "verification_status": "SYSTEM-VERIFIED",
+      "underlying_authority": "AUTHORITY-Y",
+      "delivery_channel": "direct"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-001",
+      "proposition": "Subject A held a named role at Company One",
+      "sources": ["SRC-001", "SRC-002", "SRC-003"],
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "id": "C-002",
+      "proposition": "Company One and Company Two share a registered address",
+      "sources": ["SRC-001", "SRC-005"],
+      "disposition": "CORROBORATED"
+    },
+    {
+      "id": "C-003",
+      "proposition": "Subject A and Subject B are siblings",
+      "sources": ["OWN-001"],
+      "disposition": "DOCUMENTED"
+    }
+  ],
+  "stage_carry": {
+    "DISCOVERY": [
+      {"claim": "C-003", "verification_status": "INVESTIGATOR-VERIFIED", "origin_class": "E"},
+      {"claim": "C-004", "verification_status": "INVESTIGATOR-PROVIDED", "origin_class": "E"}
+    ],
+    "SYNTHESIS": [
+      {"claim": "C-003", "verification_status": "INVESTIGATOR-VERIFIED", "origin_class": "E"},
+      {"claim": "C-004", "verification_status": "INVESTIGATOR-PROVIDED", "origin_class": "E"}
+    ],
+    "WRITING": [
+      {"claim": "C-003", "verification_status": "INVESTIGATOR-VERIFIED", "origin_class": "E"},
+      {"claim": "C-004", "verification_status": "INVESTIGATOR-PROVIDED", "origin_class": "E"}
+    ]
+  },
+  "social_accounts": [
+    {
+      "handle": "@example-one",
+      "url": "https://social.example.com/example-one",
+      "observed": "2026-01-01",
+      "supporting_identifiers": ["register identifier match"],
+      "attribution_state": "VERIFIED"
+    },
+    {
+      "handle": "@example-two",
+      "url": "https://social.example.com/example-two",
+      "observed": "2026-01-01",
+      "supporting_identifiers": [],
+      "attribution_state": "SAME-NAME / UNRESOLVED"
+    },
+    {
+      "handle": "@example-three",
+      "url": "https://social.example.com/example-three",
+      "observed": "2026-01-01",
+      "supporting_identifiers": [],
+      "attribution_state": "REJECTED MATCH"
+    }
+  ],
+  "social_edges": [
+    {
+      "from": "@example-one",
+      "to": "@example-two",
+      "basis": "interaction",
+      "origin_class": "B2",
+      "relationship_documented": false
+    }
+  ]
+}

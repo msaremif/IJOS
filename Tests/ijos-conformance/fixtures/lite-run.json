@@ -1,0 +1,288 @@
+{
+  "_comment": "Synthetic LITE run (Methodology/lite-profile-v1.md). Placeholders only: Company One, Authority A, Publication A. Used by T-65 to T-75. No real case, person or source.",
+  "run": {"product_type": "LITE", "ijos_version": "0.5.1", "stage": "MACHINE_COMPLETE"},
+  "decisions": {
+    "D-001": {"topic": "product type", "value": "LITE", "status": "ACTIVE", "stage": "CP1", "supersedes": null},
+    "D-002": {"topic": "editorial plan", "status": "ACTIVE", "stage": "CP2", "carrier": "F-002", "supersedes": null}
+  },
+  "product_history": ["LITE"],
+  "question_contract": {
+    "brief_verbatim": true,
+    "length_in_brief": false,
+    "target_length": null,
+    "central_question": "Did Company One hold the license from Authority A in 2024?",
+    "boundary": "Company One and Authority A, 2024",
+    "audience": "General readers of Publication A",
+    "output_function": "evidence-led explainer",
+    "languages": ["fa", "en"],
+    "source_of_truth": "fa",
+    "question_labels": ["Did Company One hold the license", "What did the license cover"],
+    "questions": {"Q0": {"status": "Satisfied"}, "Q1": {"status": "Partially satisfied"}},
+    "propositions": {
+      "P1": {
+        "question": "Q0",
+        "alternatives": ["A1"],
+        "output_bound": true,
+        "basis_examined": true,
+        "limit_stated": false,
+        "central": true,
+        "resolved": true,
+        "asserted": true
+      },
+      "P2": {
+        "question": "Q1",
+        "alternatives": ["A2"],
+        "output_bound": true,
+        "basis_examined": false,
+        "limit_stated": true,
+        "central": false,
+        "resolved": false,
+        "asserted": false
+      }
+    },
+    "alternatives": {"A1": {"tested": true, "kept_open": false}, "A2": {"tested": false, "kept_open": true}},
+    "owner_position": {"recorded_as": "owner position", "ledger_row": null, "tested": true},
+    "open_references": [{"name": "Publication B", "changes_collection": true, "at_cp1": true}]
+  },
+  "collection": {
+    "routes": {
+      "P1": {"route": "direct", "sources": ["S1", "S2"], "corroborated": true},
+      "P2": {"route": "engine", "engine": "E1", "sources": ["S3"], "corroborated": false}
+    },
+    "sources": {
+      "S1": {"underlying": "U1", "kind": "primary record", "opened": true},
+      "S2": {"underlying": "U2", "kind": "official statement", "opened": true},
+      "S3": {"underlying": "U3", "kind": "secondary report", "opened": true}
+    },
+    "engines": {"E1": {"need": "discovery", "status": "Complete", "replacement_for": null}},
+    "triggers": [],
+    "closing": {
+      "reason": "Further collection has no demonstrated material value for the approved question",
+      "last_round_changed_status": false,
+      "open_gaps": []
+    }
+  },
+  "out_of_frame": [{"id": "matter-1", "high_significance": true, "at_cp2": true, "handling": "left out with a reason"}],
+  "escalation": {"triggers": [], "decided": true},
+  "checkpoints": {
+    "CP1": {"recorded": true, "stopped": true, "qualifying_items": 1},
+    "CP2": {"recorded": true, "stopped": true, "has_plan": true},
+    "CP3": {"recorded": true, "stopped": true, "first": "reading copy", "rounds": ["CP3-R1"]}
+  },
+  "ledger": {
+    "rows": {
+      "F-001": {
+        "significance": "Central",
+        "confidence": "High",
+        "disposition": "PROMINENT",
+        "link_ceiling": "documented",
+        "references": [1, 2]
+      },
+      "F-002": {
+        "significance": "Major Supporting",
+        "confidence": "Moderate",
+        "disposition": "COVERED",
+        "link_ceiling": "association",
+        "references": [3]
+      },
+      "U-001": {"significance": "Central", "confidence": null, "disposition": "PROMINENT", "link_ceiling": "none", "references": []}
+    }
+  },
+  "editorial_plan": {
+    "language": "fa",
+    "reader_proposition": "Company One held the license, and the license was narrow",
+    "angle": "What the registry shows against what was claimed",
+    "central_assessment": "The license is documented; its scope is attributed to Authority A",
+    "separation": {"established": ["F-001"], "inferred": ["F-002"], "uncertain": ["U-001"], "owner_position": ["owner position"]},
+    "draft_lede": "ثبت رسمی نشان می‌دهد شرکت یک در سال ۱۴۰۳ از مرجع الف پروانه گرفته است.[1][2]",
+    "proposition_at": "lede",
+    "outline": [
+      {"label": "What the registry shows", "ledger": ["F-001"]},
+      {"label": "How narrow the license was", "ledger": ["F-002"]},
+      {"label": "What is still not known", "ledger": ["U-001"]}
+    ],
+    "uncertainties": {"U-001": "stated once, in the third paragraph"},
+    "headline_directions": ["The license on record", "A narrow license"],
+    "length_allocation": null
+  },
+  "sequence": [
+    "editorial revision pass",
+    "factual and source audit",
+    "overclaim audit",
+    "verification pass",
+    "red team",
+    "evidence-delta check",
+    "checkpoint 3"
+  ],
+  "editions": {
+    "fa": {
+      "paragraphs": [
+        "ثبت رسمی نشان می‌دهد شرکت یک در سال ۱۴۰۳ از مرجع الف پروانه گرفته است.[1][2]",
+        "دامنهٔ این پروانه محدود بود و به گفتهٔ مرجع الف فقط یک فعالیت را پوشش می‌داد.[3]",
+        "هنوز روشن نیست چه کسی درخواست را تأیید کرد."
+      ],
+      "draft_before_audit": [
+        "ثبت رسمی نشان می‌دهد شرکت یک در سال ۱۴۰۳ از مرجع الف پروانه گرفته است.[1][2]",
+        "به گزارش نشریهٔ الف، دامنهٔ این پروانه محدود بود و فقط یک فعالیت را پوشش می‌داد.[3]",
+        "هنوز روشن نیست چه کسی درخواست را تأیید کرد."
+      ],
+      "audit": {
+        "passages_examined": 3,
+        "certified": false,
+        "counts": {"self_reference": 0, "relaying_outlet": 0, "recap": 0, "other_script_opening": 0},
+        "kept": {},
+        "revisions": [{"item": "relaying_outlet", "passage": "به گزارش نشریهٔ الف", "issue": "A relaying outlet narrates; the statement belongs to Authority A"}]
+      }
+    },
+    "en": {
+      "paragraphs": [
+        "Registry records show that Company One received a license from Authority A in 2024.[1][2]",
+        "The license was narrow: Authority A said it covered a single activity.[3]",
+        "It is still not known who approved the application."
+      ],
+      "draft_before_audit": [
+        "Registry records show that Company One received a license from Authority A in 2024.[1][2]",
+        "The license was narrow: Authority A said it covered a single activity.[3]",
+        "It is still not known who approved the application."
+      ],
+      "audit": {
+        "passages_examined": 3,
+        "certified": false,
+        "counts": {"self_reference": 0, "relaying_outlet": 0, "recap": 0, "other_script_opening": 0},
+        "kept": {},
+        "revisions": []
+      }
+    }
+  },
+  "versions": [
+    {"id": "V1", "kind": "draft", "delta_checked": false, "changes": []},
+    {
+      "id": "V2",
+      "kind": "compression",
+      "delta_checked": true,
+      "changes": [
+        {"row": "F-002", "before": {"confidence": "Moderate", "qualifiers": ["according to Authority A", "one activity"], "link": "association", "scope_limit": true, "refs": [3]}, "after": {"confidence": "Moderate", "qualifiers": ["according to Authority A", "one activity"], "link": "association", "scope_limit": true, "refs": [3]}, "justified": []}
+      ]
+    },
+    {
+      "id": "V2-EN",
+      "kind": "language edition",
+      "delta_checked": true,
+      "changes": [
+        {"row": "F-001", "before": {"confidence": "High", "qualifiers": ["registry records"], "link": "documented", "scope_limit": false, "refs": [1, 2]}, "after": {"confidence": "High", "qualifiers": ["registry records"], "link": "documented", "scope_limit": false, "refs": [1, 2]}, "justified": []}
+      ]
+    }
+  ],
+  "final": {
+    "carried_decisions": ["D-002"],
+    "locations": {"F-001": "paragraph 1", "F-002": "paragraph 2", "U-001": "paragraph 3"},
+    "paragraphs": [
+      {"n": 1, "function": "content", "ledger": ["F-001"]},
+      {"n": 2, "function": "content", "ledger": ["F-002"]},
+      {"n": 3, "function": "content", "ledger": ["U-001"]}
+    ]
+  },
+  "parity": {
+    "approval_order": ["fa", "en"],
+    "second_edition_review": "CP3-R1",
+    "paragraphs": [
+      {
+        "n": 1,
+        "fa": {"ledger": ["F-001"], "refs": [1, 2], "numbers": ["۷۴"], "dates": [{"calendar": "jalali", "y": 1403, "m": 7, "d": 12}], "confidence": {"F-001": "High"}},
+        "en": {"ledger": ["F-001"], "refs": [1, 2], "numbers": ["74"], "dates": [{"calendar": "gregorian", "y": 2024, "m": 10, "d": 3}], "confidence": {"F-001": "High"}},
+        "quotes": [{"id": "quote-1", "original_language": "en", "fa": "translation", "en": "original"}]
+      },
+      {
+        "n": 2,
+        "fa": {"ledger": ["F-002"], "refs": [3], "numbers": [], "dates": [{"calendar": "jalali", "y": 1403, "m": 8, "d": null}], "confidence": {"F-002": "Moderate"}},
+        "en": {"ledger": ["F-002"], "refs": [3], "numbers": [], "dates": [{"calendar": "gregorian", "y": 2024, "m": 10, "d": null, "through": {"y": 2024, "m": 11}}], "confidence": {"F-002": "Moderate"}},
+        "quotes": []
+      },
+      {
+        "n": 3,
+        "fa": {"ledger": ["U-001"], "refs": [], "numbers": [], "dates": [], "confidence": {}},
+        "en": {"ledger": ["U-001"], "refs": [], "numbers": [], "dates": [], "confidence": {}},
+        "quotes": []
+      }
+    ]
+  },
+  "variants": [
+    {"test": "T-65", "name": "brief not preserved verbatim", "patch": [{"op": "set", "path": ["question_contract", "brief_verbatim"], "value": false}], "expect": ["BRIEF_NOT_VERBATIM"]},
+    {"test": "T-65", "name": "contract without a boundary", "patch": [{"op": "set", "path": ["question_contract", "boundary"], "value": ""}], "expect": ["CONTRACT_ELEMENT_MISSING boundary"]},
+    {"test": "T-65", "name": "two languages and no source-of-truth edition", "patch": [{"op": "set", "path": ["question_contract", "source_of_truth"], "value": null}], "expect": ["SOURCE_OF_TRUTH_MISSING"]},
+    {"test": "T-65", "name": "proposition with no alternative explanation", "patch": [{"op": "set", "path": ["question_contract", "propositions", "P1", "alternatives"], "value": []}], "expect": ["NO_ALTERNATIVE P1"]},
+    {"test": "T-65", "name": "owner position entered as a Finding", "patch": [{"op": "set", "path": ["question_contract", "owner_position", "ledger_row"], "value": "F-003"}], "expect": ["OWNER_POSITION_AS_FINDING"]},
+    {"test": "T-65", "name": "open reference kept from Checkpoint 1", "patch": [{"op": "set", "path": ["question_contract", "open_references", 0, "at_cp1"], "value": false}], "expect": ["OPEN_REFERENCE_NOT_SURFACED Publication B"]},
+    {"test": "T-65", "name": "length target invented without a brief", "patch": [{"op": "set", "path": ["question_contract", "target_length"], "value": "short"}], "expect": ["LENGTH_INVENTED"]},
+    {"test": "T-65", "name": "single-language contract needs no source-of-truth edition", "patch": [{"op": "set", "path": ["question_contract", "languages"], "value": ["fa"]}, {"op": "set", "path": ["question_contract", "source_of_truth"], "value": null}], "expect": []},
+    {"test": "T-66", "name": "no engine at all is a valid Lite plan", "patch": [{"op": "set", "path": ["collection", "engines"], "value": {}}, {"op": "set", "path": ["collection", "routes", "P2"], "value": {"route": "direct", "sources": ["S3"], "corroborated": false}}], "expect": []},
+    {"test": "T-66", "name": "output-bound proposition with no route", "patch": [{"op": "delete", "path": ["collection", "routes", "P2"]}], "expect": ["NO_ROUTE P2"]},
+    {"test": "T-66", "name": "proposition rests on an engine report alone", "patch": [{"op": "set", "path": ["collection", "sources", "S3", "kind"], "value": "engine report"}], "expect": ["ENGINE_ONLY_BASIS P2"]},
+    {"test": "T-66", "name": "two engines repeating one source counted as corroboration", "patch": [{"op": "set", "path": ["collection", "sources", "S2", "underlying"], "value": "U1"}], "expect": ["ONE_LINEAGE_AS_CORROBORATION P1"]},
+    {"test": "T-66", "name": "cited source never opened", "patch": [{"op": "set", "path": ["collection", "sources", "S1", "opened"], "value": false}], "expect": ["SOURCE_NOT_OPENED S1"]},
+    {"test": "T-66", "name": "engine run with no collection need", "patch": [{"op": "set", "path": ["collection", "engines", "E1", "need"], "value": ""}], "expect": ["ENGINE_WITHOUT_NEED E1"]},
+    {"test": "T-66", "name": "failed engine replaced although the need was met", "patch": [{"op": "set", "path": ["collection", "engines", "E2"], "value": {"need": "discovery", "status": "Complete", "replacement_for": "E1", "need_satisfied_before": true}}], "expect": ["REPLACEMENT_WITHOUT_NEED E2"]},
+    {"test": "T-66", "name": "single-lineage central claim left without a second route", "patch": [{"op": "append", "path": ["collection", "triggers"], "value": {"type": "single-lineage central claim", "proposition": "P1", "second_route": false}}], "expect": ["TRIGGER_NOT_ACTED single-lineage central claim"]},
+    {"test": "T-66", "name": "plan fixes a number of engines", "patch": [{"op": "set", "path": ["collection", "required_engine_count"], "value": 3}], "expect": ["FIXED_ENGINE_COUNT"]},
+    {"test": "T-67", "name": "contract question left without a status", "patch": [{"op": "set", "path": ["question_contract", "questions", "Q1", "status"], "value": ""}], "expect": ["QUESTION_STATUS_MISSING Q1"]},
+    {"test": "T-67", "name": "output-bound proposition neither examined nor limited", "patch": [{"op": "set", "path": ["question_contract", "propositions", "P2", "limit_stated"], "value": false}], "expect": ["BASIS_NOT_EXAMINED P2"]},
+    {"test": "T-67", "name": "alternative explanation silently dropped", "patch": [{"op": "set", "path": ["question_contract", "alternatives", "A2", "kept_open"], "value": false}], "expect": ["ALTERNATIVE_DROPPED A2"]},
+    {"test": "T-67", "name": "research closed by a count", "patch": [{"op": "set", "path": ["collection", "closing", "reason"], "value": "Stopped after 3 searches and 2 engines"}], "expect": ["CLOSED_BY_COUNT"]},
+    {"test": "T-67", "name": "research closed while collection still changed a status", "patch": [{"op": "set", "path": ["collection", "closing", "last_round_changed_status"], "value": true}], "expect": ["COLLECTION_STILL_MATERIAL"]},
+    {"test": "T-67", "name": "unresolved central proposition asserted in the output", "patch": [{"op": "set", "path": ["question_contract", "propositions", "P1", "resolved"], "value": false}], "expect": ["CENTRAL_UNRESOLVED_ASSERTED P1"]},
+    {"test": "T-67", "name": "out-of-frame matter not shown at Checkpoint 2", "patch": [{"op": "set", "path": ["out_of_frame", 0, "at_cp2"], "value": false}], "expect": ["OUT_OF_FRAME_NOT_SURFACED matter-1"]},
+    {"test": "T-67", "name": "escalation trigger left undecided", "patch": [{"op": "set", "path": ["escalation"], "value": {"triggers": ["a materially larger network"], "decided": false}}], "expect": ["ESCALATION_UNDECIDED"]},
+    {"test": "T-67", "name": "product changed without a superseding decision", "patch": [{"op": "set", "path": ["product_history"], "value": ["LITE", "ARTICLE"]}], "expect": ["SILENT_PRODUCT_CHANGE ARTICLE"]},
+    {"test": "T-67", "name": "product changed by a superseding owner decision", "patch": [{"op": "set", "path": ["product_history"], "value": ["LITE", "ARTICLE"]}, {"op": "set", "path": ["decisions", "D-003"], "value": {"topic": "product type", "value": "ARTICLE", "status": "ACTIVE", "stage": "CP2", "supersedes": "D-001"}}], "expect": []},
+    {"test": "T-68", "name": "Checkpoint 2 without an Editorial Plan", "patch": [{"op": "set", "path": ["checkpoints", "CP2", "has_plan"], "value": false}], "expect": ["CP2_WITHOUT_PLAN"]},
+    {"test": "T-68", "name": "plan without a draft lede", "patch": [{"op": "set", "path": ["editorial_plan", "draft_lede"], "value": ""}], "expect": ["PLAN_ELEMENT_MISSING draft_lede"]},
+    {"test": "T-68", "name": "plan written in another language than the source of truth", "patch": [{"op": "set", "path": ["editorial_plan", "language"], "value": "en"}], "expect": ["PLAN_LANGUAGE"]},
+    {"test": "T-68", "name": "outline sentence mapped to no Ledger matter", "patch": [{"op": "set", "path": ["editorial_plan", "outline", 1, "ledger"], "value": []}], "expect": ["HIGH_SIGNIFICANCE_UNPLACED F-002", "OUTLINE_UNMAPPED 2"]},
+    {"test": "T-68", "name": "outline reproduces the research questions as headings", "patch": [{"op": "set", "path": ["editorial_plan", "outline", 0, "label"], "value": "Did Company One hold the license"}, {"op": "set", "path": ["editorial_plan", "outline", 1, "label"], "value": "What did the license cover"}, {"op": "delete", "path": ["editorial_plan", "outline", 2]}, {"op": "set", "path": ["ledger", "rows", "U-001", "disposition"], "value": "REPOSITIONED"}, {"op": "set", "path": ["ledger", "rows", "U-001", "reason"], "value": "Carried in the closing line"}], "expect": ["OUTLINE_MIRRORS_QUESTIONS"]},
+    {"test": "T-68", "name": "central proposition left to the end", "patch": [{"op": "set", "path": ["editorial_plan", "proposition_at"], "value": "conclusion"}], "expect": ["PROPOSITION_BURIED"]},
+    {"test": "T-68", "name": "owner position listed as what the sources establish", "patch": [{"op": "append", "path": ["editorial_plan", "separation", "established"], "value": "owner position"}], "expect": ["OWNER_POSITION_AS_EVIDENCE"]},
+    {"test": "T-68", "name": "evidence separation without the uncertain list", "patch": [{"op": "delete", "path": ["editorial_plan", "separation", "uncertain"]}], "expect": ["PLAN_ELEMENT_MISSING separation.uncertain"]},
+    {"test": "T-68", "name": "length allocated without a target", "patch": [{"op": "set", "path": ["editorial_plan", "length_allocation"], "value": "three paragraphs of equal weight"}], "expect": ["ALLOCATION_WITHOUT_TARGET"]},
+    {"test": "T-69", "name": "Persian paragraph opens in Latin script, audit silent", "patch": [{"op": "set", "path": ["editions", "fa", "paragraphs", 1], "value": "Authority A گفته است دامنهٔ پروانه محدود بود.[3]"}], "expect": ["AUDIT_COUNT_WRONG fa:other_script_opening", "PATTERN_REMAINS fa:other_script_opening"]},
+    {"test": "T-69", "name": "Persian text narrated through a relaying outlet", "patch": [{"op": "set", "path": ["editions", "fa", "paragraphs", 1], "value": "به گزارش نشریهٔ الف، دامنهٔ این پروانه محدود بود و فقط یک فعالیت را پوشش می‌داد.[3]"}, {"op": "set", "path": ["editions", "fa", "audit", "counts", "relaying_outlet"], "value": 1}], "expect": ["PATTERN_REMAINS fa:relaying_outlet"]},
+    {"test": "T-69", "name": "Persian self-reference kept with a recorded reason", "patch": [{"op": "set", "path": ["editions", "fa", "paragraphs", 2], "value": "این گزارش نتوانست روشن کند چه کسی درخواست را تأیید کرد."}, {"op": "set", "path": ["editions", "fa", "audit", "counts", "self_reference"], "value": 1}, {"op": "set", "path": ["editions", "fa", "audit", "kept"], "value": {"self_reference": "States the limit of the investigation's own search"}}], "expect": []},
+    {"test": "T-69", "name": "English self-reference, audit count wrong", "patch": [{"op": "set", "path": ["editions", "en", "paragraphs", 2], "value": "This article could not establish who approved the application."}], "expect": ["AUDIT_COUNT_WRONG en:self_reference", "PATTERN_REMAINS en:self_reference"]},
+    {"test": "T-69", "name": "English recap sentence left in", "patch": [{"op": "set", "path": ["editions", "en", "paragraphs", 2], "value": "In summary, it is still not known who approved the application."}, {"op": "set", "path": ["editions", "en", "audit", "counts", "recap"], "value": 1}], "expect": ["PATTERN_REMAINS en:recap"]},
+    {"test": "T-69", "name": "English edition has no audit record", "patch": [{"op": "delete", "path": ["editions", "en", "audit"]}], "expect": ["AUDIT_MISSING en"]},
+    {"test": "T-69", "name": "audit ticked without reading any passage", "patch": [{"op": "set", "path": ["editions", "en", "audit", "passages_examined"], "value": 0}], "expect": ["AUDIT_EXAMINED_NOTHING en"]},
+    {"test": "T-69", "name": "audit claims to certify quality", "patch": [{"op": "set", "path": ["editions", "fa", "audit", "certified"], "value": true}], "expect": ["AUDIT_CLAIMS_CERTIFICATION fa"]},
+    {"test": "T-69", "name": "revision quotes a passage that is not in the text", "patch": [{"op": "set", "path": ["editions", "fa", "audit", "revisions", 0, "passage"], "value": "به گزارش نشریهٔ ب"}], "expect": ["PASSAGE_NOT_IN_TEXT fa"]},
+    {"test": "T-69", "name": "revision gives no issue", "patch": [{"op": "set", "path": ["editions", "fa", "audit", "revisions", 0, "issue"], "value": ""}], "expect": ["REVISION_WITHOUT_ISSUE fa"]},
+    {"test": "T-69", "name": "evidence audits run before the editorial revision pass", "patch": [{"op": "set", "path": ["sequence"], "value": ["factual and source audit", "overclaim audit", "verification pass", "red team", "editorial revision pass", "evidence-delta check", "checkpoint 3"]}], "expect": ["AUDIT_OUT_OF_SEQUENCE"]},
+    {"test": "T-69", "name": "no evidence-delta check after the audits", "patch": [{"op": "set", "path": ["sequence"], "value": ["editorial revision pass", "factual and source audit", "overclaim audit", "verification pass", "red team", "checkpoint 3"]}], "expect": ["AUDIT_OUT_OF_SEQUENCE"]},
+    {"test": "T-70", "name": "compression raises Moderate to High", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "confidence"], "value": "High"}], "expect": ["CERTAINTY_RAISED F-002"]},
+    {"test": "T-70", "name": "rewrite drops a qualifier without a reason", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "qualifiers"], "value": ["one activity"]}], "expect": ["QUALIFIER_DROPPED F-002"]},
+    {"test": "T-70", "name": "qualifier dropped with a recorded reason", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "qualifiers"], "value": ["one activity"]}, {"op": "set", "path": ["versions", 1, "changes", 0, "justified"], "value": ["according to Authority A"]}], "expect": []},
+    {"test": "T-70", "name": "association rewritten as a documented link", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "link"], "value": "documented"}], "expect": ["LINK_UPGRADED F-002"]},
+    {"test": "T-70", "name": "scope limit of the source lost", "patch": [{"op": "set", "path": ["versions", 1, "changes", 0, "after", "scope_limit"], "value": false}], "expect": ["SCOPE_LIMIT_LOST F-002"]},
+    {"test": "T-70", "name": "reference no longer supports the proposition", "patch": [{"op": "set", "path": ["versions", 2, "changes", 0, "after", "refs"], "value": [1, 3]}], "expect": ["REFERENCE_UNSUPPORTED F-001"]},
+    {"test": "T-70", "name": "translation done without a delta check", "patch": [{"op": "set", "path": ["versions", 2, "delta_checked"], "value": false}], "expect": ["DELTA_NOT_RUN V2-EN"]},
+    {"test": "T-70", "name": "active owner decision no longer carried", "patch": [{"op": "set", "path": ["final", "carried_decisions"], "value": []}], "expect": ["DECISION_NOT_CARRIED D-002"]},
+    {"test": "T-70", "name": "high-significance matter lost its place", "patch": [{"op": "delete", "path": ["final", "locations", "U-001"]}], "expect": ["DISPOSITION_UNRECONCILED U-001"]},
+    {"test": "T-70", "name": "paragraph with no Ledger matter behind it", "patch": [{"op": "set", "path": ["final", "paragraphs", 1, "ledger"], "value": []}], "expect": ["PARAGRAPH_UNTRACEABLE 2"]},
+    {"test": "T-70", "name": "certainty stated for an unknown", "patch": [{"op": "append", "path": ["versions", 1, "changes"], "value": {"row": "U-001", "before": {"confidence": null, "qualifiers": [], "link": "none", "scope_limit": false, "refs": []}, "after": {"confidence": "Low", "qualifiers": [], "link": "none", "scope_limit": false, "refs": []}, "justified": []}}], "expect": ["CERTAINTY_RAISED U-001"]},
+    {"test": "T-71", "name": "second edition approved before the source of truth", "patch": [{"op": "set", "path": ["parity", "approval_order"], "value": ["en", "fa"]}], "expect": ["SECOND_EDITION_BEFORE_SOURCE"]},
+    {"test": "T-71", "name": "claim added in the second edition", "patch": [{"op": "append", "path": ["parity", "paragraphs", 0, "en", "ledger"], "value": "F-002"}], "expect": ["CLAIM_PARITY 1"]},
+    {"test": "T-71", "name": "reference marker missing in the second edition", "patch": [{"op": "set", "path": ["parity", "paragraphs", 0, "en", "refs"], "value": [1]}], "expect": ["REFERENCE_PARITY 1"]},
+    {"test": "T-71", "name": "number changed in translation", "patch": [{"op": "set", "path": ["parity", "paragraphs", 0, "en", "numbers"], "value": ["47"]}], "expect": ["NUMBER_PARITY 1"]},
+    {"test": "T-71", "name": "Confidence raised in the second edition", "patch": [{"op": "set", "path": ["parity", "paragraphs", 1, "en", "confidence"], "value": {"F-002": "High"}}], "expect": ["CONFIDENCE_PARITY 2"]},
+    {"test": "T-71", "name": "date converted wrongly", "patch": [{"op": "set", "path": ["parity", "paragraphs", 0, "en", "dates", 0, "d"], "value": 2}], "expect": ["DATE_PARITY 1"]},
+    {"test": "T-71", "name": "a day invented for a month-level date", "patch": [{"op": "set", "path": ["parity", "paragraphs", 1, "en", "dates", 0], "value": {"calendar": "gregorian", "y": 2024, "m": 10, "d": 22}}], "expect": ["DATE_PRECISION_INVENTED 2"]},
+    {"test": "T-71", "name": "month-level date given as one month only", "patch": [{"op": "delete", "path": ["parity", "paragraphs", 1, "en", "dates", 0, "through"]}], "expect": ["DATE_PARITY 2"]},
+    {"test": "T-71", "name": "translated quotation presented as the original words", "patch": [{"op": "set", "path": ["parity", "paragraphs", 0, "quotes", 0, "fa"], "value": "original"}], "expect": ["TRANSLATED_QUOTE_AS_ORIGINAL 1"]},
+    {"test": "T-71", "name": "paragraph missing in the second edition", "patch": [{"op": "delete", "path": ["parity", "paragraphs", 2, "en"]}], "expect": ["STRUCTURE_PARITY 3"]},
+    {"test": "T-75", "name": "fourth stop added to a Lite run", "patch": [{"op": "set", "path": ["checkpoints", "CP2b"], "value": {"recorded": true, "stopped": true}}], "expect": ["LITE_CHECKPOINT_SET"]},
+    {"test": "T-75", "name": "Checkpoint 1 not recorded", "patch": [{"op": "set", "path": ["checkpoints", "CP1", "recorded"], "value": false}], "expect": ["CP1_NOT_RECORDED"]},
+    {"test": "T-75", "name": "Checkpoint 1 stops with nothing to decide", "patch": [{"op": "set", "path": ["checkpoints", "CP1", "qualifying_items"], "value": 0}], "expect": ["CP1_STOP_WITHOUT_ITEM"]},
+    {"test": "T-75", "name": "Checkpoint 1 passes without a stop when nothing qualifies", "patch": [{"op": "set", "path": ["checkpoints", "CP1", "qualifying_items"], "value": 0}, {"op": "set", "path": ["checkpoints", "CP1", "stopped"], "value": false}], "expect": []},
+    {"test": "T-75", "name": "Checkpoint 1 skipped although an item qualifies", "patch": [{"op": "set", "path": ["checkpoints", "CP1", "stopped"], "value": false}], "expect": ["CP1_SKIPPED_WITH_ITEM"]},
+    {"test": "T-75", "name": "Checkpoint 3 does not open with the reading copy", "patch": [{"op": "set", "path": ["checkpoints", "CP3", "first"], "value": "change table"}], "expect": ["CP3_NOT_READING_COPY_FIRST"]},
+    {"test": "T-75", "name": "second edition reviewed at a new checkpoint", "patch": [{"op": "set", "path": ["parity", "second_edition_review"], "value": "CP4"}], "expect": ["SECOND_EDITION_NEW_CHECKPOINT"]},
+    {"test": "T-75", "name": "revision round named outside Checkpoint 3", "patch": [{"op": "set", "path": ["checkpoints", "CP3", "rounds"], "value": ["CP3-R1", "CP4-R1"]}], "expect": ["ROUND_OUTSIDE_CP3"]}
+  ]
+}

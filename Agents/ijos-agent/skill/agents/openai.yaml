@@ -1,0 +1,3 @@
+interface:
+  display_name: "IJOS"
+  short_description: "Start, resume or check an IJOS investigation"

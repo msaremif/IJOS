@@ -1,0 +1,14 @@
+{
+  "_comment": "Project-neutral fixture. Generic decisions only.",
+  "decisions": [
+    {"id": "D-001", "stage": "CP1", "topic": "Scope", "status": "ACTIVE", "applies_to": ["SYNTHESIS", "WRITING"]},
+    {"id": "D-002", "stage": "CP1", "topic": "Length target", "status": "SUPERSEDED", "superseded_by": "D-004", "applies_to": ["WRITING"]},
+    {"id": "D-003", "stage": "CP2", "topic": "Architecture", "status": "ACTIVE", "applies_to": ["WRITING"]},
+    {"id": "D-004", "stage": "CP2", "topic": "Length target", "status": "ACTIVE", "supersedes": "D-002", "applies_to": ["WRITING"]},
+    {"id": "D-005", "stage": "CP2", "topic": "Withdrawn item", "status": "WITHDRAWN", "applies_to": ["WRITING"]}
+  ],
+  "stage_openers": {
+    "SYNTHESIS": ["D-001"],
+    "WRITING": ["D-001", "D-003", "D-004"]
+  }
+}

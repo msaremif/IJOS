@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "agent": {"name": "ijos-agent", "version": "2.0.0"},
+  "repository": {
+    "id": "ijos",
+    "environment": "cross-platform",
+    "root_commit": "8d5e0c2611d665a5d24207b91a5483ed4cfb5aa4",
+    "required_paths": [
+      "AGENTS.md", "CHANGELOG.md", "Docs/ijos-process.md", "Methodology",
+      "Templates", "Knowledge", "Tests/ijos-conformance/check.py"
+    ]
+  },
+  "supported_ijos_versions": {"minimum": "0.7.0", "below": "0.8.0"},
+  "version_sources": [
+    {"path": "AGENTS.md", "kind": "regex", "pattern": "Repository version v?(\\d+\\.\\d+(?:\\.\\d+)?)"},
+    {"path": "Docs/ijos-process.md", "kind": "regex", "pattern": "^\\*\\*Version:\\*\\* v?(\\d+\\.\\d+(?:\\.\\d+)?)"},
+    {"path": "CHANGELOG.md", "kind": "regex", "pattern": "^## \\[v?(\\d+\\.\\d+(?:\\.\\d+)?)\\]"},
+    {"path": "Templates/run-state.json", "kind": "json", "key": "ijos_version"}
+  ],
+  "governing": {
+    "path": "AGENTS.md",
+    "anchors": [
+      "Governing instructions of IJOS, the Investigative Journalism Operating System",
+      "## Restricted data",
+      "`Docs/ijos-process.md`"
+    ],
+    "min_lines": 60
+  },
+  "process": {
+    "path": "Docs/ijos-process.md",
+    "skills_heading": "## 1. The three skills",
+    "checkpoints_heading": "## 3. The three human checkpoints",
+    "checkpoints": [1, 2, 3],
+    "min_lines": 300
+  },
+  "skills": {
+    "discovery": {"number": "01", "short_name": "کاوش", "english": "Discovery", "path": "Methodology/research-intake-orchestration-v1.md", "min_lines": 300},
+    "synthesis": {"number": "02", "short_name": "پالایش", "english": "Synthesis", "path": "Methodology/research-synthesis-article-blueprint-v1.md", "min_lines": 300},
+    "writing": {"number": "03", "short_name": "نگارش", "english": "Writing", "path": "Methodology/research-final-writing-editorial-revision-v1.md", "min_lines": 300}
+  },
+  "profiles": {
+    "DOSSIER": {"path": "Methodology/dossier-profile-v1.md", "title": "# Dossier Product Profile", "min_lines": 200},
+    "LITE": {"path": "Methodology/lite-profile-v1.md", "title": "# Lite Research Product Profile", "min_lines": 150},
+    "CORPUS": {"path": "Methodology/corpus-profile-v1.md", "title": "# Corpus Report Product Profile", "min_lines": 150}
+  },
+  "methodology_ignore": ["Methodology/README.md"],
+  "dependencies": {
+    "templates": [
+      "Templates/run-state.json", "Templates/owner-decision-register.md",
+      "Templates/synthesis-ledger.md", "Templates/loopback-record.md",
+      "Templates/visual-evidence-register.md"
+    ],
+    "knowledge": [
+      "Knowledge/style-guide-v1.md", "Knowledge/owner-editorial-profile-v1.md",
+      "Knowledge/editorial-learning-log.md"
+    ],
+    "run_state_template": "Templates/run-state.json",
+    "conformance": "Tests/ijos-conformance/check.py"
+  },
+  "stages": {
+    "DISCOVERY": "discovery", "RESEARCH": "discovery", "SYNTHESIS": "synthesis",
+    "WRITING": "writing", "MACHINE_COMPLETE": "writing"
+  },
+  "products": ["ARTICLE", "DOSSIER", "LITE", "CORPUS", "UNCERTAIN"],
+  "retired_products": {},
+  "depth_presets": ["COMPACT", "COMPREHENSIVE"],
+  "legacy_versions": {},
+  "source_folder_names": ["Research Material", "Research Materials"],
+  "workspace": {
+    "name_pattern": "^IJOS-[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+    "run_state": "run-state.json",
+    "state": "ijos-warmup.json",
+    "report": "ijos-warmup-report.md",
+    "decision_register": "owner-decision-register.md"
+  }
+}

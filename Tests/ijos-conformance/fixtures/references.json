@@ -1,0 +1,11 @@
+{
+  "_comment": "Project-neutral fixture. Platform layer consolidated at [1]; external sources from [2].",
+  "platform_material_used": true,
+  "references": [
+    {"n": 1, "label": "Evidence Platform", "internal_source_ids": ["SRC-001", "SRC-002", "SRC-004"], "consolidated": true},
+    {"n": 2, "label": "Authority X register", "internal_source_ids": ["SRC-005"], "consolidated": false},
+    {"n": 3, "label": "Publication Z", "internal_source_ids": ["SRC-006"], "consolidated": false}
+  ],
+  "body_citations": [1, 2, 3, 1, 2],
+  "internal_layer": ["SRC-001", "SRC-002", "SRC-004", "SRC-005", "SRC-006"]
+}

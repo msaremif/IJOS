@@ -1,0 +1,61 @@
+{
+  "_comment": "The synthetic before-and-after examples of Knowledge/style-guide-v1.md section 9, quoted verbatim, for T-80. For an entry with a countable signal the harness recomputes the signal: it fires on the text before the correction and not on the text after it. The controls show what a signal is and is not: it stays silent on a legitimate sentence that resembles the defect, and it fires on a sentence that the pass keeps for a recorded reason. Invented text with placeholder names. No real case.",
+  "examples": [
+    {"entry": "RD-01", "language": "en", "before": "Publication A reported that Company One joined the board of Company Two in 2021.[4]", "after": "Company One joined the board of Company Two in 2021.[4]"},
+    {"entry": "RD-01", "language": "fa", "before": "به گزارش نشریهٔ الف، شرکت یک در سال ۱۴۰۰ عضو هیئت‌مدیرهٔ شرکت دو شد.[4]", "after": "شرکت یک در سال ۱۴۰۰ عضو هیئت‌مدیرهٔ شرکت دو شد.[4]"},
+    {"entry": "RD-02", "language": "en", "before": "A search of the registry found no further filings, and the archived page could not be opened. Company One is the sole shareholder (documented, High confidence).", "after": "Company One is the sole shareholder.[2]"},
+    {"entry": "RD-02", "language": "fa", "before": "در جست‌وجوی این تحقیق سند دیگری یافت نشد. شرکت یک تنها سهام‌دار است (مستند، اطمینان بالا).", "after": "شرکت یک تنها سهام‌دار است.[2]"},
+    {"entry": "RD-03", "language": "en", "before": "No document shows that Subject A ordered the transfer, nothing in the record proves that he knew of it, and it cannot be confirmed that he benefited. He signed the contract.[3]", "after": "Subject A signed the contract.[3] The records do not show who ordered the transfer."},
+    {"entry": "RD-03", "language": "fa", "before": "هیچ سندی نشان نمی‌دهد که سوژهٔ الف دستور انتقال را داده باشد و ثابت نشده که از آن خبر داشته است. او قرارداد را امضا کرد.[3]", "after": "سوژهٔ الف قرارداد را امضا کرد.[3] اسناد نشان نمی‌دهند چه کسی دستور انتقال را داد."},
+    {"entry": "RD-04", "language": "en", "before": "Company One was founded in 2009 and works in freight. It has had several managers. The records reviewed cover twelve years. Among other things, they show that the company received its license without a tender.[1]", "after": "Company One received its license without a tender.[1] The freight company, founded in 2009, had applied two months earlier.[2]"},
+    {"entry": "RD-05", "language": "en", "before": "Company One received its license without a tender.[1] [...] As noted above, the license was issued without a tender. [...] In sum, Company One received its license without a tender.", "after": "Company One received its license without a tender.[1] [...] The license let the company operate for two years before Authority A opened a review.[6]"},
+    {"entry": "RD-06", "language": "en", "before": "In this context, it should be noted that Authority A served as his second official channel.", "after": "Authority A appointed him to its board in 2019.[5]"},
+    {"entry": "RD-06", "language": "fa", "before": "در همین راستا باید گفت مرجع الف مجرای رسمی دوم او بود.", "after": "مرجع الف در سال ۱۳۹۸ او را به عضویت هیئت‌مدیره‌اش منصوب کرد.[5]"},
+    {"entry": "RD-07", "language": "en", "before": "Institutional links", "after": "Authority A and the licensing committee"},
+    {"entry": "RD-07", "language": "fa", "before": "پیوندهای نهادی", "after": "مرجع الف و کمیتهٔ صدور پروانه"},
+    {"entry": "RD-08", "language": "en", "before": "Company One, which was founded in 2009 by Subject A, who at the time was also a member of the board of Authority A, which two years later issued the license, received in 2011 the license that is now under review.[1][2]", "after": "Subject A founded Company One in 2009. He sat on the board of Authority A at the time.[2] Authority A issued the license to the company in 2011.[1]"},
+    {"entry": "RD-08", "language": "fa", "before": "انجام بررسی اسناد ثبتی نشان‌دهندهٔ آن است که صدور پروانه برای شرکت یک، که در آن زمان سوژهٔ الف عضو هیئت‌مدیرهٔ مرجع الف بود، در سال ۱۳۹۰ توسط این مرجع صورت گرفته است.[1][2]", "after": "مرجع الف در سال ۱۳۹۰ برای شرکت یک پروانه صادر کرد.[1] سوژهٔ الف در آن زمان عضو هیئت‌مدیرهٔ همین مرجع بود.[2]"},
+    {"entry": "RD-09", "language": "en", "before": "Under Article 12 the chair's vote counts the same as any other member's. Publication A is his media arm.", "after": "Article 12 lists the members of the council and requires the chair to confirm its decisions.[7] Publication A carried his statements on four occasions in 2024 and printed no reply from his critics in those reports.[8][9]"},
+    {"entry": "RD-10", "language": "en", "before": "The registry lists three companies. The first is Company One. The second is Company Two. The third is Company Three. All three have the same address.", "after": "Three companies registered at one address share a single director, Subject A.[1]"},
+    {"entry": "RD-11", "language": "en", "before": "AA approved the request.", "after": "Authority A, the body that licenses freight operators, approved the request.[2]"},
+    {"entry": "RD-11", "language": "fa", "before": "مرجع الف با درخواست موافقت کرد.", "after": "مرجع الف، نهاد صادرکنندهٔ پروانهٔ حمل بار، با درخواست موافقت کرد.[2]"},
+    {"entry": "RD-12", "language": "en", "before": "Subject A led the glorious campaign in 2015.[4]", "after": "Subject A led the operation that Publication A calls \"the glorious campaign\" in 2015.[4]"},
+    {"entry": "RD-14", "language": "en", "before": "The subject's corporate footprint demonstrates a robust and diversified ecosystem of commercial engagements, with overall confidence assessed as High due to multi-source validation.", "after": "Subject A sat on the boards of Company One and Company Two between 2018 and 2021.[1][2]"},
+    {"entry": "RD-14", "language": "fa", "before": "ردپای شرکتی سوژه نشان‌دهندهٔ اکوسیستمی متنوع از تعاملات تجاری است و اعتبارسنجی چندمنبعی آن را تأیید می‌کند.", "after": "سوژهٔ الف از ۱۳۹۷ تا ۱۴۰۰ عضو هیئت‌مدیرهٔ شرکت یک و شرکت دو بود.[1][2]"}
+  ],
+  "edition_example": {
+    "entry": "RD-13",
+    "approved": "به گفتهٔ مرجع الف، شرکت یک در دی ۱۴۰۲ پروانه گرفت.[2]",
+    "drifted": "Company One received its license on 1 January 2024.[2]",
+    "faithful": "Company One received its license in the Persian month of Dey 1402 (22 December 2023 to 20 January 2024), according to Authority A.[2]",
+    "jalali_month": {"y": 1402, "m": 10, "days": 30},
+    "must_carry": ["according to Authority A", "[2]"]
+  },
+  "controls": [
+    {"entry": "RD-01", "language": "en", "text": "Authority A found in 2022 that Company One had breached its license.[2]", "signal": false, "note": "An official finding keeps its attribution"},
+    {"entry": "RD-01", "language": "en", "text": "Publication A reported that the review had closed, and withdrew that report a week later.[7]", "signal": true, "note": "The outlet's own conduct is the event; the pass keeps the sentence with a reason"},
+    {"entry": "RD-01", "language": "fa", "text": "به گفتهٔ مرجع الف، شرکت یک پروانه را در سال ۱۴۰۱ گرفت.[2]", "signal": false, "note": "Attribution of a disputed statement to its originator"},
+    {"entry": "RD-02", "language": "en", "text": "Authority A verified the filing in 2020.[2]", "signal": false, "note": "A verification that is itself the event"},
+    {"entry": "RD-03", "language": "en", "text": "Subject A signed the contract.[3] It cannot be confirmed who ordered the transfer.", "signal": false, "note": "One limit, stated once, beside the claim it limits"},
+    {"entry": "RD-05", "language": "en", "text": "In summer 2021 Company One moved its office.[4]", "signal": false, "note": "A date, not a recap opener"},
+    {"entry": "RD-06", "language": "en", "text": "The context of the decision was a budget dispute inside Authority A.[5]", "signal": false, "note": "The word names the subject of the sentence"},
+    {"entry": "RD-08", "language": "fa", "text": "درآمد متوسط شرکت یک در سال ۱۴۰۲ دو برابر شد.[3]", "signal": false, "note": "A word that contains the letters of the passive marker"},
+    {"entry": "RD-08", "language": "fa", "text": "این قرارداد توسط مرجع الف امضا شد.[3]", "signal": true, "note": "The passive with an agent where an active sentence exists"},
+    {"entry": "RD-08", "language": "en", "text": "Authority A issued the license to the company in 2011.[1]", "signal": false, "note": "A short declarative sentence"}
+  ],
+  "variants": [
+    {"test": "T-80", "name": "a fixture example is no longer the guide's text", "patch": [{"op": "set", "path": ["examples", 0, "before"], "value": "Publication A reported that Company One was sold in 2021.[4]"}], "expect": ["EXAMPLE_NOT_IN_GUIDE RD-01:en"]},
+    {"test": "T-80", "name": "the text before the correction no longer shows the defect", "patch": [{"op": "set", "path": ["examples", 0, "before"], "value": "Company One joined the board of Company Two in 2021.[4]"}], "expect": ["SIGNAL_NOT_ON_BEFORE RD-01:en"]},
+    {"test": "T-80", "name": "the corrected text still shows the defect", "patch": [{"op": "set", "path": ["examples", 9, "after"], "value": "در همین راستا باید گفت مرجع الف مجرای رسمی دوم او بود."}], "expect": ["SIGNAL_ON_AFTER RD-06:fa"]},
+    {"test": "T-80", "name": "a countable entry has no example in the fixture", "patch": [{"op": "delete", "path": ["examples", 7]}], "expect": ["COUNTABLE_WITHOUT_EXAMPLE RD-05"]},
+    {"test": "T-80", "name": "the guide's list of countable entries drifts from the harness", "patch": [{"op": "replace", "path": ["guide"], "old": "RD-05, RD-06, RD-08) the pass records", "new": "RD-06, RD-08) the pass records"}], "expect": ["COUNTABLE_LIST_MISMATCH"]},
+    {"test": "T-80", "name": "the catalogue gains an entry that has no example", "patch": [{"op": "replace", "path": ["guide"], "old": "| RD-13 | **Edition drift.**", "new": "| RD-99 | **A new defect.** | Why | Rule | Entry |\n| RD-13 | **Edition drift.**"}], "expect": ["EXAMPLE_MISSING RD-99"]},
+    {"test": "T-80", "name": "the guide loses the example of an entry", "patch": [{"op": "replace", "path": ["guide"], "old": "**RD-10, inventory prose**", "new": "**Inventory prose**"}], "expect": ["EXAMPLE_MISSING RD-10", "EXAMPLE_NOT_IN_GUIDE RD-10:en"]},
+    {"test": "T-80", "name": "the signal is read as the defect itself", "patch": [{"op": "set", "path": ["controls", 1, "signal"], "value": false}], "expect": ["CONTROL_MISREAD RD-01:en"]},
+    {"test": "T-80", "name": "a longer word is read as the passive marker", "patch": [{"op": "set", "path": ["controls", 7, "signal"], "value": true}], "expect": ["CONTROL_MISREAD RD-08:fa"]},
+    {"test": "T-80", "name": "the faithful edition would give another month", "patch": [{"op": "set", "path": ["edition_example", "jalali_month", "m"], "value": 9}], "expect": ["EDITION_EXAMPLE_DATE_WRONG"]},
+    {"test": "T-80", "name": "the drifted edition no longer drifts", "patch": [{"op": "set", "path": ["edition_example", "drifted"], "value": "Company One received its license in the Persian month of Dey 1402 (22 December 2023 to 20 January 2024), according to Authority A.[2]"}], "expect": ["EDITION_EXAMPLE_NOT_DRIFTED"]},
+    {"test": "T-80", "name": "the faithful edition loses the attribution of the approved text", "patch": [{"op": "set", "path": ["edition_example", "faithful"], "value": "Company One received its license in the Persian month of Dey 1402 (22 December 2023 to 20 January 2024).[2]"}], "expect": ["EDITION_EXAMPLE_NOT_FAITHFUL", "EDITION_EXAMPLE_NOT_IN_GUIDE"]},
+    {"test": "T-80", "name": "the edition example is missing", "patch": [{"op": "delete", "path": ["edition_example"]}], "expect": ["EDITION_EXAMPLE_MISSING"]}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "_comment": "Synthetic, project-neutral minimal ARTICLE run for the article non-regression checks (T-34, T-39, T-47) and the product-neutral Restricted data rule 7 checks in publication copy (T-58 adult family members, T-59 minors, T-61 breach-derived data): product type unset, output target MARKDOWN, no declared research cut-off and a recorded research-close date (run.research_closed, the age reference date under AGENTS.md Restricted data rule 7), the canonical Checkpoint 2 article payload (Skill 02 section 22) and an Article Blueprint (section 23). No real person, company, place, identifier, structure or conclusion. Name fields hold placeholders; identifier values match ID-<4 digits>-TEST; URLs use reserved example domains. Each variant breaks one rule and names the violations it must produce.",
+  "run": {
+    "ijos_version": "0.5.0",
+    "output_targets": ["MARKDOWN"],
+    "subject": "Company One",
+    "research_closed": "2026-02-20"
+  },
+  "cp2_payload": {
+    "Proposed Central Finding": "Authority X awarded a contract to Company One without the tender its own rules require",
+    "Proposed Story": "How Company One won a contract from Authority X",
+    "Strongest Evidence": "The Authority X contract register entry and the published tender rules",
+    "Major Supporting Findings": "F-002: Subject A directs Company One",
+    "Critical Uncertainties": "U-001: whether a waiver was granted",
+    "Strongest Counterargument": "X-001: Authority X reports an emergency exemption",
+    "Material Proposed for Exclusion": "F-004: the earlier history of Company One, contextual",
+    "Recommended Architecture": "Lead, three H3 sections, references"
+  },
+  "blueprint": {
+    "type": "Article Blueprint",
+    "sections": {
+      "LEAD": {"component": "lead", "carries": ["F-001", "U-001"]},
+      "Section 1": {"component": "section", "carries": ["F-001", "F-002"]},
+      "Section 2": {"component": "section", "carries": ["X-001"]},
+      "Section 3": {"component": "section", "carries": ["U-001"]}
+    }
+  },
+  "ledger_header": {"working_story_frame": "v1", "cp2_approval": "D-002", "product_type": "", "depth_preset": "", "research_cutoff": ""},
+  "negatives": {
+    "NEG-1": {"state": "searched, none found", "proposition": "No tender notice for the contract was found in the register of Authority X", "date": "2026-02-10", "sources": ["Authority X tender register"]}
+  },
+  "sources": {
+    "SRC-001": {"label": "Authority X contract register entry", "authority": "Authority X", "locator": "https://contracts.example.org/company-one", "identifier": "ID-0300-TEST"},
+    "SRC-002": {"label": "Publication A report on the award", "publication": "Publication A", "locator": "https://news.example.com/award"}
+  },
+  "qa_record": {
+    "applied": ["content parity", "coverage", "structure", "packaging", "links", "integrity", "citation baseline text", "citation no superscript"]
+  },
+  "variants": [
+    {"test": "T-34", "name": "Proposed Story replaced by a central assessment", "patch": [{"op": "delete", "path": ["cp2_payload", "Proposed Story"]}, {"op": "set", "path": ["cp2_payload", "Proposed central assessment"], "value": "Company One is assessed to be favoured by Authority X"}], "expect": ["CP2_ELEMENT_MISSING Proposed Story", "DOSSIER_ELEMENT Proposed central assessment"]},
+    {"test": "T-34", "name": "Proposed Central Finding dropped", "patch": [{"op": "delete", "path": ["cp2_payload", "Proposed Central Finding"]}], "expect": ["CP2_ELEMENT_MISSING Proposed Central Finding"]},
+    {"test": "T-34", "name": "Recommended Architecture dropped", "patch": [{"op": "delete", "path": ["cp2_payload", "Recommended Architecture"]}], "expect": ["CP2_ELEMENT_MISSING Recommended Architecture"]},
+    {"test": "T-34", "name": "article Blueprint requires a dossier component", "patch": [{"op": "set", "path": ["blueprint", "sections", "Scope and limits"], "value": {"component": "scope_and_limits", "carries": []}}], "expect": ["DOSSIER_COMPONENT Scope and limits"]},
+    {"test": "T-34", "name": "article Blueprint requires Key Judgments", "patch": [{"op": "set", "path": ["blueprint", "sections", "Key Judgments"], "value": {"component": "key_judgments", "carries": []}}], "expect": ["DOSSIER_COMPONENT Key Judgments"]},
+    {"test": "T-34", "name": "Blueprint typed as a Dossier Blueprint", "patch": [{"op": "set", "path": ["blueprint", "type"], "value": "Dossier Blueprint"}], "expect": ["BLUEPRINT_TYPE Dossier Blueprint"]},
+    {"test": "T-34", "name": "article given a depth preset", "patch": [{"op": "set", "path": ["ledger_header", "depth_preset"], "value": "COMPACT"}], "expect": ["DOSSIER_PARAMETER depth_preset"]},
+    {"test": "T-34", "name": "article given a Domain coverage record", "patch": [{"op": "set", "path": ["domain_coverage"], "value": {"DOM1": {"applicability": "APPLICABLE", "resolution": "ADDRESSED"}}}], "expect": ["DOSSIER_RECORD domain_coverage"]},
+    {"test": "T-34", "name": "product type ARTICLE recorded explicitly", "patch": [{"op": "set", "path": ["run", "product_type"], "value": "ARTICLE"}, {"op": "set", "path": ["ledger_header", "product_type"], "value": "ARTICLE"}], "expect": []},
+
+    {"test": "T-39", "name": "article negative without a date", "patch": [{"op": "set", "path": ["negatives", "NEG-1", "date"], "value": ""}], "expect": ["NEGATIVE_UNDATED NEG-1"]},
+    {"test": "T-39", "name": "article negative without its named sources", "patch": [{"op": "set", "path": ["negatives", "NEG-1", "sources"], "value": []}], "expect": ["NEGATIVE_UNSOURCED NEG-1"]},
+
+    {"test": "T-47", "name": "Markdown target given the visual render check", "patch": [{"op": "append", "path": ["qa_record", "applied"], "value": "visual render"}], "expect": ["QA_NOT_APPLICABLE visual render"]},
+    {"test": "T-47", "name": "Markdown target given the Word-footnote check", "patch": [{"op": "append", "path": ["qa_record", "applied"], "value": "citation no Word footnotes"}], "expect": ["QA_NOT_APPLICABLE citation no Word footnotes"]},
+    {"test": "T-47", "name": "Markdown target loses the no-superscript citation check", "patch": [{"op": "remove", "path": ["qa_record", "applied"], "value": "citation no superscript"}], "expect": ["QA_MISSING citation no superscript"]},
+    {"test": "T-47", "name": "Markdown target loses the baseline-text citation check", "patch": [{"op": "remove", "path": ["qa_record", "applied"], "value": "citation baseline text"}], "expect": ["QA_MISSING citation baseline text"]},
+    {"test": "T-47", "name": "Markdown target loses the packaging check", "patch": [{"op": "remove", "path": ["qa_record", "applied"], "value": "packaging"}], "expect": ["QA_MISSING packaging"]},
+    {"test": "T-47", "name": "DOCX target without the Word checks", "patch": [{"op": "set", "path": ["run", "output_targets"], "value": ["DOCX"]}], "expect": ["QA_MISSING branding", "QA_MISSING citation no Word footnotes", "QA_MISSING visual render"]},
+    {"test": "T-47", "name": "no declared target without the Word checks", "patch": [{"op": "set", "path": ["run", "output_targets"], "value": []}], "expect": ["QA_MISSING branding", "QA_MISSING citation no Word footnotes", "QA_MISSING visual render"]},
+    {"test": "T-47", "name": "DOCX target with the Word checks", "patch": [{"op": "set", "path": ["run", "output_targets"], "value": ["DOCX"]}, {"op": "set", "path": ["qa_record", "applied"], "value": ["content parity", "coverage", "structure", "packaging", "links", "integrity", "citation baseline text", "citation no superscript", "visual render", "branding", "citation no Word footnotes"]}], "expect": []},
+    {"test": "T-47", "name": "Handling applied to an article with no edition plan", "patch": [{"op": "append", "path": ["qa_record", "applied"], "value": "handling"}], "expect": ["QA_NOT_APPLICABLE handling"]},
+
+    {"test": "T-58", "name": "adult family member in publication copy only to complete a family tree", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject B", "holder": "natural", "kind": "name", "handling": "distributable", "family": "adult sibling of Subject A", "relevance": "Signed the contract of Company One with Authority X (SRC-001)", "proportionality": "Name and signatory role only; no household detail", "basis": ["SRC-001"], "purpose": "family tree", "publication_copy": true}}}], "expect": ["FAMILY_TREE_ONLY DI-1"]},
+    {"test": "T-58", "name": "adult family member in publication copy with documented relevance, proportionality and basis", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject B", "holder": "natural", "kind": "name", "handling": "distributable", "family": "adult sibling of Subject A", "relevance": "Signed the contract of Company One with Authority X (SRC-001)", "proportionality": "Name and signatory role only; no household detail", "basis": ["SRC-001"], "purpose": "contract signatory", "publication_copy": true}}}], "expect": []},
+    {"test": "T-58", "name": "adult family member in publication copy without documented relevance", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject B", "holder": "natural", "kind": "name", "handling": "distributable", "family": "adult sibling of Subject A", "relevance": "", "proportionality": "Name only", "basis": ["SRC-001"], "purpose": "kinship", "publication_copy": true}}}], "expect": ["FAMILY_NO_RELEVANCE DI-1"]},
+
+    {"test": "T-59", "name": "minor in publication copy with no declared cut-off", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject C", "holder": "natural", "kind": "name", "birth_date": "2010-06-01", "family": "child of Subject A", "publication_copy": true}}}], "expect": ["MINOR_INCLUDED DI-1:publication copy"]},
+    {"test": "T-59", "name": "eighteen on the research-close date", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject C", "holder": "natural", "kind": "name", "birth_date": "2008-02-20", "family": "child of Subject A", "publication_copy": true}}}], "expect": []},
+    {"test": "T-59", "name": "minor in publication copy by explicit owner exception", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject C", "holder": "natural", "kind": "name", "birth_date": "2010-06-01", "family": "child of Subject A", "publication_copy": true}}}, {"op": "set", "path": ["decisions"], "value": {"D-010": {"status": "ACTIVE", "stage": "CP2", "topic": "minor exception", "datum": "DI-1", "editions": ["publication copy"]}}}], "expect": []},
+
+    {"test": "T-61", "name": "breach-derived datum in publication copy", "patch": [{"op": "set", "path": ["data_items"], "value": {"DI-1": {"person": "Subject A", "holder": "natural", "kind": "private email address", "breach_derived": true, "handling": "excluded", "publication_copy": true}}}], "expect": ["BREACH_INCLUDED DI-1:publication copy"]}
+  ]
+}

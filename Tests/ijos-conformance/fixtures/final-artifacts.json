@@ -1,0 +1,11 @@
+{
+  "_comment": "Project-neutral fixture. Three artifacts are deliberately broken so the QA checks can be proven to fail.",
+  "artifacts": [
+    {"file": "dossier-en.docx", "declared_language": "en", "actual_language": "en", "pages": [{"n": 1, "words": 320}, {"n": 2, "words": 410}], "broken_references": [], "sha256": "0000000000000000000000000000000000000000000000000000000000000001"},
+    {"file": "dossier-fa.docx", "declared_language": "fa", "actual_language": "fa", "pages": [{"n": 1, "words": 300}, {"n": 2, "words": 2}], "broken_references": [], "sha256": "0000000000000000000000000000000000000000000000000000000000000002"},
+    {"file": "dossier-de.docx", "declared_language": "de", "actual_language": "en", "pages": [{"n": 1, "words": 280}], "broken_references": [], "sha256": "0000000000000000000000000000000000000000000000000000000000000003"},
+    {"file": "annex-en.docx", "declared_language": "en", "actual_language": "en", "pages": [{"n": 1, "words": 500}], "broken_references": ["[7]"], "sha256": "0000000000000000000000000000000000000000000000000000000000000004"}
+  ],
+  "manifest_present": true,
+  "targeted_requalification": {"correction": "typographical fix in one paragraph", "checks_rerun": ["content parity", "package integrity"], "expensive_audits_rerun": []}
+}

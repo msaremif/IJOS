@@ -1,0 +1,55 @@
+{
+  "_comment": "Synthetic staged process for T-85 (Skill 02 section 8, Process-stage claims): Company One and the supply of inspection equipment to Authority A. The records document a negotiation, a contract and a payment. Delivery, installation, operational use and any harmful use are not documented. Each statement names the stage it asserts and how it is recorded. Placeholders only. No real case.",
+  "run": {"product_type": "ARTICLE", "ijos_version": "0.6.0", "stage": "SYNTHESIS"},
+  "process": {
+    "matter": "Supply of inspection equipment by Company One to Authority A",
+    "stages": {
+      "negotiation": {"evidence": ["E1"]},
+      "contract": {"evidence": ["E2"]},
+      "payment": {"evidence": ["E3"]},
+      "delivery": {"evidence": []},
+      "installation": {"evidence": []},
+      "operational use": {"evidence": []},
+      "documented harmful use": {"evidence": []}
+    },
+    "assumed_order": false
+  },
+  "statements": {
+    "S1": {"asserts_stage": "contract", "kind": "finding", "ledger_row": "F-001"},
+    "S2": {"asserts_stage": "payment", "kind": "finding", "ledger_row": "F-002"},
+    "S3": {"asserts_stage": "delivery", "kind": "inference", "ledger_row": "I-001"},
+    "S4": {"asserts_stage": "operational use", "kind": "unknown", "ledger_row": "U-001"},
+    "S5": {"asserts_stage": "documented harmful use", "kind": "withheld", "ledger_row": null}
+  },
+  "acts": {
+    "C1": {"act": "signed the cooperation agreement", "attributed_to": ["Company One", "Company Two"], "evidence_names": ["Company One", "Company Two"], "kind": "finding", "period": "2020"},
+    "C2": {"act": "installed the system", "attributed_to": ["Company Two"], "evidence_names": ["Company Two"], "kind": "finding", "period": "2022"},
+    "C3": {"act": "paid for the installation", "attributed_to": [], "evidence_names": [], "kind": "unknown", "period": "2022"}
+  },
+  "links": {
+    "K1": {"claimed": "commercial relationship", "basis": "record"},
+    "K2": {"claimed": "similar design", "basis": "similarity"}
+  },
+  "variants": [
+    {"test": "T-85", "name": "a signed contract is written as a delivery", "patch": [{"op": "set", "path": ["statements", "S3", "kind"], "value": "finding"}], "expect": ["STAGE_UPGRADED S3"]},
+    {"test": "T-85", "name": "a payment is written as proof of what was delivered", "patch": [{"op": "set", "path": ["statements", "S6"], "value": {"asserts_stage": "delivery", "kind": "finding", "ledger_row": "F-003"}}], "expect": ["STAGE_UPGRADED S6"]},
+    {"test": "T-85", "name": "an installation is written as operational use", "patch": [{"op": "set", "path": ["process", "stages", "installation", "evidence"], "value": ["E4"]}, {"op": "set", "path": ["statements", "S4", "kind"], "value": "finding"}], "expect": ["STAGE_UPGRADED S4"]},
+    {"test": "T-85", "name": "operational use is written as a documented harmful application", "patch": [{"op": "set", "path": ["process", "stages", "operational use", "evidence"], "value": ["E5"]}, {"op": "set", "path": ["statements", "S5", "kind"], "value": "finding"}], "expect": ["HARM_FROM_USE S5"]},
+    {"test": "T-85", "name": "the step to a later stage is made and not tracked as an Inference", "patch": [{"op": "set", "path": ["statements", "S3", "ledger_row"], "value": "F-009"}], "expect": ["STAGE_INFERENCE_UNTRACKED S3"]},
+    {"test": "T-85", "name": "the stages are assumed to follow one another", "patch": [{"op": "set", "path": ["process", "assumed_order"], "value": true}], "expect": ["SEQUENCE_ASSUMED"]},
+    {"test": "T-85", "name": "a maturity score is invented for the relationship", "patch": [{"op": "set", "path": ["process", "stages", "contract", "score"], "value": 3}], "expect": ["STAGE_SCORE_INVENTED"]},
+    {"test": "T-85", "name": "a documented contract is withheld because delivery is unproven", "patch": [{"op": "set", "path": ["statements", "S1", "kind"], "value": "withheld"}], "expect": ["DOCUMENTED_STAGE_WITHHELD S1"]},
+    {"test": "T-85", "name": "delivery is documented by a record of its own", "patch": [{"op": "set", "path": ["process", "stages", "delivery", "evidence"], "value": ["E6"]}, {"op": "set", "path": ["statements", "S3"], "value": {"asserts_stage": "delivery", "kind": "finding", "ledger_row": "F-003"}}], "expect": []},
+    {"test": "T-85", "name": "a contract is documented and the negotiation before it is not", "patch": [{"op": "set", "path": ["process", "stages", "negotiation", "evidence"], "value": []}], "expect": []},
+    {"test": "T-85", "name": "an investigation with no staged process", "patch": [{"op": "delete", "path": ["process"]}], "expect": []},
+    {"test": "T-85", "name": "a stage map is demanded where there is no staged process", "patch": [{"op": "delete", "path": ["process"]}, {"op": "set", "path": ["stage_map_required"], "value": true}], "expect": ["STAGE_MAP_FORCED"]},
+    {"test": "T-85", "name": "a test is written as a deployment", "patch": [{"op": "set", "path": ["process", "stages", "testing"], "value": {"evidence": ["E4"]}}, {"op": "set", "path": ["process", "stages", "deployment"], "value": {"evidence": []}}, {"op": "set", "path": ["statements", "S7"], "value": {"asserts_stage": "deployment", "kind": "finding", "ledger_row": "F-003"}}], "expect": ["STAGE_UPGRADED S7"]},
+    {"test": "T-85", "name": "a test is documented and reported as a test", "patch": [{"op": "set", "path": ["process", "stages", "testing"], "value": {"evidence": ["E4"]}}, {"op": "set", "path": ["statements", "S7"], "value": {"asserts_stage": "testing", "kind": "finding", "ledger_row": "F-003"}}], "expect": []},
+    {"test": "T-85", "name": "one party's act is carried over to its partner", "patch": [{"op": "set", "path": ["acts", "C2", "attributed_to"], "value": ["Company One", "Company Two"]}], "expect": ["ACT_CARRIED_OVER C2"]},
+    {"test": "T-85", "name": "the act is shown and the actor is assumed", "patch": [{"op": "set", "path": ["acts", "C3"], "value": {"act": "paid for the installation", "attributed_to": ["Company One"], "evidence_names": [], "kind": "finding", "period": "2022"}}], "expect": ["ACTOR_ASSUMED C3"]},
+    {"test": "T-85", "name": "an act is reported with no date or period", "patch": [{"op": "set", "path": ["acts", "C2", "period"], "value": null}], "expect": ["ACT_UNDATED C2"]},
+    {"test": "T-85", "name": "a similar design is written as coordination", "patch": [{"op": "set", "path": ["links", "K2", "claimed"], "value": "coordination"}], "expect": ["SIMILARITY_AS_COORDINATION K2"]},
+    {"test": "T-85", "name": "a similar design is written as a transfer of technology", "patch": [{"op": "set", "path": ["links", "K2", "claimed"], "value": "technology transfer"}], "expect": ["SIMILARITY_AS_COORDINATION K2"]},
+    {"test": "T-85", "name": "a commercial relationship is written as joint responsibility", "patch": [{"op": "set", "path": ["links", "K1"], "value": {"claimed": "shared responsibility", "basis": "commercial relationship"}}], "expect": ["ASSOCIATION_AS_RESPONSIBILITY K1"]}
+  ]
+}

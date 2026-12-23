@@ -1,0 +1,71 @@
+[project]
+name = "video-redact"
+version = "0.1.0"
+description = "Selective, human-directed redaction of regions in a video. Local-first."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+# No runtime dependencies. The orchestration layer is standard library only;
+# all media work is delegated to the ffmpeg binaries, which are an external
+# system requirement rather than a Python package. This keeps the tool
+# installable on an air-gapped machine and keeps its dependency surface, and so
+# its supply-chain surface, at zero.
+dependencies = []
+
+[project.optional-dependencies]
+# Assistive tracking for moving regions. Not required, and not verified in this
+# release: see the tracking section of README.md. Hand-defined keyframes use the
+# same, tested rendering path.
+tracking = ["opencv-python>=4.9"]
+dev = ["pytest>=8.0", "ruff>=0.6", "pyright>=1.1.380"]
+
+[project.scripts]
+video-redact = "video_redact.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["video_redact"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "SIM",      # simplify
+    "RUF",      # ruff-specific
+    "ANN",      # annotations
+    "S",        # bandit
+    "PTH",      # prefer pathlib
+]
+ignore = [
+    "ANN401",  # Any is used deliberately for parsed JSON
+    "S101",    # assert is used for type narrowing after an explicit check
+    "E501",    # long lines are caught by the formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests build deliberately malformed input and shell out to ffmpeg.
+"tests/*" = ["ANN", "S", "PTH", "B011"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["video_redact", "tests"]
+reportMissingImports = "warning"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "ffmpeg: requires the ffmpeg binaries and renders synthetic media",
+]

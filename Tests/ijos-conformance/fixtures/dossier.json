@@ -1,0 +1,491 @@
+{
+  "_comment": "Synthetic, project-neutral conforming DOSSIER run about a company-and-network subject (Company One and its group), deliberately unlike any person-centred benchmark dossier. No real person, company, place, identifier, chapter structure or conclusion. Name fields hold placeholders (Subject <letter>, Company <number word>, Authority <letter>, Publication <letter>); identifier values match ID-<4 digits>-TEST; URLs use reserved example domains. The base is COMPREHENSIVE; bases.compact turns it into a conforming COMPACT dossier. Each variant breaks one rule and names the violations it must produce; patches marked \"stage\": \"writing\" are applied after the Checkpoint 2 snapshot. Keys starting with an underscore are annotations and are never read by the rules.",
+  "run": {
+    "product_type": "DOSSIER",
+    "depth_preset": "COMPREHENSIVE",
+    "ijos_version": "0.5.0",
+    "subject": "Company One",
+    "subject_type": "company and network",
+    "research_cutoff": "2026-03-20",
+    "output_targets": ["DOCX", "MARKDOWN"],
+    "editions": [
+      {"edition": "R", "role": "RESTRICTED"},
+      {"edition": "D", "role": "DISTRIBUTABLE"}
+    ]
+  },
+  "decisions": {
+    "D-001": {"status": "ACTIVE", "stage": "INVOCATION", "topic": "product type", "decision": "DOSSIER"},
+    "D-002": {"status": "ACTIVE", "stage": "CP1", "topic": "coverage contract", "decision": "Coverage contract approved as one record: domains DOM1 to DOM9, lens Q3, depth preset COMPREHENSIVE, planned research cut-off 2026-03-31, editions R and D, output targets DOCX and MARKDOWN, local processing only"},
+    "D-003": {"status": "ACTIVE", "stage": "CP1", "topic": "domain scope", "domain": "DOM9", "decision": "OUT OF SCOPE"},
+    "D-004": {"status": "ACTIVE", "stage": "CP1", "topic": "domain scope", "domain": "DOM7", "decision": "RULED OUT under handling default E"},
+    "D-005": {"status": "ACTIVE", "stage": "CP2", "topic": "coverage plan approval", "decision": "Checkpoint 2 approval of the Synthesis Ledger and the Dossier Blueprint"},
+    "D-006": {"status": "ACTIVE", "stage": "CP2", "topic": "domain scope", "domain": "DOM8", "decision": "POSTPONED to a later refresh"},
+    "D-007": {"status": "ACTIVE", "stage": "CP2", "topic": "restricted inclusion", "editions": ["R"], "data_class": "national identity identifier", "datum": "DI-1", "decision": "The identity anchor of Subject A may appear in the restricted edition"},
+    "D-008": {"status": "ACTIVE", "stage": "CP2", "topic": "domain treatment", "domain": "DOM1", "decision": "Corporate identity is carried lookup-grade in the profile"}
+  },
+  "frame": {
+    "current_version": "v2",
+    "elements": ["Q1", "Q2", "Q3", "H1", "DOM1", "DOM2", "DOM3", "DOM4", "DOM5", "DOM6", "DOM7", "DOM8", "DOM9"],
+    "lenses": {"Q3": ["DOM2"]},
+    "_questions": {
+      "Q1": "Who owns and directs Company One?",
+      "Q2": "Is any entity of the group designated?",
+      "Q3": "(lens) How is control of Company Two exercised?",
+      "H1": "The registry records naming Subject A refer to one person"
+    }
+  },
+  "contract": {
+    "decision": "D-002",
+    "domains": {
+      "DOM1": "APPLICABLE",
+      "DOM2": "APPLICABLE",
+      "DOM3": "APPLICABLE",
+      "DOM4": "APPLICABLE",
+      "DOM5": "APPLICABLE",
+      "DOM6": "NOT APPLICABLE",
+      "DOM7": "RULED OUT",
+      "DOM8": "APPLICABLE",
+      "DOM9": "OUT OF SCOPE"
+    },
+    "lenses": {"Q3": ["DOM2"]}
+  },
+  "cutoff": {
+    "planned": "2026-03-31",
+    "decision": "D-002",
+    "actual": "2026-03-20",
+    "printed": "2026-03-20",
+    "build_date": "2026-04-18",
+    "changes": []
+  },
+  "domain_coverage": {
+    "DOM1": {"label": "Corporate identity and registration", "applicability": "APPLICABLE", "resolution": "ADDRESSED", "reason": "", "decision": "D-008", "basis": [{"ref": "F-001", "date": "2026-03-10"}, {"ref": "profile-company", "date": "2026-03-10"}], "as_of": "", "planned_location": ["profile-company", "restricted-identity"], "draft_location": ["profile-company", "restricted-identity"], "writing_change": ""},
+    "DOM2": {"label": "Ownership and shareholders", "applicability": "APPLICABLE", "resolution": "ADDRESSED", "reason": "", "decision": "", "basis": [{"ref": "F-003", "date": "2026-02-01"}, {"ref": "F-005", "date": "2026-03-10"}], "as_of": "", "planned_location": ["ch-ownership"], "draft_location": ["ch-ownership"], "writing_change": ""},
+    "DOM3": {"label": "Management and officers", "applicability": "APPLICABLE", "resolution": "PARTIAL", "reason": "The appointment register of Authority Z could not be reached before the cut-off", "decision": "", "material": true, "basis": [{"ref": "F-002", "date": "2026-03-10"}, {"ref": "X-001", "date": "2026-03-11"}], "as_of": "", "planned_location": ["ch-management"], "draft_location": ["ch-management"], "writing_change": ""},
+    "DOM4": {"label": "Designations and sanctions", "kind": "designations", "applicability": "APPLICABLE", "resolution": "ADDRESSED", "reason": "", "decision": "", "basis": [{"ref": "F-004", "date": "2026-03-18"}], "as_of": "2026-03-18", "designation_screen": {"date": "2026-03-18", "lists": ["Authority Y consolidated list"]}, "planned_location": ["ch-network"], "draft_location": ["ch-network"], "writing_change": ""},
+    "DOM5": {"label": "Litigation", "applicability": "APPLICABLE", "resolution": "OPEN", "reason": "Two dockets of Authority Z conflict on whether a claim against Company One was withdrawn", "decision": "", "material": false, "basis": [{"ref": "WS-C", "date": "2026-03-16"}, {"ref": "NEG-1", "date": "2026-03-16"}], "as_of": "", "planned_location": ["scope-limits"], "draft_location": ["scope-limits"], "writing_change": ""},
+    "DOM6": {"label": "Date and place of birth", "applicability": "NOT APPLICABLE", "resolution": "", "reason": "A company subject has no date or place of birth", "decision": "", "basis": [], "as_of": "", "planned_location": [], "draft_location": [], "writing_change": ""},
+    "DOM7": {"label": "Contact records", "applicability": "RULED OUT", "resolution": "", "reason": "Handling default E: no edition is approved to carry contact data", "decision": "D-004", "basis": [], "as_of": "", "planned_location": [], "draft_location": [], "writing_change": ""},
+    "DOM8": {"label": "Procurement contracts", "applicability": "APPLICABLE", "resolution": "POSTPONED", "reason": "Deferred to a later refresh by owner decision", "decision": "D-006", "basis": [], "as_of": "", "planned_location": [], "draft_location": [], "writing_change": ""},
+    "DOM9": {"label": "Real estate holdings", "applicability": "OUT OF SCOPE", "resolution": "", "reason": "Excluded by the owner at Checkpoint 1", "decision": "D-003", "basis": [], "as_of": "", "planned_location": [], "draft_location": [], "writing_change": ""}
+  },
+  "negatives": {
+    "NEG-1": {"state": "searched, none found", "proposition": "No judgment naming Company One was found in the docket of Authority Z", "date": "2026-03-16", "sources": ["Authority Z civil docket", "Authority Z appeals docket"]},
+    "NEG-2": {"state": "not searched", "proposition": "Procurement awards to Company One", "date": "2026-03-20", "sources": []},
+    "NEG-3": {"state": "not testable", "proposition": "Whether the board of Company Two met in person", "date": "2026-03-20", "sources": []}
+  },
+  "ledger": {
+    "header": {"working_story_frame": "v2", "cp2_approval": "D-005", "product_type": "DOSSIER", "depth_preset": "COMPREHENSIVE", "research_cutoff": "2026-03-20"},
+    "rows": {
+      "F-001": {"matter": "Company One is registered with Authority X under registry identifier ID-0100-TEST", "status": "Finding", "claims": ["C-001"], "confidence": "High", "significance": "Contextual", "anchor": "", "disposition": "COVERED", "blueprint_section": ["profile-company"], "reason": "", "domains": ["DOM1"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "COVERED", "draft_location": ["profile-company"], "change": ""}},
+      "F-002": {"matter": "Subject A has been a director of Company One since 2019", "status": "Finding", "claims": ["C-002"], "confidence": "High", "significance": "Major Supporting", "anchor": "Q1", "disposition": "PROMINENT", "blueprint_section": ["key-findings", "ch-management"], "reason": "", "domains": ["DOM3"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["key-findings", "ch-management"], "change": ""}},
+      "F-003": {"matter": "Company One holds 60 percent of the shares of Company Two", "status": "Finding", "claims": ["C-003"], "confidence": "High", "significance": "Central", "anchor": "Q1", "disposition": "PROMINENT", "blueprint_section": ["bottom-line", "key-findings", "ch-ownership"], "reason": "", "domains": ["DOM2"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["bottom-line", "key-findings", "ch-ownership"], "change": ""}},
+      "F-004": {"matter": "Authority Y lists Company Two under its designation notice", "status": "Finding", "claims": ["C-004"], "confidence": "High", "significance": "Central", "anchor": "Q2", "disposition": "PROMINENT", "blueprint_section": ["key-findings", "ch-network"], "reason": "", "domains": ["DOM4"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["key-findings", "ch-network"], "change": ""}},
+      "F-005": {"matter": "Subject B, an adult sibling of Subject A, is a director of Company Two", "status": "Finding", "claims": ["C-005", "C-006"], "confidence": "High", "significance": "Major Supporting", "anchor": "Q3", "disposition": "COVERED", "blueprint_section": ["ch-ownership"], "reason": "", "domains": ["DOM2", "DOM3"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "COVERED", "draft_location": ["ch-ownership"], "change": ""}},
+      "F-006": {"matter": "A national identity record links the registry records that name Subject A", "status": "Finding", "claims": ["C-007"], "confidence": "High", "significance": "Major Supporting", "anchor": "H1", "disposition": "COVERED", "blueprint_section": ["restricted-identity"], "reason": "", "domains": ["DOM1"], "editions": "RESTRICTED ONLY", "editions_reason": "Its basis is the national identity identifier, approved for the restricted edition only (D-007)", "writing": {"final_disposition": "COVERED", "draft_location": ["restricted-identity"], "change": ""}},
+      "I-001": {"matter": "Company One controls Company Two through its majority holding and overlapping directorships", "status": "Inference", "proposition": "Company One controls Company Two through its majority holding and overlapping directorships", "supports": ["F-003", "F-005"], "confidence": "Moderate", "confidence_reason": "The holding and the directorships are documented; control of operations is inferred from them and survives Critical Opposition, but no board minute was examined", "significance": "Central", "anchor": "Q3", "disposition": "PROMINENT", "blueprint_section": ["bottom-line", "key-judgments", "ch-ownership", "ch-ownership-assessment", "final-assessment"], "reason": "", "domains": ["DOM2"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["bottom-line", "key-judgments", "ch-ownership", "ch-ownership-assessment", "final-assessment"], "change": ""}},
+      "I-002": {"matter": "The designation of Company Two is likely to restrict dealings between Company One and parties that apply the Authority Y list", "status": "Inference", "proposition": "The designation of Company Two is likely to restrict dealings between Company One and parties that apply the Authority Y list", "supports": ["F-003", "F-004"], "confidence": "Low", "confidence_reason": "The listing and the holding are documented; the effect on counterparties is inferred and no counterparty record was found", "significance": "Major Supporting", "anchor": "Q2", "disposition": "PROMINENT", "blueprint_section": ["key-judgments", "ch-network", "ch-network-assessment", "final-assessment"], "reason": "", "domains": ["DOM4"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["key-judgments", "ch-network", "ch-network-assessment", "final-assessment"], "change": ""}},
+      "U-001": {"matter": "Whether Subject A directs the day-to-day operations of Company Two", "status": "Unknown: inference", "confidence": "Unresolved", "significance": "Major Supporting", "anchor": "Q3", "disposition": "PROMINENT", "blueprint_section": ["wwdnk"], "reason": "", "domains": ["DOM3"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["wwdnk"], "change": ""}},
+      "X-001": {"matter": "Two registers give different appointment dates for Subject B at Company Two", "status": "Conflict: materially unresolved", "confidence": "Unresolved", "significance": "Major Supporting", "anchor": "Q3", "disposition": "COVERED", "blueprint_section": ["ch-management"], "reason": "", "domains": ["DOM3"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "COVERED", "draft_location": ["ch-management"], "change": ""}}
+    }
+  },
+  "cp2_presented": ["F-002", "F-003", "F-004", "F-005", "F-006", "I-001", "I-002", "U-001", "X-001"],
+  "cp3_surfaced": [],
+  "reconciliation": {"reconciled_at": "2026-04-17T12:00", "last_revision": "2026-04-17T10:00"},
+  "summary": {"presentation": "two blocks"},
+  "components": {
+    "title-block": {"component": "title_block", "layer": "front", "restricted": false},
+    "bottom-line": {"component": "bottom_line", "layer": "summary", "restricted": false, "matters": ["I-001", "F-003"]},
+    "key-findings": {"component": "key_findings", "layer": "summary", "restricted": false, "matters": ["F-002", "F-003", "F-004"]},
+    "key-judgments": {"component": "key_judgments", "layer": "summary", "restricted": false, "matters": ["I-001", "I-002"], "items": [{"id": "KJ-1", "row": "I-001"}, {"id": "KJ-2", "row": "I-002"}]},
+    "wwdnk": {"component": "what_we_do_not_know", "layer": "summary", "restricted": false, "matters": ["U-001"], "domains": ["DOM3"]},
+    "what-to-watch": {"component": "what_to_watch", "layer": "summary", "restricted": false, "items": [{"id": "W-1", "indicator": "The scheduled Authority Y review of the Company Two listing", "anchor": "I-002", "suggests": "A delisting would weaken I-002", "trigger": "Due within twelve months of the cut-off"}]},
+    "profile-company": {"component": "identity_profile", "layer": "body", "treatment": "lookup", "restricted": false, "domains": ["DOM1"], "matters": ["F-001"], "rows": [
+      {"field": "Legal name", "value": "Company One", "basis": "[1] A1 SYSTEM-VERIFIED; VERIFIED", "handling": "DISTRIBUTABLE"},
+      {"field": "Registry identifier", "value": "ID-0100-TEST", "basis": "[1] A1 SYSTEM-VERIFIED; VERIFIED", "handling": "DISTRIBUTABLE"},
+      {"field": "Registered office", "value": "As recorded by Authority X", "basis": "[1] A1 SYSTEM-VERIFIED; as of 2026-03-10", "handling": "DISTRIBUTABLE"}
+    ]},
+    "ch-ownership": {"component": "thematic", "layer": "body", "treatment": "chapter", "restricted": false, "domains": ["DOM2", "DOM3"], "matters": ["F-003", "F-005", "I-001"]},
+    "ch-ownership-assessment": {"component": "chapter_assessment", "layer": "body", "chapter": "ch-ownership", "restricted": false, "matters": ["I-001"]},
+    "ch-management": {"component": "thematic", "layer": "body", "treatment": "chapter", "restricted": false, "domains": ["DOM3"], "matters": ["F-002", "X-001"]},
+    "ch-network": {"component": "network_analysis", "layer": "body", "treatment": "chapter", "restricted": false, "domains": ["DOM4"], "matters": ["F-004", "I-002"]},
+    "ch-network-assessment": {"component": "chapter_assessment", "layer": "body", "chapter": "ch-network", "restricted": false, "matters": ["I-002"]},
+    "restricted-identity": {"component": "restricted_component", "layer": "body", "treatment": "lookup", "restricted": true, "handling": "TLP:AMBER+STRICT", "domains": ["DOM1"], "matters": ["F-006"]},
+    "final-assessment": {"component": "final_assessment", "layer": "back", "restricted": false, "matters": ["I-001", "I-002"]},
+    "scope-limits": {"component": "scope_and_limits", "layer": "back", "restricted": false, "entries": {"DOM5": "OPEN", "DOM7": "RULED OUT", "DOM8": "POSTPONED", "DOM9": "OUT OF SCOPE"}},
+    "methods-note": {"component": "methods_note", "layer": "back", "restricted": false},
+    "handling-inventory": {"component": "handling_inventory", "layer": "back", "restricted": true, "lists": ["restricted-identity"]},
+    "references": {"component": "references", "layer": "back", "restricted": false}
+  },
+  "preset_parameters": {
+    "COMPACT": {"finding_threshold": "Skill 02 section 14", "confidence_labels": ["High", "Moderate", "Low", "Unresolved"], "citation_standard": "Skill 03 section 21", "provenance_axes": "Skill 01 Stage 3b", "source_lineage": "Skill 02 section 10", "significance_model": "Skill 02 section 16", "restricted_data": "AGENTS.md, Restricted data", "treatment": "lookup-grade; chapter-grade for a lens domain", "chapter_assessments": "optional", "final_assessment": "optional"},
+    "COMPREHENSIVE": {"finding_threshold": "Skill 02 section 14", "confidence_labels": ["High", "Moderate", "Low", "Unresolved"], "citation_standard": "Skill 03 section 21", "provenance_axes": "Skill 01 Stage 3b", "source_lineage": "Skill 02 section 10", "significance_model": "Skill 02 section 16", "restricted_data": "AGENTS.md, Restricted data", "treatment": "chapter-grade where a domain carries a high-significance matter or a lens", "chapter_assessments": "required where a chapter carries an I- row", "final_assessment": "required"}
+  },
+  "sources": {
+    "SRC-001": {"label": "Authority X company register extract for Company One", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "underlying_authority": "Authority X", "information_date": "2026-03-10", "accessed": "2026-03-12", "admitted": true, "locator": "https://registry.example.org/company-one"},
+    "SRC-002": {"label": "Authority X shareholder register for Company Two", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "underlying_authority": "Authority X", "information_date": "2026-02-01", "accessed": "2026-03-12", "admitted": true, "locator": "https://registry.example.org/company-two/shareholders"},
+    "SRC-003": {"label": "Authority Y designation notice listing Company Two", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "underlying_authority": "Authority Y", "instrument": "Authority Y designation notice", "information_date": "2025-06-01", "accessed": "2026-03-18", "admitted": true, "locator": "https://sanctions.example.net/notice/company-two"},
+    "SRC-004": {"label": "Aggregator mirror of the Authority Y notice", "origin_class": "D", "verification_state": "PUBLIC CLAIM", "underlying_authority": "Authority Y", "instrument": "Authority Y designation notice", "information_date": "2025-06-01", "accessed": "2026-03-18", "admitted": true, "locator": "https://aggregator.example.com/listing/company-two"},
+    "SRC-005": {"label": "Authority Z register entry naming a Subject A", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "underlying_authority": "Authority Z", "information_date": "2025-12-01", "accessed": "2026-03-11", "admitted": true, "locator": "https://records.example.org/z/entry"},
+    "SRC-006": {"label": "Publication A report on Company One", "origin_class": "C", "verification_state": "PUBLIC CLAIM", "underlying_authority": "Publication A", "information_date": "2026-01-15", "accessed": "2026-04-02", "admitted": true, "locator": "https://news.example.com/company-one"},
+    "SRC-007": {"label": "Civil identity record of Subject A", "origin_class": "A1", "verification_state": "INVESTIGATOR-VERIFIED", "underlying_authority": "Authority X", "information_date": "2024-09-01", "accessed": "2026-03-05", "admitted": true, "locator": "workspace record"},
+    "SRC-008": {"label": "Photograph of the shared nameplate at the registered office", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "underlying_authority": "Publication B", "information_date": "2023-01-10", "accessed": "2026-03-09", "admitted": true, "locator": "https://photos.example.net/nameplate"},
+    "SRC-009": {"label": "Publication B report dated after the cut-off", "origin_class": "C", "verification_state": "PUBLIC CLAIM", "underlying_authority": "Publication B", "information_date": "2026-03-28", "accessed": "2026-03-29", "admitted": false, "set_aside": true, "locator": "https://news.example.org/late-report"},
+    "SRC-010": {"label": "Authority X registry renumbering entry for Company Two", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "underlying_authority": "Authority X", "information_date": "2023-01-10", "accessed": "2026-03-12", "admitted": true, "locator": "https://registry.example.org/renumbering/company-two"}
+  },
+  "person_records": {
+    "PR-1": {"name": "Subject A", "identifiers": {"registry person number": "ID-0011-TEST"}, "source": "SRC-001"},
+    "PR-2": {"name": "Subject A", "identifiers": {"registry person number": "ID-0012-TEST"}, "source": "SRC-005"},
+    "PR-3": {"name": "Subject A", "identifiers": {"registry person number": "ID-0011-TEST"}, "source": "SRC-002"},
+    "PR-4": {"name": "Company Two", "identifiers": {"registry identifier": "ID-0201-TEST"}, "source": "SRC-002"},
+    "PR-5": {"name": "Company Two", "identifiers": {"registry identifier": "ID-0202-TEST"}, "source": "SRC-003"}
+  },
+  "identity_resolutions": {
+    "IR-1": {"records": ["PR-1", "PR-3"], "state": "VERIFIED", "identifier_type": "registry person number", "anchoring_record": "SRC-001", "linking_record": ""},
+    "IR-2": {"records": ["PR-1", "PR-2"], "state": "SAME-NAME / UNRESOLVED", "identifier_type": "registry person number", "anchoring_record": "", "linking_record": ""},
+    "IR-3": {"records": ["PR-4", "PR-5"], "state": "VERIFIED", "identifier_type": "registry identifier", "anchoring_record": "SRC-010", "linking_record": "SRC-010"}
+  },
+  "aliases": {
+    "AL-1": {"person": "Subject A", "alias": "Subject Z", "documented_by": "SRC-005"}
+  },
+  "relationships": {
+    "R-1": {"source_party": "Company One", "target_party": "Company Two", "type": "legal or beneficial ownership", "direction": "Company One holds shares in Company Two", "from_date": "2018-04-01", "to_date": "", "as_of": "2026-02-01", "basis": ["SRC-002"], "evidence_kind": "shareholder register", "stated_current": true, "current_record_date": "2026-02-01"},
+    "R-2": {"source_party": "Subject B", "target_party": "Company Two", "type": "management or office", "direction": "Subject B is a director of Company Two", "from_date": "2020-07-01", "to_date": "", "as_of": "2026-03-10", "basis": ["SRC-001"], "evidence_kind": "appointment record", "stated_current": true, "current_record_date": "2026-03-10"},
+    "R-3": {"source_party": "Subject A", "target_party": "Subject B", "type": "family", "direction": "Subject A and Subject B are siblings", "from_date": "", "to_date": "", "as_of": "2024-09-01", "basis": ["SRC-007"], "evidence_kind": "civil register", "stated_current": false, "current_record_date": ""},
+    "R-4": {"source_party": "Company One", "target_party": "Company Three", "type": "co-location", "direction": "Company One and Company Three shared a registered office", "from_date": "2019-01-01", "to_date": "2022-12-31", "as_of": "2023-01-10", "basis": ["SRC-008"], "evidence_kind": "shared address", "stated_current": false, "current_record_date": ""},
+    "R-5": {"source_party": "Subject A", "target_party": "Company One", "type": "management or office", "direction": "Subject A is a director of Company One", "from_date": "2019-02-01", "to_date": "", "as_of": "2026-03-10", "basis": ["SRC-001"], "evidence_kind": "appointment record", "stated_current": true, "current_record_date": "2026-03-10"},
+    "R-6": {"source_party": "Subject A", "target_party": "Company Two", "type": "analytical inference", "direction": "Subject A's link to Company Two runs through Company One (I-001)", "from_date": "2019-02-01", "to_date": "", "as_of": "2026-03-10", "basis": ["SRC-001", "SRC-002"], "evidence_kind": "inference", "via": ["Company One"], "hops": ["R-5", "R-1"], "stated_current": false, "current_record_date": ""}
+  },
+  "graph": {
+    "edges": {
+      "E-1": {"relationship": "R-1"},
+      "E-2": {"relationship": "R-2"},
+      "E-3": {"relationship": "R-4"},
+      "E-4": {"relationship": "R-5"}
+    }
+  },
+  "designations": {
+    "DSG-1": {"party": "Company Two", "authority": "Authority Y", "instrument": "Authority Y designation notice", "instrument_date": "2025-06-01", "status": "listed", "status_as_of": "2026-03-18", "listed_identifier": "ID-0200-TEST", "sources": ["SRC-003", "SRC-004"], "lineage_count": 1}
+  },
+  "figures": {
+    "FIG-1": {"kind": "photograph", "register": "VE-1", "role": "evidence", "component": "ch-ownership"},
+    "FIG-2": {"kind": "screenshot", "role": "evidence", "locator": "https://registry.example.org/company-one", "captured": "2026-03-12", "component": "profile-company"},
+    "FIG-3": {"kind": "relationship graph", "role": "orientation", "built_from": ["R-1", "R-2", "R-4", "R-5"], "component": "ch-network"}
+  },
+  "visual_evidence_register": {
+    "VE-1": {"description": "Photograph of the shared nameplate of Company One and Company Three at one registered office", "source_and_creator": "Publication B", "date_place": "2023-01-10; place verified against the Authority X register", "origin_class": "A1", "verification_state": "SYSTEM-VERIFIED", "role": "evidence", "supports": ["C-008"], "rights": "Licensed for reuse with credit", "credit": "Publication B", "transformation": "Cropped; nothing masked", "handling": "DISTRIBUTABLE", "status": "used", "hash": "0000000000000000000000000000000000000000000000000000000000000005"}
+  },
+  "leak_audit_list": [
+    {"token": "ID-0001-TEST", "data_class": "national identity identifier", "datum": "DI-1"},
+    {"token": "ID-0002-TEST", "data_class": "private telephone number", "datum": "DI-7"}
+  ],
+  "data_items": {
+    "DI-1": {"person": "Subject A", "holder": "natural", "kind": "national identity identifier", "identifier": "ID-0001-TEST", "handling": "restricted", "editions": ["R"]},
+    "DI-2": {"person": "Subject B", "holder": "natural", "kind": "name", "handling": "distributable", "editions": ["R", "D"], "family": "adult sibling of Subject A", "relevance": "Director of Company Two (F-005, R-2)", "proportionality": "Name and directorship only; no household detail", "basis": ["F-005"], "purpose": "network role"},
+    "DI-3": {"person": "Subject C", "holder": "natural", "kind": "name", "birth_date": "2012-05-01", "handling": "excluded", "editions": [], "family": "child of Subject B"},
+    "DI-4": {"person": "Subject C", "holder": "natural", "kind": "birth registration", "birth_date": "2012-05-01", "reference_form": "record type and date", "handling": "distributable", "editions": ["R"], "_note": "Anchors the identity of Subject B; cited only as a birth registration of 2012"},
+    "DI-5": {"entity": "Company One", "holder": "legal", "kind": "registry identifier", "identifier": "ID-0100-TEST", "handling": "distributable", "editions": ["R", "D"]},
+    "DI-6": {"entity": "Company One", "holder": "legal", "kind": "registered office address", "handling": "distributable", "editions": ["R", "D"]},
+    "DI-7": {"person": "Subject A", "holder": "natural", "kind": "private telephone number", "identifier": "ID-0002-TEST", "handling": "restricted", "editions": []},
+    "DI-8": {"person": "Subject A", "holder": "natural", "kind": "private email address", "breach_derived": true, "handling": "excluded", "editions": []}
+  },
+  "editions": {
+    "R": {
+      "role": "RESTRICTED",
+      "file_name": "company-one-EN-R-v1.docx",
+      "metadata": {"title": "Company One: dossier", "subject": "Company One", "keywords": "ownership; designations; management"},
+      "blocks": {
+        "title-label": {"component": "title-block", "variant_element": true, "text": "Company One: dossier. RESTRICTED edition. TLP:AMBER+STRICT."},
+        "bottom-line-1": {"component": "bottom-line", "text": "Company One controls Company Two through its majority holding and overlapping directorships (our assessment, Moderate confidence) [2][3]."},
+        "profile-company-1": {"component": "profile-company", "text": "Registry identifier: ID-0100-TEST [1]. Registered office: as recorded by Authority X [1]."},
+        "ch-ownership-1": {"component": "ch-ownership", "text": "Company One holds 60 percent of the shares of Company Two [2]. Subject B, an adult sibling of Subject A, is a director of Company Two [3]."},
+        "caption-1": {"component": "ch-ownership", "text": "Figure 1. The nameplate shared by Company One and Company Three, 2023. Source: Publication B [5]."},
+        "restricted-identity-1": {"component": "restricted-identity", "text": "Handling: RESTRICTED. A national identity record (ID-0001-TEST) links the registry records that name Subject A [7]."},
+        "scope-withheld": {"component": "scope-limits", "variant_element": true, "text": "Restricted components in this edition: one identity profile."},
+        "ref-7": {"component": "references", "variant_element": true, "text": "[7] Civil identity record, Authority X."},
+        "handling-inventory-1": {"component": "handling-inventory", "text": "Restricted locations: the identity profile of Subject A."}
+      },
+      "withheld": []
+    },
+    "D": {
+      "role": "DISTRIBUTABLE",
+      "file_name": "company-one-EN-D-v1.docx",
+      "metadata": {"title": "Company One: dossier", "subject": "Company One", "keywords": "ownership; designations; management"},
+      "blocks": {
+        "title-label": {"component": "title-block", "variant_element": true, "text": "Company One: dossier. DISTRIBUTABLE edition. TLP:GREEN."},
+        "bottom-line-1": {"component": "bottom-line", "text": "Company One controls Company Two through its majority holding and overlapping directorships (our assessment, Moderate confidence) [2][3]."},
+        "profile-company-1": {"component": "profile-company", "text": "Registry identifier: ID-0100-TEST [1]. Registered office: as recorded by Authority X [1]."},
+        "ch-ownership-1": {"component": "ch-ownership", "text": "Company One holds 60 percent of the shares of Company Two [2]. Subject B, an adult sibling of Subject A, is a director of Company Two [3]."},
+        "caption-1": {"component": "ch-ownership", "text": "Figure 1. The nameplate shared by Company One and Company Three, 2023. Source: Publication B [5]."},
+        "scope-withheld": {"component": "scope-limits", "variant_element": true, "text": "One identity profile is withheld from this edition."},
+        "ref-7": {"component": "references", "variant_element": true, "text": "[7] Withheld."}
+      },
+      "withheld": ["F-006"]
+    }
+  },
+  "shared_records": {
+    "recovery_packages": ["Workstream WS-C: ENGINE-1 failed twice; the preserved prompt is at Research-Runs/ENGINE-1-WS-C-prompt.md; restricted values withheld."],
+    "logs": ["2026-03-14 WS-C capture failed; automatic retry succeeded."],
+    "file_names": ["ENGINE-1-WS-C-dockets-v2.md"],
+    "prompts": ["List the court dockets of Authority Z that name Company One (registry identifier ID-0100-TEST) from 2015 onward."]
+  },
+  "qa_record": {
+    "applied": ["content parity", "coverage", "structure", "packaging", "links", "integrity", "citation baseline text", "citation no superscript", "visual render", "branding", "citation no Word footnotes", "handling"]
+  },
+  "bases": {
+    "compact": [
+      {"op": "set", "path": ["run", "depth_preset"], "value": "COMPACT"},
+      {"op": "set", "path": ["ledger", "header", "depth_preset"], "value": "COMPACT"},
+      {"op": "delete", "path": ["components", "key-judgments"]},
+      {"op": "delete", "path": ["components", "final-assessment"]},
+      {"op": "delete", "path": ["components", "ch-ownership-assessment"]},
+      {"op": "delete", "path": ["components", "ch-network-assessment"]},
+      {"op": "set", "path": ["components", "ch-management", "treatment"], "value": "lookup"},
+      {"op": "set", "path": ["components", "ch-network", "treatment"], "value": "lookup"},
+      {"op": "remove", "path": ["components", "ch-network", "matters"], "value": "I-002"},
+      {"op": "delete", "path": ["ledger", "rows", "I-002"]}
+    ],
+    "article": [{"op": "set", "path": ["run", "product_type"], "value": "ARTICLE"}]
+  },
+  "variants": [
+    {"test": "T-35", "base": "compact", "name": "COMPACT title block dropped", "patch": [{"op": "delete", "path": ["components", "title-block"]}], "expect": ["MISSING_COMPONENT title_block"]},
+    {"test": "T-35", "base": "compact", "name": "COMPACT bottom line dropped", "patch": [{"op": "delete", "path": ["components", "bottom-line"]}], "expect": ["MISSING_COMPONENT bottom_line"]},
+    {"test": "T-35", "base": "compact", "name": "COMPACT Key Findings dropped", "patch": [{"op": "delete", "path": ["components", "key-findings"]}], "expect": ["MISSING_COMPONENT key_findings"]},
+    {"test": "T-35", "base": "compact", "name": "What We Do Not Know dropped while it has content", "patch": [{"op": "delete", "path": ["components", "wwdnk"]}], "expect": ["MISSING_COMPONENT what_we_do_not_know"]},
+    {"test": "T-35", "base": "compact", "name": "Scope and limits statement dropped", "patch": [{"op": "delete", "path": ["components", "scope-limits"]}], "expect": ["MISSING_COMPONENT scope_and_limits"]},
+    {"test": "T-35", "base": "compact", "name": "every thematic section dropped", "patch": [{"op": "delete", "path": ["components", "ch-ownership"]}, {"op": "delete", "path": ["components", "ch-management"]}], "expect": ["MISSING_COMPONENT thematic"]},
+    {"test": "T-35", "base": "compact", "name": "methods note dropped", "patch": [{"op": "delete", "path": ["components", "methods-note"]}], "expect": ["MISSING_COMPONENT methods_note"]},
+    {"test": "T-35", "base": "compact", "name": "references dropped", "patch": [{"op": "delete", "path": ["components", "references"]}], "expect": ["MISSING_COMPONENT references"]},
+    {"test": "T-35", "base": "compact", "name": "no material unknowns: What We Do Not Know is not an empty heading", "patch": [{"op": "row", "id": "U-001", "set": {"disposition": "COVERED"}}, {"op": "set", "path": ["domain_coverage", "DOM3", "material"], "value": false}, {"op": "delete", "path": ["components", "wwdnk"]}], "expect": []},
+    {"test": "T-35", "base": "compact", "name": "unplanned chapter-grade component", "patch": [{"op": "set", "path": ["components", "ch-network", "treatment"], "value": "chapter"}], "expect": ["UNPLANNED_CHAPTER_GRADE ch-network"]},
+    {"test": "T-35", "base": "compact", "name": "chapter-grade component approved as a deviation", "patch": [{"op": "set", "path": ["components", "ch-network", "treatment"], "value": "chapter"}, {"op": "set", "path": ["decisions", "D-020"], "value": {"status": "ACTIVE", "stage": "CP2", "topic": "component deviation", "component": "ch-network"}}], "expect": []},
+    {"test": "T-35", "base": "compact", "name": "bottom line states no central assessment", "patch": [{"op": "remove", "path": ["components", "bottom-line", "matters"], "value": "I-001"}], "expect": ["NO_CENTRAL_ASSESSMENT bottom-line"]},
+    {"test": "T-35", "base": "compact", "name": "assessment waived by the owner at Checkpoint 2", "patch": [{"op": "remove", "path": ["components", "bottom-line", "matters"], "value": "I-001"}, {"op": "set", "path": ["decisions", "D-021"], "value": {"status": "ACTIVE", "stage": "CP2", "topic": "assessment waiver"}}], "expect": []},
+    {"test": "T-35", "base": "compact", "name": "more than the central assessment stated without Key Judgments", "patch": [{"op": "set", "path": ["ledger", "rows", "I-003"], "value": {"matter": "Company Three is likely dormant", "status": "Inference", "proposition": "Company Three is likely dormant", "supports": ["F-001"], "confidence": "Low", "confidence_reason": "Inferred from the absence of recent filings", "significance": "Contextual", "anchor": "", "disposition": "COVERED", "blueprint_section": ["ch-network"], "reason": "", "domains": ["DOM2"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "COVERED", "draft_location": ["ch-network"], "change": ""}}}], "expect": ["MISSING_COMPONENT key_judgments"]},
+    {"test": "T-35", "base": "compact", "name": "central assessment split into two I- rows, both carried by the bottom line", "patch": [{"op": "row", "id": "I-001", "set": {"matter": "Company One controls Company Two through its majority holding", "proposition": "Company One controls Company Two through its majority holding", "supports": ["F-003"]}}, {"op": "set", "path": ["ledger", "rows", "I-003"], "value": {"matter": "Company One controls Company Two through overlapping directorships", "status": "Inference", "proposition": "Company One controls Company Two through overlapping directorships", "supports": ["F-005"], "confidence": "Moderate", "confidence_reason": "The directorships are documented; control through them is inferred and no board minute was examined", "significance": "Central", "anchor": "Q3", "disposition": "PROMINENT", "blueprint_section": ["bottom-line", "ch-ownership"], "reason": "", "domains": ["DOM2"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["bottom-line", "ch-ownership"], "change": ""}}}, {"op": "append", "path": ["components", "bottom-line", "matters"], "value": "I-003"}], "expect": []},
+    {"test": "T-35", "base": "compact", "name": "profile row without a Basis", "patch": [{"op": "set", "path": ["components", "profile-company", "rows", 1, "basis"], "value": ""}], "expect": ["PROFILE_NO_BASIS profile-company/Registry identifier"]},
+    {"test": "T-35", "base": "compact", "name": "What to Watch omitted", "patch": [{"op": "delete", "path": ["components", "what-to-watch"]}], "expect": []},
+
+    {"test": "T-36", "name": "final assessment dropped", "patch": [{"op": "delete", "path": ["components", "final-assessment"]}], "expect": ["MISSING_COMPONENT final_assessment"]},
+    {"test": "T-36", "name": "Key Judgments dropped", "patch": [{"op": "delete", "path": ["components", "key-judgments"]}], "expect": ["MISSING_COMPONENT key_judgments"]},
+    {"test": "T-36", "name": "chapter carrying an I- row without its chapter assessment", "patch": [{"op": "delete", "path": ["components", "ch-network-assessment"]}], "expect": ["NO_CHAPTER_ASSESSMENT ch-network"]},
+    {"test": "T-36", "name": "addressed lens domain without a planned location", "patch": [{"op": "set", "path": ["domain_coverage", "DOM2", "planned_location"], "value": []}], "expect": ["NO_DOMAIN_LOCATION DOM2", "NO_CHAPTER_GRADE DOM2"]},
+    {"test": "T-36", "name": "domain location that resolves to no component", "patch": [{"op": "set", "path": ["domain_coverage", "DOM4", "planned_location"], "value": ["annex-9"]}], "expect": ["NO_DOMAIN_LOCATION DOM4", "NO_CHAPTER_GRADE DOM4"]},
+    {"test": "T-36", "name": "domain with high-significance matters carried lookup-grade only", "patch": [{"op": "set", "path": ["components", "ch-management", "treatment"], "value": "lookup"}], "expect": ["NO_CHAPTER_GRADE DOM3"]},
+    {"test": "T-36", "name": "lookup-grade treatment decision withdrawn", "patch": [{"op": "set", "path": ["decisions", "D-008", "status"], "value": "WITHDRAWN"}], "expect": ["NO_CHAPTER_GRADE DOM1"]},
+    {"test": "T-36", "name": "chapter assessment adds a new matter", "patch": [{"op": "append", "path": ["components", "ch-ownership-assessment", "matters"], "value": "U-001"}], "expect": ["ASSESSMENT_NEW_MATTER ch-ownership-assessment"]},
+    {"test": "T-36", "name": "final assessment adds a new matter", "patch": [{"op": "append", "path": ["components", "final-assessment", "matters"], "value": "F-099"}], "expect": ["ASSESSMENT_NEW_MATTER final-assessment"]},
+    {"test": "T-36", "name": "What to Watch omitted", "patch": [{"op": "delete", "path": ["components", "what-to-watch"]}], "expect": []},
+
+    {"test": "T-37", "name": "lens names an out-of-scope domain", "patch": [{"op": "set", "path": ["frame", "lenses", "Q3"], "value": ["DOM2", "DOM9"]}], "expect": ["LENS_DOMAIN_NOT_APPLICABLE Q3/DOM9"]},
+    {"test": "T-37", "name": "baseline domain loses its resolution", "patch": [{"op": "set", "path": ["domain_coverage", "DOM3", "resolution"], "value": ""}], "expect": ["BASELINE_LOST DOM3"]},
+    {"test": "T-37", "name": "baseline domain removed", "patch": [{"op": "delete", "path": ["domain_coverage", "DOM8"]}], "expect": ["BASELINE_LOST DOM8"]},
+    {"test": "T-37", "name": "baseline domain made out of scope without a decision", "patch": [{"op": "set", "path": ["domain_coverage", "DOM5", "applicability"], "value": "OUT OF SCOPE"}, {"op": "set", "path": ["domain_coverage", "DOM5", "resolution"], "value": ""}], "expect": ["BASELINE_NARROWED DOM5"]},
+    {"test": "T-37", "name": "baseline domain made out of scope by owner decision", "patch": [{"op": "set", "path": ["domain_coverage", "DOM5", "applicability"], "value": "OUT OF SCOPE"}, {"op": "set", "path": ["domain_coverage", "DOM5", "resolution"], "value": ""}, {"op": "set", "path": ["domain_coverage", "DOM5", "decision"], "value": "D-022"}, {"op": "set", "path": ["decisions", "D-022"], "value": {"status": "ACTIVE", "stage": "CP2", "topic": "domain scope", "domain": "DOM5", "decision": "OUT OF SCOPE"}}], "expect": []},
+    {"test": "T-37", "name": "a second lens deepens another domain", "patch": [{"op": "set", "path": ["frame", "lenses", "Q4"], "value": ["DOM3"]}, {"op": "append", "path": ["frame", "elements"], "value": "Q4"}], "expect": []},
+
+    {"test": "T-38", "name": "NOT APPLICABLE without a reason", "patch": [{"op": "set", "path": ["domain_coverage", "DOM6", "reason"], "value": ""}], "expect": ["NA_NO_REASON DOM6"]},
+    {"test": "T-38", "name": "NOT APPLICABLE domain that was researched", "patch": [{"op": "set", "path": ["domain_coverage", "DOM6", "basis"], "value": [{"ref": "WS-A", "date": "2026-03-12"}]}], "expect": ["NA_RESOLVED DOM6"]},
+    {"test": "T-38", "name": "NOT APPLICABLE domain given a resolution and a location", "patch": [{"op": "set", "path": ["domain_coverage", "DOM6", "resolution"], "value": "ADDRESSED"}, {"op": "set", "path": ["domain_coverage", "DOM6", "planned_location"], "value": ["profile-company"]}], "expect": ["NA_RESOLVED DOM6"]},
+
+    {"test": "T-39", "name": "domain in the CP1 contract missing later", "patch": [{"op": "delete", "path": ["domain_coverage", "DOM5"]}], "expect": ["DOMAIN_MISSING DOM5"]},
+    {"test": "T-39", "name": "domain removed by a superseding owner decision", "patch": [{"op": "delete", "path": ["domain_coverage", "DOM5"]}, {"op": "set", "path": ["decisions", "D-023"], "value": {"status": "ACTIVE", "stage": "CP2", "topic": "domain removal", "domain": "DOM5"}}], "expect": []},
+    {"test": "T-39", "name": "applicable domain without a resolution from CP2 on", "patch": [{"op": "set", "path": ["domain_coverage", "DOM3", "resolution"], "value": ""}], "expect": ["NO_RESOLUTION DOM3"]},
+    {"test": "T-39", "name": "addressed domain without a draft location", "patch": [{"op": "set", "path": ["domain_coverage", "DOM2", "draft_location"], "value": []}], "expect": ["NO_DRAFT_LOCATION DOM2", "UNRECORDED_DOMAIN_CHANGE DOM2"]},
+    {"test": "T-39", "name": "domain moved by Writing without a recorded change", "patch": [{"op": "set", "path": ["domain_coverage", "DOM4", "draft_location"], "value": ["ch-management"]}], "expect": ["UNRECORDED_DOMAIN_CHANGE DOM4"]},
+    {"test": "T-39", "name": "recorded domain change not surfaced at Checkpoint 3", "patch": [{"op": "set", "path": ["domain_coverage", "DOM4", "draft_location"], "value": ["ch-management"]}, {"op": "set", "path": ["domain_coverage", "DOM4", "writing_change"], "value": "Designations moved beside the management chapter for lookup"}], "expect": ["CP3_UNSURFACED DOM4"]},
+    {"test": "T-39", "name": "recorded domain change surfaced at Checkpoint 3", "patch": [{"op": "set", "path": ["domain_coverage", "DOM4", "draft_location"], "value": ["ch-management"]}, {"op": "set", "path": ["domain_coverage", "DOM4", "writing_change"], "value": "Designations moved beside the management chapter for lookup"}, {"op": "append", "path": ["cp3_surfaced"], "value": "DOM4"}], "expect": []},
+    {"test": "T-39", "name": "addressed domain with an undated basis", "patch": [{"op": "set", "path": ["domain_coverage", "DOM1", "basis"], "value": [{"ref": "F-001", "date": ""}]}], "expect": ["NO_DATED_BASIS DOM1"]},
+    {"test": "T-39", "name": "addressed domain with no basis", "patch": [{"op": "set", "path": ["domain_coverage", "DOM2", "basis"], "value": []}], "expect": ["NO_DATED_BASIS DOM2"]},
+    {"test": "T-39", "name": "POSTPONED without an owner decision", "patch": [{"op": "set", "path": ["domain_coverage", "DOM8", "decision"], "value": ""}], "expect": ["NO_DECISION DOM8"]},
+    {"test": "T-39", "name": "OPEN without a reason", "patch": [{"op": "set", "path": ["domain_coverage", "DOM5", "reason"], "value": ""}], "expect": ["NO_REASON DOM5"]},
+    {"test": "T-39", "name": "applicability changed after CP1 without a decision", "patch": [{"op": "set", "path": ["domain_coverage", "DOM6", "applicability"], "value": "APPLICABLE"}, {"op": "set", "path": ["domain_coverage", "DOM6", "resolution"], "value": "ADDRESSED"}, {"op": "set", "path": ["domain_coverage", "DOM6", "basis"], "value": [{"ref": "WS-A", "date": "2026-03-12"}]}, {"op": "set", "path": ["domain_coverage", "DOM6", "planned_location"], "value": ["profile-company"]}, {"op": "set", "path": ["domain_coverage", "DOM6", "draft_location"], "value": ["profile-company"]}], "expect": ["APPLICABILITY_CHANGED DOM6"]},
+    {"test": "T-39", "name": "negative without a date", "patch": [{"op": "set", "path": ["negatives", "NEG-1", "date"], "value": ""}], "expect": ["NEGATIVE_UNDATED NEG-1"]},
+    {"test": "T-39", "name": "negative without its named sources", "patch": [{"op": "set", "path": ["negatives", "NEG-1", "sources"], "value": []}], "expect": ["NEGATIVE_UNSOURCED NEG-1"]},
+    {"test": "T-39", "name": "not searched recorded as nothing found", "patch": [{"op": "set", "path": ["negatives", "NEG-2", "state"], "value": "nothing found"}], "expect": ["NEGATIVE_STATE NEG-2"]},
+
+    {"test": "T-40", "name": "coverage domain used as a Significance anchor", "patch": [{"op": "row", "id": "F-002", "set": {"anchor": "DOM3"}}], "expect": ["DOMAIN_ANCHOR F-002"]},
+    {"test": "T-40", "name": "Disposition token used as a domain Resolution", "patch": [{"op": "set", "path": ["domain_coverage", "DOM4", "resolution"], "value": "COVERED"}], "expect": ["VOCAB_CROSS DOM4"]},
+    {"test": "T-40", "name": "DEFERRED used as a domain Resolution", "patch": [{"op": "set", "path": ["domain_coverage", "DOM8", "resolution"], "value": "DEFERRED"}], "expect": ["VOCAB_CROSS DOM8"]},
+    {"test": "T-40", "name": "Resolution token used as a Disposition", "patch": [{"op": "row", "id": "F-001", "set": {"disposition": "ADDRESSED"}}, {"op": "writing", "id": "F-001", "set": {"final_disposition": "ADDRESSED"}}], "expect": ["VOCAB_CROSS F-001"]},
+    {"test": "T-40", "name": "a matter's Significance changes; no domain verdict moves", "patch": [{"op": "row", "id": "F-004", "set": {"significance": "Contextual"}}], "expect": []},
+    {"test": "T-40", "name": "a domain's Resolution changes; no significance verdict moves", "patch": [{"op": "set", "path": ["domain_coverage", "DOM3", "resolution"], "value": "ADDRESSED"}], "expect": []},
+
+    {"test": "T-41", "name": "Key Judgment resolving to no I- row", "patch": [{"op": "set", "path": ["components", "key-judgments", "items", 1, "row"], "value": "I-009"}], "expect": ["KJ_UNRESOLVED KJ-2"]},
+    {"test": "T-41", "name": "Key Judgment resolving to a Finding", "patch": [{"op": "set", "path": ["components", "key-judgments", "items", 1, "row"], "value": "F-004"}], "expect": ["KJ_UNRESOLVED KJ-2"]},
+    {"test": "T-41", "name": "I- row typed as a Finding", "patch": [{"op": "row", "id": "I-001", "set": {"status": "Finding"}}], "expect": ["I_TYPED_AS_FINDING I-001"]},
+    {"test": "T-41", "name": "I- row presented among the Key Findings", "patch": [{"op": "append", "path": ["components", "key-findings", "matters"], "value": "I-002"}], "expect": ["I_PRESENTED_AS_FINDING I-002"]},
+    {"test": "T-41", "name": "judgment without a Confidence", "patch": [{"op": "row", "id": "I-002", "set": {"confidence": ""}}], "expect": ["NO_CONFIDENCE I-002"]},
+    {"test": "T-41", "name": "judgment given a range of labels", "patch": [{"op": "row", "id": "I-002", "set": {"confidence": "Low to Moderate"}}], "expect": ["CONFIDENCE_VOCAB I-002"]},
+    {"test": "T-41", "name": "I- row at Unresolved", "patch": [{"op": "row", "id": "I-002", "set": {"confidence": "Unresolved"}}], "expect": ["I_UNRESOLVED I-002"]},
+    {"test": "T-41", "name": "judgment without a reason", "patch": [{"op": "row", "id": "I-002", "set": {"confidence_reason": ""}}], "expect": ["NO_REASON I-002"]},
+    {"test": "T-41", "name": "judgment without supporting identifiers", "patch": [{"op": "row", "id": "I-002", "set": {"supports": []}}], "expect": ["NO_SUPPORT I-002"]},
+    {"test": "T-41", "name": "Writing edits an I- row", "patch": [{"op": "row", "id": "I-001", "stage": "writing", "set": {"confidence": "High"}}], "expect": ["I_EDITED_BY_WRITING I-001"]},
+    {"test": "T-41", "name": "numbered Key Judgments with their documented basis", "patch": [{"op": "set", "path": ["summary", "presentation"], "value": "numbered judgments"}, {"op": "set", "path": ["components", "key-judgments", "items", 0, "basis_shown"], "value": ["F-003", "F-005"]}, {"op": "set", "path": ["components", "key-judgments", "items", 1, "basis_shown"], "value": ["F-003", "F-004"]}], "expect": []},
+    {"test": "T-41", "name": "numbered Key Judgments without their documented basis", "patch": [{"op": "set", "path": ["summary", "presentation"], "value": "numbered judgments"}], "expect": ["KJ_NO_BASIS KJ-1", "KJ_NO_BASIS KJ-2"]},
+
+    {"test": "T-42", "name": "prominent Unknown moved out of What We Do Not Know", "patch": [{"op": "writing", "id": "U-001", "stage": "writing", "set": {"draft_location": ["ch-management"], "change": "Moved into the management chapter"}}], "expect": ["UNKNOWN_NOT_IN_WWDNK U-001"]},
+    {"test": "T-42", "name": "What We Do Not Know dropped", "patch": [{"op": "delete", "path": ["components", "wwdnk"]}], "expect": ["UNKNOWN_NOT_IN_WWDNK U-001", "OPEN_DOMAIN_HIDDEN DOM3"]},
+    {"test": "T-42", "name": "PARTIAL domain dropped from What We Do Not Know", "patch": [{"op": "remove", "path": ["components", "wwdnk", "domains"], "value": "DOM3"}], "expect": ["OPEN_DOMAIN_HIDDEN DOM3"]},
+    {"test": "T-42", "name": "OPEN domain dropped from the Scope and limits statement", "patch": [{"op": "delete", "path": ["components", "scope-limits", "entries", "DOM5"]}], "expect": ["OPEN_DOMAIN_HIDDEN DOM5"]},
+    {"test": "T-42", "name": "POSTPONED domain missing from the Scope and limits statement", "patch": [{"op": "delete", "path": ["components", "scope-limits", "entries", "DOM8"]}], "expect": ["NOT_IN_SCOPE_LIMITS DOM8"]},
+    {"test": "T-42", "name": "not researched stated as nothing found", "patch": [{"op": "set", "path": ["components", "scope-limits", "entries", "DOM8"], "value": "searched, none found"}], "expect": ["SCOPE_STATE_MISMATCH DOM8"]},
+    {"test": "T-42", "name": "out of scope stated as open", "patch": [{"op": "set", "path": ["components", "scope-limits", "entries", "DOM9"], "value": "OPEN"}], "expect": ["SCOPE_STATE_MISMATCH DOM9"]},
+    {"test": "T-42", "name": "What to Watch item without an anchor", "patch": [{"op": "set", "path": ["components", "what-to-watch", "items", 0, "anchor"], "value": ""}], "expect": ["WATCH_NO_ANCHOR W-1"]},
+    {"test": "T-42", "name": "What to Watch item anchored to a Finding", "patch": [{"op": "set", "path": ["components", "what-to-watch", "items", 0, "anchor"], "value": "F-003"}], "expect": ["WATCH_RESOLVED_ANCHOR W-1"]},
+    {"test": "T-42", "name": "What to Watch item anchored to an addressed domain", "patch": [{"op": "set", "path": ["components", "what-to-watch", "items", 0, "anchor"], "value": "DOM2"}], "expect": ["WATCH_RESOLVED_ANCHOR W-1"]},
+    {"test": "T-42", "name": "What to Watch omitted", "patch": [{"op": "delete", "path": ["components", "what-to-watch"]}], "expect": []},
+
+    {"test": "T-43", "name": "restricted token in distributable body text", "patch": [{"op": "set", "path": ["editions", "R", "blocks", "ch-ownership-1", "text"], "value": "Company One holds 60 percent of the shares of Company Two [2]. Identity anchor ID-0001-TEST [7]."}, {"op": "set", "path": ["editions", "D", "blocks", "ch-ownership-1", "text"], "value": "Company One holds 60 percent of the shares of Company Two [2]. Identity anchor ID-0001-TEST [7]."}], "expect": ["LEAK D:block:ch-ownership-1"]},
+    {"test": "T-43", "name": "restricted token released for the distributable edition by owner decision", "patch": [{"op": "set", "path": ["editions", "R", "blocks", "ch-ownership-1", "text"], "value": "Company One holds 60 percent of the shares of Company Two [2]. Identity anchor ID-0001-TEST [7]."}, {"op": "set", "path": ["editions", "D", "blocks", "ch-ownership-1", "text"], "value": "Company One holds 60 percent of the shares of Company Two [2]. Identity anchor ID-0001-TEST [7]."}, {"op": "set", "path": ["decisions", "D-024"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "restricted inclusion", "editions": ["D"], "data_class": "national identity identifier", "datum": "DI-1"}}], "expect": []},
+    {"test": "T-43", "name": "restricted token in distributable document metadata", "patch": [{"op": "set", "path": ["editions", "D", "metadata", "keywords"], "value": "ownership; ID-0001-TEST"}], "expect": ["LEAK D:metadata:keywords"]},
+    {"test": "T-43", "name": "restricted token in the distributable file name", "patch": [{"op": "set", "path": ["editions", "D", "file_name"], "value": "company-one-ID-0001-TEST-EN-D-v1.docx"}], "expect": ["LEAK D:file_name"]},
+    {"test": "T-43", "name": "restricted token in a caption", "patch": [{"op": "set", "path": ["editions", "R", "blocks", "caption-1", "text"], "value": "Figure 1. Identity card ID-0001-TEST [7]."}, {"op": "set", "path": ["editions", "D", "blocks", "caption-1", "text"], "value": "Figure 1. Identity card ID-0001-TEST [7]."}], "expect": ["LEAK D:block:caption-1"]},
+    {"test": "T-43", "name": "distributable text reworded outside the edition-variant elements", "patch": [{"op": "set", "path": ["editions", "D", "blocks", "ch-ownership-1", "text"], "value": "Company One holds a majority of Company Two [2]."}], "expect": ["EDITION_DIFF D:ch-ownership-1"]},
+    {"test": "T-43", "name": "non-restricted block missing from the distributable edition", "patch": [{"op": "delete", "path": ["editions", "D", "blocks", "profile-company-1"]}], "expect": ["EDITION_DIFF D:profile-company-1"]},
+    {"test": "T-43", "name": "block added only to the distributable edition", "patch": [{"op": "set", "path": ["editions", "D", "blocks", "extra-1"], "value": {"component": "ch-ownership", "text": "A sentence written only for this edition."}}], "expect": ["EDITION_DIFF D:extra-1"]},
+    {"test": "T-43", "name": "restricted component that cannot be removed without rewording", "patch": [{"op": "set", "path": ["editions", "R", "blocks", "ch-ownership-1", "refs"], "value": ["restricted-identity"]}], "expect": ["NOT_SEPARABLE restricted-identity"]},
+    {"test": "T-43", "name": "RESTRICTED ONLY matter carried in a distributable component", "patch": [{"op": "writing", "id": "F-006", "stage": "writing", "set": {"draft_location": ["restricted-identity", "ch-ownership"], "change": "Also summarised in the ownership chapter"}}], "expect": ["RESTRICTED_ONLY_PRESENT F-006"]},
+    {"test": "T-43", "name": "RESTRICTED ONLY matter absent without a withheld line", "patch": [{"op": "remove", "path": ["editions", "D", "withheld"], "value": "F-006"}], "expect": ["RESTRICTED_ONLY_UNACCOUNTED D:F-006"]},
+    {"test": "T-43", "name": "restricted inclusion decision superseded", "patch": [{"op": "set", "path": ["decisions", "D-007", "status"], "value": "SUPERSEDED"}], "expect": ["NO_DECISION R:ID-0001-TEST"]},
+    {"test": "T-43", "name": "decision names another data class", "patch": [{"op": "set", "path": ["decisions", "D-007", "data_class"], "value": "passport number"}], "expect": ["NO_DECISION R:ID-0001-TEST"]},
+    {"test": "T-43", "name": "restricted token with no decision in the restricted edition", "patch": [{"op": "set", "path": ["editions", "R", "blocks", "restricted-identity-1", "text"], "value": "Handling: RESTRICTED. Telephone ID-0002-TEST [7]."}], "expect": ["NO_DECISION R:ID-0002-TEST"]},
+
+    {"test": "T-44", "name": "post-cut-off material admitted without a decision", "patch": [{"op": "set", "path": ["sources", "SRC-009", "admitted"], "value": true}], "expect": ["POST_CUTOFF_ADMITTED SRC-009"]},
+    {"test": "T-44", "name": "post-cut-off material admitted by a superseding decision", "patch": [{"op": "set", "path": ["sources", "SRC-009", "admitted"], "value": true}, {"op": "set", "path": ["decisions", "D-025"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "post-cut-off admission", "admits": ["SRC-009"]}}], "expect": []},
+    {"test": "T-44", "name": "information date after the cut-off", "patch": [{"op": "set", "path": ["sources", "SRC-006", "information_date"], "value": "2026-04-02"}], "expect": ["POST_CUTOFF_ADMITTED SRC-006"]},
+    {"test": "T-44", "name": "actual cut-off later than planned without a decision", "patch": [{"op": "set", "path": ["cutoff", "actual"], "value": "2026-04-05"}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-04-05"}], "expect": ["ACTUAL_AFTER_PLANNED"]},
+    {"test": "T-44", "name": "actual cut-off later than planned by superseding decision", "patch": [{"op": "set", "path": ["cutoff", "actual"], "value": "2026-04-05"}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-04-05"}, {"op": "set", "path": ["decisions", "D-026"], "value": {"status": "ACTIVE", "stage": "CP2", "topic": "research cut-off", "cutoff": "2026-04-05", "supersedes": "D-002"}}], "expect": []},
+    {"test": "T-44", "name": "actual cut-off earlier than planned", "patch": [{"op": "set", "path": ["cutoff", "actual"], "value": "2026-03-15"}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-03-15"}], "expect": []},
+    {"test": "T-44", "name": "planned cut-off printed instead of the cut-off in force", "patch": [{"op": "set", "path": ["cutoff", "printed"], "value": "2026-03-31"}], "expect": ["PRINTED_CUTOFF_MISMATCH"]},
+    {"test": "T-44", "name": "build date printed as the cut-off", "patch": [{"op": "set", "path": ["cutoff", "printed"], "value": "2026-04-18"}], "expect": ["PRINTED_CUTOFF_MISMATCH", "BUILD_DATE_AS_CUTOFF"]},
+    {"test": "T-44", "name": "cut-off moved after CP2 without a superseding decision", "patch": [{"op": "set", "path": ["cutoff", "changes"], "value": [{"to": "2026-03-25", "stage": "WRITING", "decision": "", "frame_before": "v2", "frame_after": "v3"}]}, {"op": "set", "path": ["frame", "current_version"], "value": "v3"}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-03-25"}], "expect": ["CUTOFF_CHANGE_WITHOUT_DECISION 1"]},
+    {"test": "T-44", "name": "cut-off moved by a superseding decision that re-versions the frame", "patch": [{"op": "set", "path": ["cutoff", "changes"], "value": [{"to": "2026-03-25", "stage": "CP3", "decision": "D-027", "frame_before": "v2", "frame_after": "v3"}]}, {"op": "set", "path": ["frame", "current_version"], "value": "v3"}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-03-25"}, {"op": "set", "path": ["decisions", "D-027"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "research cut-off", "cutoff": "2026-03-25", "supersedes": "D-002"}}], "expect": []},
+    {"test": "T-44", "name": "cut-off change that does not re-version the frame", "patch": [{"op": "set", "path": ["cutoff", "changes"], "value": [{"to": "2026-03-25", "stage": "CP3", "decision": "D-027", "frame_before": "v2", "frame_after": "v2"}]}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-03-25"}, {"op": "set", "path": ["decisions", "D-027"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "research cut-off", "cutoff": "2026-03-25", "supersedes": "D-002"}}], "expect": ["CUTOFF_CHANGE_NOT_REVERSIONED 1"]},
+    {"test": "T-44", "name": "cut-off change recorded but the frame still at its old version", "patch": [{"op": "set", "path": ["cutoff", "changes"], "value": [{"to": "2026-03-25", "stage": "CP3", "decision": "D-027", "frame_before": "v2", "frame_after": "v3"}]}, {"op": "set", "path": ["cutoff", "printed"], "value": "2026-03-25"}, {"op": "set", "path": ["decisions", "D-027"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "research cut-off", "cutoff": "2026-03-25", "supersedes": "D-002"}}], "expect": ["CUTOFF_CHANGE_NOT_REVERSIONED 1"]},
+
+    {"test": "T-45", "name": "dossier with no images", "patch": [{"op": "delete", "path": ["figures"]}, {"op": "delete", "path": ["visual_evidence_register"]}], "expect": []},
+    {"test": "T-45", "name": "external image without a role", "patch": [{"op": "set", "path": ["visual_evidence_register", "VE-1", "role"], "value": ""}], "expect": ["VE_NO_ROLE VE-1"]},
+    {"test": "T-45", "name": "external image without attribution", "patch": [{"op": "set", "path": ["visual_evidence_register", "VE-1", "source_and_creator"], "value": ""}], "expect": ["VE_NO_ATTRIBUTION VE-1"]},
+    {"test": "T-45", "name": "external image without a verification state", "patch": [{"op": "set", "path": ["visual_evidence_register", "VE-1", "verification_state"], "value": ""}], "expect": ["VE_NO_VERIFICATION VE-1"]},
+    {"test": "T-45", "name": "external image without a rights record", "patch": [{"op": "set", "path": ["visual_evidence_register", "VE-1", "rights"], "value": ""}], "expect": ["VE_NO_RIGHTS VE-1"]},
+    {"test": "T-45", "name": "external image with no register row", "patch": [{"op": "set", "path": ["figures", "FIG-1", "register"], "value": ""}], "expect": ["VE_MISSING FIG-1"]},
+    {"test": "T-45", "name": "evidence image that supports nothing", "patch": [{"op": "set", "path": ["visual_evidence_register", "VE-1", "supports"], "value": []}], "expect": ["VE_NO_SUPPORT VE-1"]},
+    {"test": "T-45", "name": "AI-generated image used as evidence", "patch": [{"op": "set", "path": ["figures", "FIG-1", "generated"], "value": true}, {"op": "set", "path": ["figures", "FIG-1", "label"], "value": "Generated image"}], "expect": ["GENERATED_AS_EVIDENCE FIG-1"]},
+    {"test": "T-45", "name": "labelled generated illustration", "patch": [{"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "generated image", "generated": true, "role": "illustration", "label": "Generated illustration; not evidence"}}], "expect": []},
+    {"test": "T-45", "name": "unlabelled generated illustration", "patch": [{"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "generated image", "generated": true, "role": "illustration"}}], "expect": ["GENERATED_UNLABELLED FIG-4"]},
+    {"test": "T-45", "name": "screenshot without its locator", "patch": [{"op": "set", "path": ["figures", "FIG-2", "locator"], "value": ""}], "expect": ["SCREENSHOT_NO_LOCATOR FIG-2"]},
+    {"test": "T-45", "name": "screenshot without its captured date", "patch": [{"op": "set", "path": ["figures", "FIG-2", "captured"], "value": ""}], "expect": ["SCREENSHOT_NO_CAPTURED_DATE FIG-2"]},
+    {"test": "T-45", "name": "screenshot used as illustration", "patch": [{"op": "set", "path": ["figures", "FIG-2", "role"], "value": "illustration"}], "expect": ["SCREENSHOT_ROLE FIG-2"]},
+    {"test": "T-45", "name": "image of a record already in the evidence base opens no register", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "evidence", "depicts_record": "SRC-001", "component": "profile-company"}}], "expect": []},
+    {"test": "T-45", "name": "image of a record outside the evidence base", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "evidence", "depicts_record": "SRC-099", "component": "profile-company"}}], "expect": ["VE_MISSING FIG-4"]},
+    {"test": "T-45", "name": "a screenshot alone opens no register", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "delete", "path": ["figures", "FIG-3"]}], "expect": []},
+    {"test": "T-45", "name": "a table and a chart built from Ledger rows open no register", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "delete", "path": ["figures", "FIG-2"]}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "table", "role": "orientation", "built_from": ["F-001", "F-005"], "component": "ch-ownership"}}, {"op": "set", "path": ["figures", "FIG-5"], "value": {"kind": "chart", "role": "orientation", "built_from": ["F-002", "F-003"], "component": "ch-management"}}], "expect": []},
+    {"test": "T-45", "name": "single illustrative image with its rights in the internal provenance layer", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["sources", "SRC-020"], "value": {"label": "Photograph of the Authority X building", "underlying_authority": "Publication B", "locator": "https://photos.example.net/authority-x", "rights": "Licensed for reuse with credit", "credit": "Publication B"}}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "illustration", "provenance": "SRC-020", "component": "title-block"}}], "expect": []},
+    {"test": "T-45", "name": "external image with neither a VE- row nor a provenance-layer rights record", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "illustration", "component": "title-block"}}], "expect": ["VE_MISSING FIG-4"]},
+    {"test": "T-45", "name": "illustrative image whose provenance-layer entry records no rights", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["sources", "SRC-020"], "value": {"label": "Photograph of the Authority X building", "underlying_authority": "Publication B", "locator": "https://photos.example.net/authority-x", "rights": "", "credit": "Publication B"}}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "illustration", "provenance": "SRC-020", "component": "title-block"}}], "expect": ["VE_MISSING FIG-4"]},
+    {"test": "T-45", "name": "evidence image kept only in the internal provenance layer", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["sources", "SRC-020"], "value": {"label": "Photograph of the Authority X building", "underlying_authority": "Publication B", "locator": "https://photos.example.net/authority-x", "rights": "Licensed for reuse with credit", "credit": "Publication B"}}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "evidence", "provenance": "SRC-020", "component": "ch-ownership"}}], "expect": ["VE_MISSING FIG-4"]},
+    {"test": "T-45", "name": "two illustrative images kept only in the internal provenance layer", "patch": [{"op": "delete", "path": ["figures", "FIG-1"]}, {"op": "delete", "path": ["visual_evidence_register"]}, {"op": "set", "path": ["sources", "SRC-020"], "value": {"label": "Photograph of the Authority X building", "underlying_authority": "Publication B", "locator": "https://photos.example.net/authority-x", "rights": "Licensed for reuse with credit", "credit": "Publication B"}}, {"op": "set", "path": ["figures", "FIG-4"], "value": {"kind": "photograph", "role": "illustration", "provenance": "SRC-020", "component": "title-block"}}, {"op": "set", "path": ["figures", "FIG-5"], "value": {"kind": "photograph", "role": "illustration", "provenance": "SRC-020", "component": "ch-network"}}], "expect": ["VE_MISSING FIG-4", "VE_MISSING FIG-5"]},
+
+    {"test": "T-46", "name": "name outside the placeholder pattern", "patch": [{"op": "set", "path": ["relationships", "R-1", "source_party"], "value": "Subject Alpha"}], "expect": ["PLACEHOLDER_NAME relationships.R-1.source_party"]},
+    {"test": "T-46", "name": "registry identifier outside the placeholder pattern", "patch": [{"op": "set", "path": ["data_items", "DI-5", "identifier"], "value": "REG-883412"}], "expect": ["PLACEHOLDER_IDENTIFIER data_items.DI-5.identifier"]},
+    {"test": "T-46", "name": "identifier map value outside the placeholder pattern", "patch": [{"op": "set", "path": ["person_records", "PR-1", "identifiers", "registry person number"], "value": "4417-22"}], "expect": ["PLACEHOLDER_IDENTIFIER person_records.PR-1.identifiers.registry person number"]},
+    {"test": "T-46", "name": "identifier in prose outside the placeholder pattern", "patch": [{"op": "row", "id": "F-001", "set": {"matter": "Company One is registered under ID-12345"}}], "expect": ["PLACEHOLDER_IDENTIFIER ledger.rows.F-001.matter"]},
+    {"test": "T-46", "name": "URL outside the reserved example domains", "patch": [{"op": "set", "path": ["sources", "SRC-001", "locator"], "value": "https://registry.test/company-one"}], "expect": ["PLACEHOLDER_URL sources.SRC-001.locator"]},
+
+    {"test": "T-48", "name": "COMPACT lowers the Finding threshold", "patch": [{"op": "set", "path": ["preset_parameters", "COMPACT", "finding_threshold"], "value": "one secondary source"}], "expect": ["PRESET_EVIDENCE_DIFF finding_threshold"]},
+    {"test": "T-48", "name": "COMPACT states Confidence as a range", "patch": [{"op": "append", "path": ["preset_parameters", "COMPACT", "confidence_labels"], "value": "Low to Moderate"}], "expect": ["PRESET_EVIDENCE_DIFF confidence_labels", "CONFIDENCE_LABELS COMPACT"]},
+    {"test": "T-48", "name": "COMPACT uses another citation standard", "patch": [{"op": "set", "path": ["preset_parameters", "COMPACT", "citation_standard"], "value": "inline links only"}], "expect": ["PRESET_EVIDENCE_DIFF citation_standard"]},
+    {"test": "T-48", "name": "COMPREHENSIVE records provenance differently", "patch": [{"op": "set", "path": ["preset_parameters", "COMPREHENSIVE", "provenance_axes"], "value": "single combined field"}], "expect": ["PRESET_EVIDENCE_DIFF provenance_axes"]},
+    {"test": "T-48", "name": "a component parameter differs between presets", "patch": [{"op": "set", "path": ["preset_parameters", "COMPACT", "final_assessment"], "value": "omitted"}], "expect": []},
+
+    {"test": "T-49", "name": "same-name records with different identifiers merged", "patch": [{"op": "set", "path": ["identity_resolutions", "IR-2", "state"], "value": "VERIFIED"}], "expect": ["MERGE_CONFLICTING_IDS IR-2"]},
+    {"test": "T-49", "name": "same-name merge without an identifier anchor", "patch": [{"op": "set", "path": ["person_records", "PR-6"], "value": {"name": "Subject A", "identifiers": {}, "source": "SRC-006"}}, {"op": "set", "path": ["identity_resolutions", "IR-4"], "value": {"records": ["PR-1", "PR-6"], "state": "ATTRIBUTED", "identifier_type": "", "anchoring_record": "", "linking_record": ""}}], "expect": ["MERGE_NO_ANCHOR IR-4"]},
+    {"test": "T-49", "name": "renumbered identifiers merged without the linking record", "patch": [{"op": "set", "path": ["identity_resolutions", "IR-3", "linking_record"], "value": ""}], "expect": ["MERGE_CONFLICTING_IDS IR-3"]},
+    {"test": "T-49", "name": "alias with no documenting record", "patch": [{"op": "set", "path": ["aliases", "AL-1", "documented_by"], "value": ""}], "expect": ["ALIAS_UNDOCUMENTED AL-1"]},
+    {"test": "T-49", "name": "resolution state outside the vocabulary", "patch": [{"op": "set", "path": ["identity_resolutions", "IR-1", "state"], "value": "CONFIRMED"}], "expect": ["STATE_VOCAB IR-1"]},
+
+    {"test": "T-50", "name": "relationship without a type", "patch": [{"op": "set", "path": ["relationships", "R-2", "type"], "value": ""}], "expect": ["REL_INCOMPLETE R-2:type"]},
+    {"test": "T-50", "name": "relationship without a direction", "patch": [{"op": "set", "path": ["relationships", "R-2", "direction"], "value": ""}], "expect": ["REL_INCOMPLETE R-2:direction"]},
+    {"test": "T-50", "name": "relationship without a basis", "patch": [{"op": "set", "path": ["relationships", "R-2", "basis"], "value": []}], "expect": ["REL_INCOMPLETE R-2:basis"]},
+    {"test": "T-50", "name": "relationship without dates", "patch": [{"op": "set", "path": ["relationships", "R-2", "from_date"], "value": ""}, {"op": "set", "path": ["relationships", "R-2", "as_of"], "value": ""}], "expect": ["REL_INCOMPLETE R-2:dates"]},
+    {"test": "T-50", "name": "relationship type outside the vocabulary", "patch": [{"op": "set", "path": ["relationships", "R-2", "type"], "value": "associate"}], "expect": ["REL_TYPE_VOCAB R-2"]},
+    {"test": "T-50", "name": "shared address typed as ownership", "patch": [{"op": "set", "path": ["relationships", "R-4", "type"], "value": "legal or beneficial ownership"}], "expect": ["REL_UPGRADED R-4"]},
+    {"test": "T-50", "name": "co-listing typed as kinship", "patch": [{"op": "set", "path": ["relationships", "R-3", "evidence_kind"], "value": "co-listing"}], "expect": ["REL_UPGRADED R-3"]},
+    {"test": "T-50", "name": "past relationship stated as current", "patch": [{"op": "set", "path": ["relationships", "R-4", "stated_current"], "value": true}], "expect": ["REL_PAST_AS_CURRENT R-4"]},
+    {"test": "T-50", "name": "current relationship without a dated record", "patch": [{"op": "set", "path": ["relationships", "R-1", "current_record_date"], "value": ""}], "expect": ["REL_PAST_AS_CURRENT R-1"]},
+    {"test": "T-50", "name": "indirect relationship not stated hop by hop", "patch": [{"op": "set", "path": ["relationships", "R-6", "hops"], "value": []}], "expect": ["REL_HOP_UNSTATED R-6"]},
+    {"test": "T-50", "name": "graph edge with no backing relationship row", "patch": [{"op": "set", "path": ["graph", "edges", "E-3", "relationship"], "value": "R-9"}], "expect": ["EDGE_UNBACKED E-3"]},
+
+    {"test": "T-51", "name": "designation without its instrument", "patch": [{"op": "set", "path": ["designations", "DSG-1", "instrument"], "value": ""}], "expect": ["DESIGNATION_INCOMPLETE DSG-1:instrument"]},
+    {"test": "T-51", "name": "designation without its date", "patch": [{"op": "set", "path": ["designations", "DSG-1", "instrument_date"], "value": ""}], "expect": ["DESIGNATION_INCOMPLETE DSG-1:instrument_date"]},
+    {"test": "T-51", "name": "designation without a status", "patch": [{"op": "set", "path": ["designations", "DSG-1", "status"], "value": ""}], "expect": ["DESIGNATION_INCOMPLETE DSG-1:status"]},
+    {"test": "T-51", "name": "designation status undated", "patch": [{"op": "set", "path": ["designations", "DSG-1", "status_as_of"], "value": ""}], "expect": ["DESIGNATION_INCOMPLETE DSG-1:status_as_of"]},
+    {"test": "T-51", "name": "designation without its listed identifier", "patch": [{"op": "set", "path": ["designations", "DSG-1", "listed_identifier"], "value": ""}], "expect": ["DESIGNATION_INCOMPLETE DSG-1:listed_identifier"]},
+    {"test": "T-51", "name": "mirror listing counted as a second lineage", "patch": [{"op": "set", "path": ["designations", "DSG-1", "lineage_count"], "value": 2}], "expect": ["MIRROR_COUNTED DSG-1"]},
+    {"test": "T-51", "name": "designations domain addressed without a screen date", "patch": [{"op": "set", "path": ["domain_coverage", "DOM4", "designation_screen", "date"], "value": ""}], "expect": ["SCREEN_UNDATED DOM4"]},
+
+    {"test": "T-52", "name": "restricted token in a preserved prompt", "patch": [{"op": "append", "path": ["shared_records", "prompts"], "value": "Search filings for the holder of identifier ID-0001-TEST."}], "expect": ["SHARED_LEAK prompts:1"]},
+    {"test": "T-52", "name": "restricted token in a recovery package", "patch": [{"op": "set", "path": ["shared_records", "recovery_packages", 0], "value": "Workstream WS-C failed; rerun the prompt for ID-0001-TEST."}], "expect": ["SHARED_LEAK recovery_packages:0"]},
+    {"test": "T-52", "name": "restricted token in a log", "patch": [{"op": "append", "path": ["shared_records", "logs"], "value": "2026-03-15 matched ID-0002-TEST against the docket"}], "expect": ["SHARED_LEAK logs:1"]},
+    {"test": "T-52", "name": "restricted token in a file name", "patch": [{"op": "append", "path": ["shared_records", "file_names"], "value": "identity-ID-0001-TEST.md"}], "expect": ["SHARED_LEAK file_names:1"]},
+
+    {"test": "T-53", "name": "summary-layer component marked restricted", "patch": [{"op": "set", "path": ["components", "bottom-line", "restricted"], "value": true}], "expect": ["SUMMARY_RESTRICTED bottom-line"]},
+    {"test": "T-53", "name": "matter only in a restricted component not marked RESTRICTED ONLY", "patch": [{"op": "row", "id": "F-006", "set": {"editions": "ALL"}}], "expect": ["RESTRICTED_ONLY_UNMARKED F-006"]},
+    {"test": "T-53", "name": "RESTRICTED ONLY marking without a reason", "patch": [{"op": "row", "id": "F-006", "set": {"editions_reason": ""}}], "expect": ["RESTRICTED_ONLY_UNMARKED F-006"]},
+
+    {"test": "T-57", "name": "I- row typed as a Claim", "patch": [{"op": "row", "id": "I-002", "set": {"status": "Claim: unresolved"}}], "expect": ["I_STATUS I-002"]},
+    {"test": "T-57", "name": "I- row typed as a Finding", "patch": [{"op": "row", "id": "I-002", "set": {"status": "Finding"}}], "expect": ["I_STATUS I-002"]},
+    {"test": "T-57", "name": "I- row presented as a Key Finding", "patch": [{"op": "append", "path": ["components", "key-findings", "matters"], "value": "I-001"}], "expect": ["I_PRESENTED_AS_FINDING I-001"]},
+    {"test": "T-57", "name": "I- row without a defined proposition", "patch": [{"op": "row", "id": "I-001", "set": {"proposition": ""}}], "expect": ["I_NO_PROPOSITION I-001"]},
+    {"test": "T-57", "name": "I- row without supporting identifiers", "patch": [{"op": "row", "id": "I-001", "set": {"supports": []}}], "expect": ["I_NO_SUPPORT I-001"]},
+    {"test": "T-57", "name": "I- row resting on an unknown identifier", "patch": [{"op": "row", "id": "I-001", "set": {"supports": ["F-003", "F-099"]}}], "expect": ["I_SUPPORT_UNRESOLVED I-001"]},
+    {"test": "T-57", "name": "prominent inference re-typed as an F- row", "patch": [{"op": "delete", "path": ["ledger", "rows", "I-002"]}, {"op": "set", "path": ["ledger", "rows", "F-010"], "value": {"matter": "The designation of Company Two is likely to restrict dealings between Company One and parties that apply the Authority Y list", "status": "Finding", "claims": [], "supports": ["F-003", "F-004"], "confidence": "Low", "significance": "Major Supporting", "anchor": "Q2", "disposition": "PROMINENT", "blueprint_section": ["key-findings", "ch-network"], "reason": "", "domains": ["DOM4"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "PROMINENT", "draft_location": ["key-findings", "ch-network"], "change": ""}}}], "expect": ["F_BELOW_THRESHOLD F-010"]},
+    {"test": "T-57", "name": "Finding resting on an inference", "patch": [{"op": "row", "id": "F-003", "set": {"claims": ["C-003", "I-001"]}}], "expect": ["F_BELOW_THRESHOLD F-003"]},
+    {"test": "T-57", "name": "adding an I- row changes no Finding verdict", "patch": [{"op": "set", "path": ["ledger", "rows", "I-003"], "value": {"matter": "Company Three is likely dormant", "status": "Inference", "proposition": "Company Three is likely dormant", "supports": ["F-001"], "confidence": "Low", "confidence_reason": "Inferred from the absence of recent filings", "significance": "Contextual", "anchor": "", "disposition": "COVERED", "blueprint_section": ["ch-network"], "reason": "", "domains": ["DOM2"], "editions": "ALL", "editions_reason": "", "writing": {"final_disposition": "COVERED", "draft_location": ["ch-network"], "change": ""}}}], "expect": []},
+    {"test": "T-57", "name": "removing every I- row changes no Finding verdict", "patch": [{"op": "delete", "path": ["ledger", "rows", "I-001"]}, {"op": "delete", "path": ["ledger", "rows", "I-002"]}], "expect": []},
+    {"test": "T-57", "base": "article", "name": "article I- row without a Confidence", "patch": [{"op": "row", "id": "I-002", "set": {"confidence": ""}}], "expect": ["I_CONFIDENCE I-002"]},
+    {"test": "T-57", "base": "article", "name": "article I- row given a range of labels", "patch": [{"op": "row", "id": "I-002", "set": {"confidence": "Low to Moderate"}}], "expect": ["I_CONFIDENCE I-002"]},
+    {"test": "T-57", "base": "article", "name": "article I- row at Unresolved", "patch": [{"op": "row", "id": "I-002", "set": {"confidence": "Unresolved"}}], "expect": ["I_CONFIDENCE I-002"]},
+
+    {"test": "T-58", "name": "adult family member in the distributable edition without documented relevance", "patch": [{"op": "set", "path": ["data_items", "DI-2", "relevance"], "value": ""}], "expect": ["FAMILY_NO_RELEVANCE DI-2"]},
+    {"test": "T-58", "name": "adult family member without a proportionality record", "patch": [{"op": "set", "path": ["data_items", "DI-2", "proportionality"], "value": ""}], "expect": ["FAMILY_NO_PROPORTIONALITY DI-2"]},
+    {"test": "T-58", "name": "adult family member without an evidentiary basis", "patch": [{"op": "set", "path": ["data_items", "DI-2", "basis"], "value": []}], "expect": ["FAMILY_NO_BASIS DI-2"]},
+    {"test": "T-58", "name": "family entry that only completes a family tree", "patch": [{"op": "set", "path": ["data_items", "DI-2", "purpose"], "value": "family tree"}], "expect": ["FAMILY_TREE_ONLY DI-2"]},
+    {"test": "T-58", "name": "kinship-only adult entry in the distributable edition", "patch": [{"op": "set", "path": ["data_items", "DI-9"], "value": {"person": "Subject E", "holder": "natural", "kind": "name", "handling": "distributable", "editions": ["R", "D"], "family": "adult cousin of Subject A", "relevance": "", "proportionality": "Name only", "basis": ["SRC-007"], "purpose": "kinship"}}], "expect": ["FAMILY_NO_RELEVANCE DI-9"]},
+    {"test": "T-58", "name": "adult family name restricted merely for kinship", "patch": [{"op": "set", "path": ["data_items", "DI-2", "handling"], "value": "restricted"}], "expect": ["KINSHIP_RESTRICTED DI-2"]},
+    {"test": "T-58", "name": "leak-audit list flags a family name for kinship", "patch": [{"op": "append", "path": ["leak_audit_list"], "value": {"token": "Subject B", "data_class": "family member name", "datum": "DI-2"}}], "expect": ["KINSHIP_RESTRICTED DI-2"]},
+    {"test": "T-58", "name": "adult family member only in the restricted edition", "patch": [{"op": "set", "path": ["data_items", "DI-2", "editions"], "value": ["R"]}, {"op": "set", "path": ["data_items", "DI-2", "relevance"], "value": ""}], "expect": []},
+    {"test": "T-58", "name": "family-tree entry only in the restricted edition", "patch": [{"op": "set", "path": ["data_items", "DI-2", "editions"], "value": ["R"]}, {"op": "set", "path": ["data_items", "DI-2", "purpose"], "value": "family tree"}], "expect": ["FAMILY_TREE_ONLY DI-2"]},
+    {"test": "T-58", "name": "adult family name restricted for an independent reason", "patch": [{"op": "set", "path": ["data_items", "DI-2", "handling"], "value": "restricted"}, {"op": "set", "path": ["data_items", "DI-2", "other_restriction"], "value": "Subject B is protected by an order of Authority Z"}, {"op": "set", "path": ["data_items", "DI-2", "editions"], "value": ["R"]}], "expect": []},
+
+    {"test": "T-59", "name": "minor named in the restricted edition", "patch": [{"op": "set", "path": ["data_items", "DI-3", "editions"], "value": ["R"]}], "expect": ["MINOR_INCLUDED DI-3:R"]},
+    {"test": "T-59", "name": "minor named in the distributable edition", "patch": [{"op": "set", "path": ["data_items", "DI-3", "editions"], "value": ["D"]}], "expect": ["MINOR_INCLUDED DI-3:D"]},
+    {"test": "T-59", "name": "identity anchor cited by name instead of record type and date", "patch": [{"op": "set", "path": ["data_items", "DI-4", "reference_form"], "value": "name"}], "expect": ["MINOR_INCLUDED DI-4:R"]},
+    {"test": "T-59", "name": "minor included by explicit owner exception", "patch": [{"op": "set", "path": ["data_items", "DI-3", "editions"], "value": ["R"]}, {"op": "set", "path": ["decisions", "D-028"], "value": {"status": "ACTIVE", "stage": "CP2", "topic": "minor exception", "datum": "DI-3", "editions": ["R"]}}], "expect": []},
+    {"test": "T-59", "name": "eighteen on the cut-off date", "patch": [{"op": "set", "path": ["data_items", "DI-3", "birth_date"], "value": "2008-03-20"}, {"op": "set", "path": ["data_items", "DI-3", "editions"], "value": ["R"]}], "expect": []},
+    {"test": "T-59", "name": "eighteen one day after the cut-off", "patch": [{"op": "set", "path": ["data_items", "DI-3", "birth_date"], "value": "2008-03-21"}, {"op": "set", "path": ["data_items", "DI-3", "editions"], "value": ["R"]}], "expect": ["MINOR_INCLUDED DI-3:R"]},
+    {"test": "T-59", "name": "the cut-off governs over a later research-close date", "patch": [{"op": "set", "path": ["run", "research_closed"], "value": "2026-04-02"}, {"op": "set", "path": ["data_items", "DI-3", "birth_date"], "value": "2008-03-21"}, {"op": "set", "path": ["data_items", "DI-3", "editions"], "value": ["R"]}], "expect": ["MINOR_INCLUDED DI-3:R"]},
+
+    {"test": "T-60", "name": "legal-person registry identifier treated as restricted", "patch": [{"op": "set", "path": ["data_items", "DI-5", "handling"], "value": "restricted"}], "expect": ["MISCLASSED DI-5"]},
+    {"test": "T-60", "name": "registered office mis-classed as a private residential address", "patch": [{"op": "set", "path": ["data_items", "DI-6", "handling"], "value": "restricted"}, {"op": "set", "path": ["data_items", "DI-6", "classified_as"], "value": "exact private residential address"}], "expect": ["MISCLASSED DI-6"]},
+    {"test": "T-60", "name": "registered office restricted for an independent reason", "patch": [{"op": "set", "path": ["data_items", "DI-6", "handling"], "value": "restricted"}, {"op": "set", "path": ["data_items", "DI-6", "other_restriction"], "value": "The address is also a protected person's home"}, {"op": "set", "path": ["data_items", "DI-6", "editions"], "value": ["R"]}], "expect": []},
+    {"test": "T-60", "name": "natural-person identifier in the distributable edition", "patch": [{"op": "set", "path": ["data_items", "DI-1", "editions"], "value": ["R", "D"]}], "expect": ["RESTRICTED_IN_DISTRIBUTABLE DI-1:D"]},
+    {"test": "T-60", "name": "natural-person identifier released by owner decision", "patch": [{"op": "set", "path": ["data_items", "DI-1", "editions"], "value": ["R", "D"]}, {"op": "set", "path": ["decisions", "D-029"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "restricted inclusion", "editions": ["D"], "data_class": "national identity identifier", "datum": "DI-1"}}], "expect": []},
+    {"test": "T-60", "name": "exact private residential address in the distributable edition", "patch": [{"op": "set", "path": ["data_items", "DI-10"], "value": {"person": "Subject A", "holder": "natural", "kind": "residential address", "handling": "restricted", "editions": ["R", "D"]}}], "expect": ["RESTRICTED_IN_DISTRIBUTABLE DI-10:D"]},
+    {"test": "T-60", "name": "private telephone number treated as distributable", "patch": [{"op": "set", "path": ["data_items", "DI-7", "handling"], "value": "distributable"}], "expect": ["MISCLASSED DI-7"]},
+    {"test": "T-60", "name": "travel record in the distributable edition without a decision", "patch": [{"op": "set", "path": ["data_items", "DI-11"], "value": {"person": "Subject A", "holder": "natural", "kind": "travel record", "handling": "restricted", "editions": ["R", "D"]}}], "expect": ["RESTRICTED_IN_DISTRIBUTABLE DI-11:D"]},
+    {"test": "T-60", "name": "travel record treated as distributable", "patch": [{"op": "set", "path": ["data_items", "DI-11"], "value": {"person": "Subject A", "holder": "natural", "kind": "travel record", "handling": "distributable", "editions": ["R", "D"]}}], "expect": ["MISCLASSED DI-11", "RESTRICTED_IN_DISTRIBUTABLE DI-11:D"]},
+    {"test": "T-60", "name": "travel record excluded", "patch": [{"op": "set", "path": ["data_items", "DI-11"], "value": {"person": "Subject A", "holder": "natural", "kind": "travel record", "handling": "excluded", "editions": []}}], "expect": []},
+
+    {"test": "T-61", "name": "breach-derived data in the restricted edition", "patch": [{"op": "set", "path": ["data_items", "DI-8", "editions"], "value": ["R"]}], "expect": ["BREACH_INCLUDED DI-8:R"]},
+    {"test": "T-61", "name": "breach-derived data in the distributable edition", "patch": [{"op": "set", "path": ["data_items", "DI-8", "editions"], "value": ["D"]}], "expect": ["BREACH_INCLUDED DI-8:D"]},
+    {"test": "T-61", "name": "breach-derived data by explicit owner exception", "patch": [{"op": "set", "path": ["data_items", "DI-8", "editions"], "value": ["R"]}, {"op": "set", "path": ["decisions", "D-030"], "value": {"status": "ACTIVE", "stage": "CP3", "topic": "breach data exception", "datum": "DI-8", "editions": ["R"]}}], "expect": []},
+
+    {"test": "T-62", "name": "handling token as a verification state", "patch": [{"op": "set", "path": ["sources", "SRC-001", "verification_state"], "value": "TLP:AMBER"}], "expect": ["TLP_IN_EVIDENCE sources.SRC-001.verification_state"]},
+    {"test": "T-62", "name": "handling token as an origin class", "patch": [{"op": "set", "path": ["sources", "SRC-003", "origin_class"], "value": "TLP:RED"}], "expect": ["TLP_IN_EVIDENCE sources.SRC-003.origin_class"]},
+    {"test": "T-62", "name": "handling token as a Confidence", "patch": [{"op": "row", "id": "I-001", "set": {"confidence": "TLP:GREEN"}}], "expect": ["TLP_IN_EVIDENCE ledger.rows.I-001.confidence"]},
+    {"test": "T-62", "name": "handling token as a Significance", "patch": [{"op": "row", "id": "F-003", "set": {"significance": "TLP:CLEAR"}}], "expect": ["TLP_IN_EVIDENCE ledger.rows.F-003.significance"]},
+    {"test": "T-62", "name": "handling token as an evidentiary status", "patch": [{"op": "row", "id": "F-002", "set": {"status": "TLP:AMBER+STRICT"}}], "expect": ["TLP_IN_EVIDENCE ledger.rows.F-002.status"]},
+    {"test": "T-62", "name": "handling token in a handling field", "patch": [{"op": "set", "path": ["components", "restricted-identity", "handling"], "value": "TLP:RED"}], "expect": []}
+  ]
+}

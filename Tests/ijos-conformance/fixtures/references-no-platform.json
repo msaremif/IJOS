@@ -1,0 +1,10 @@
+{
+  "_comment": "Project-neutral fixture. No platform material anywhere: numbering starts normally at [1].",
+  "platform_material_used": false,
+  "references": [
+    {"n": 1, "label": "Authority X register", "internal_source_ids": ["SRC-010"], "consolidated": false},
+    {"n": 2, "label": "Publication Z", "internal_source_ids": ["SRC-011"], "consolidated": false}
+  ],
+  "body_citations": [1, 2],
+  "internal_layer": ["SRC-010", "SRC-011"]
+}
