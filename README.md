@@ -13,6 +13,10 @@ You install it once. Then you open your agent in any research folder, name a sub
 say what you want. IJOS takes the investigation from the research plan through evidence
 and synthesis to a finished text, and stops at three points for your decision.
 
+IJOS is publicly available and source-available: anyone may read its source and use it
+without payment. Changing or redistributing it needs permission. The terms are in
+[LICENSE.md](LICENSE.md) and are explained under [License](#license).
+
 The language model does the work. The rules it follows are the files of this repository,
 not its memory: before every run IJOS checks that the installed methodology is complete
 and unchanged, and that the model has opened it.
@@ -57,7 +61,8 @@ supported.
 - One of the platforms above, installed and signed in.
 - `git`.
 - Python 3.12 or later, available as `python3`. No Python package is needed.
-- While this repository is private: a GitHub account with access to it, signed in for `git`.
+
+The repository is public: no GitHub account and no sign-in is needed to install or update IJOS.
 
 To check:
 
@@ -78,6 +83,9 @@ git clone --branch v0.7.1 https://github.com/msaremif/IJOS.git ~/IJOS
 ```bash
 python3 ~/IJOS/install.py
 ```
+
+Keep `--branch v0.7.1` in the first command: a new investigation starts only from a release,
+and the main branch can hold later changes that are not part of one.
 
 Then open your agent in a research folder, in a **new** session, and type one line:
 
@@ -221,17 +229,16 @@ installs it, and starts your investigation with it. You need no command.
 
 - **Continuing an investigation never changes its version.** It keeps the one it started
   with, until you decide to switch it.
-- **Without a network connection**, or when GitHub refuses your sign-in, the investigation
-  starts with the installed release, which was verified before. The session tells you that no
-  check was made.
+- **Without a network connection**, or when GitHub does not answer, the investigation starts
+  with the installed release, which was verified before. The session tells you that no check
+  was made.
 - **If a newer release cannot be downloaded or fails its check**, nothing is installed, the
   installed release is used, and the session tells you why. An interrupted update is undone
   by the next IJOS command.
 - **If files in the IJOS folder were changed**, a new investigation does not start. IJOS never
   overwrites, merges or uploads your changes: restore the files, or install a release as
   below.
-- While the repository is private, `git` needs a GitHub account with access to it, as for the
-  installation.
+- No GitHub account and no sign-in is needed.
 
 Release 0.7.0 cannot do this yet: update it once by hand, as follows.
 
@@ -288,14 +295,14 @@ workspaces and your configuration are not changed by any update.
 | `R4`: the installation was copied or moved | Run `install.py --force` in the new folder |
 | `V3`, `R7` or `were changed`: files of the installation differ | See them with `git status` in the IJOS folder and restore them with `git restore` |
 | `R7`: the installation does not stand on a release, or its release is not on GitHub | Run `install.py update --to` with a release number |
-| `Release check: NOT DONE` | The reason follows. Check the network, and that `git` can sign in to GitHub: `git -C ~/IJOS ls-remote origin` must list the releases |
+| `Release check: NOT DONE` | The reason follows. Check the network, and that your agent may use it: `git -C ~/IJOS ls-remote origin` must list the releases, without a sign-in |
 | `Release check: ... exists and was NOT INSTALLED` | The reason follows. The investigation runs with your release. Try `install.py update --to` with the number of the newer one |
 | `an update of IJOS was interrupted and cannot be undone` | Restore the files the message names with `git restore` in the IJOS folder, then run the command again |
 | `another IJOS command is still working` | Wait a minute and run the same command again |
 | `P2`: the project path lies inside the IJOS repository | Use a research folder outside the IJOS folder |
 | `P4`: not writable | Start the agent in the research folder, or allow it to write there |
 | `B1`: the run needs an earlier version | Runs from before 0.7.0 need the repository that holds their version: `Agents/ijos-agent/SPECIFICATION.md` section 5.2 |
-| `git clone` asks for a password or reports that the repository is not found | Sign in to GitHub for `git` with an account that has access |
+| `git clone` asks for a password or reports that the repository is not found | Check the address: `https://github.com/msaremif/IJOS.git`. The repository is public and needs no sign-in |
 
 ## Current release and validation status
 
@@ -310,9 +317,27 @@ workspaces and your configuration are not changed by any update.
 What must happen before the later rules count as validated is in `AGENTS.md`, Current state.
 What changed is in `CHANGELOG.md`.
 
-No license has been chosen yet. Until one is added, the repository gives no permission to
-copy, change or redistribute it beyond the access you were given.
-
-**For developers:** `Agents/ijos-agent/README.md` (the agent and its tests),
+**To see how it works:** `Agents/ijos-agent/README.md` (the agent and its tests),
 `Agents/ijos-agent/SPECIFICATION.md` (the contract of the checking program), `AGENTS.md`
 (the rules of this repository) and `Docs/` (the process and the provenance record).
+
+## License
+
+IJOS is source-available under the [IJOS Public Use License v1.0](LICENSE.md). It is not
+open-source software: the source is public, and the rights to change and redistribute it are
+reserved. This is a summary; `LICENSE.md` holds the terms.
+
+| You may, without payment | You need prior written permission to |
+| --- | --- |
+| Download, install, inspect and use IJOS for personal, academic, research, professional and commercial purposes | Modify the source code or the methodology |
+| Configure it normally, your own editorial profile and learning log included | Create derivative works based on IJOS |
+| Create, use and publish the research you produce with it | Redistribute, resell or republish IJOS, or distribute a modified or rebranded version |
+
+Your rights under the GitHub Terms of Service and mandatory law are unaffected. Third-party
+components keep their own licenses. IJOS comes without warranties of any kind.
+
+The official repository is maintained by its owner alone and does not take pull requests.
+
+`LICENSE.md` was added after release 0.7.1. The tags `v0.7.0` and `v0.7.1` stay as they were
+published and do not contain the file: the current text is on the
+[main branch](https://github.com/msaremif/IJOS/blob/main/LICENSE.md).

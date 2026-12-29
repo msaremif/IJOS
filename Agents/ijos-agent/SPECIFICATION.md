@@ -482,10 +482,10 @@ the interpreter options `-X ijos-held=<kind>:<descriptor>` and `-X ijos-updated-
 and the options of `warmup`, with the status line as the first line of the output. A new
 option of `warmup` is therefore optional.
 
-**What is sent.** git's own protocol for these requests: the address of the repository, the
-names of its references and commits, and the GitHub sign-in that git already uses for it. No
-subject, path, workspace, file, record or configuration is part of it, and no code of the
-agent sends a commit.
+**What is sent.** git's own protocol for these requests: the address of the repository and the
+names of its references and commits. The repository is public and needs no sign-in; the agent
+adds none, and only the user's own git configuration could. No subject, path, workspace,
+file, record or configuration is part of it, and no code of the agent sends a commit.
 
 ## 8. Controller contract
 

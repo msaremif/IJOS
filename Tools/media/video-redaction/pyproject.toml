@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Selective, human-directed redaction of regions in a video. Local-first."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = { text = "IJOS Public Use License v1.0 (LICENSE.md in the root of the IJOS repository)" }
 
 # No runtime dependencies. The orchestration layer is standard library only;
 # all media work is delegated to the ffmpeg binaries, which are an external

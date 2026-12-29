@@ -137,7 +137,7 @@ and no `AUTHORIZED` anywhere in the output.
 
 ## Not covered by automated tests
 
-- GitHub itself: its real sign-in, and a download from it. After a release is published,
+- GitHub itself: its real answers, and a download from it. After a release is published,
   start a new investigation from an installation of the release before it.
 - The platforms themselves: whether an invocation loads `SKILL.md`, and whether a session
   follows the protocol. Check by hand on each platform after an install: `/ijos check`, or

@@ -3,6 +3,21 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are those of the
 methodology and its distribution; the IJOS Agent has a version of its own.
 
+## [Unreleased]
+
+Documentation and license only. The methodology, the agent and the version are those of 0.7.1.
+
+### Added
+
+- `LICENSE.md`: the IJOS Public Use License v1.0. IJOS is publicly available and
+  source-available.
+
+### Changed
+
+- `README.md` explains the license, and that installing and updating need no GitHub account.
+- The metadata of `Tools/media/video-redaction/` names the license of the repository in place
+  of MIT.
+
 ## [0.7.1] - 2026-12-23
 
 A new investigation starts from the newest approved release. The methodology is that of

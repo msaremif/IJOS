@@ -201,6 +201,9 @@ section 4c. The full table of cases is `SPECIFICATION.md` section 5.
 
 ## For developers
 
+IJOS is source-available: changing it needs the permission described in
+[LICENSE.md](../../LICENSE.md).
+
 ### Files
 
 ```
